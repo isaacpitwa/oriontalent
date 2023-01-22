@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
-import colours from "../../config/colours";
+import colours from "../config/colours";
 
 function AppButton ({title, onPress, colour="primaryColour"}) {
     return(

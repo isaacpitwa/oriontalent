@@ -6,6 +6,8 @@ import colours from "../config/colours";
 import Screen from "../components/Screen";
 import AppForm from "../components/forms/AppForm";
 import AppText from "../components/AppText";
+import AppFormField from "../components/forms/AppFormField";
+import SubmitButton from "../components/forms/SubmitButton";
 
 function Signup(){
     return(
@@ -20,18 +22,48 @@ function Signup(){
                     <AppText>Sign up with Orion</AppText>
                 </View>
                 <FormSingleImagePicker name="image" />
+                <AppFormField 
+                    autoCapitalize="words"
+                    autoCorrect={false}
+                    icon="account"
+                    keyboardType="default"
+                    placeholder="Orion account name"
+                    name="name"
+                    width="95%"
+                    textContentType="name"/>
+                <AppFormField 
+                    autoCapitalize="words"
+                    autoCorrect={false}
+                    icon="account"
+                    keyboardType="default"
+                    placeholder="Full name"
+                    name="fullname"
+                    width="95%"
+                    textContentType="name"/>
+                <AppFormField 
+                    autoCapitalize="words"
+                    autoCorrect={false}
+                    icon="map-marker"
+                    keyboardType="default"
+                    placeholder="Your location"
+                    name="location"
+                    width="95%"
+                    textContentType="name"/>
+                <SubmitButton title="Next"/>
             </AppForm>
         </Screen>
     )
 }
 
 const styles = StyleSheet.create({
-    banne:{
+    banner:{
         paddingBottom: 20
     },
     container :{
-        backgroundColor : colours.backgroundShade,
+        backgroundColor : colours.background,
         padding:10,
+        paddingLeft: 20,
+        paddingRight: 20,
         flex: 1,
         flexDirection: "column",
         justifyContent: "flex-start",
