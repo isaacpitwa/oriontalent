@@ -1,28 +1,29 @@
 import React from "react";
 import { useFormikContext } from 'formik';
 
-import ImageInput from "../ImageInput";
+import SingleImageInput from "../SingleImageInput";
+import ErrorMessage from "./ErrorMessage";
 
 function FormSingleImagePicker({name}){
-
     const {errors, setFieldValue, touched, values} = useFormikContext();
-
-    const imageURI = name;
+    const imageURI = values[name];
 
     const handleAdd = (uri) => {
-        setFieldValue(name,[uri, imageURI]);
+        setFieldValue(name, uri);
     }
 
-    const handleRemove = (uri) => {
+    const handleRemove = () => {
         setFieldValue(name, null);
     }
 
     return(
         <>
-            <ImageInput 
-                onChangeImage={handleAdd}
-                imageUri={""}
+            <SingleImageInput 
+                onAddImage={handleAdd}
+                onRemoveImage={handleRemove}
+                imageUri={imageURI}
             />
+            <ErrorMessage error={errors[name]} visible={touched[name]} />
         </>
     )
 }

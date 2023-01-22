@@ -6,7 +6,6 @@ import colours from "../config/colours";
 import * as ImagePicker from 'expo-image-picker'
 
 function ImageInput({imageUri, onChangeImage}){
-    console.log("onChangeImage ", onChangeImage)
     useEffect(() =>{
         requestPermissions()
     },[])
@@ -53,8 +52,6 @@ function ImageInput({imageUri, onChangeImage}){
             <View style={styles.container}>
                 {!imageUri && <MaterialCommunityIcons color={colours.medium} size={40} name="camera" />}
                 {imageUri && <Image source={{uri: imageUri}} style={styles.image} />}
-                {/* <ImageInput  imageUri={imageUri} onChangeImage={() => onRemoveImage(uri)} /> */}
-
             </View>
         </TouchableWithoutFeedback>
     )
@@ -64,7 +61,7 @@ const styles = StyleSheet.create({
     container: {
         alignItems: 'center',
         backgroundColor:colours.light,
-        borderRadius: 15,
+        borderRadius: 50,
         justifyContent: 'center',
         overflow: 'hidden',
         height:100,
