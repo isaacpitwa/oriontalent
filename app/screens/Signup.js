@@ -49,7 +49,9 @@ function Signup(){
                     name="location"
                     width="95%"
                     textContentType="name"/>
-                <SubmitButton title="Next"/>
+                <View style={styles.submit}>
+                    <SubmitButton title="Next"/>
+                </View>
             </AppForm>
         </Screen>
     )
@@ -68,6 +70,10 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         justifyContent: "flex-start",
         alignItems: "center"
+    },
+    submit :{
+        width: "100%",
+        padding: 20,
     }
 })
 
