@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, KeyboardAvoidingView } from "react-native";
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import colours from "../config/colours";
 
@@ -25,11 +25,11 @@ function Signup(){
                 <AppFormField 
                     autoCapitalize="words"
                     autoCorrect={false}
-                    icon="account"
+                    icon="at"
                     keyboardType="default"
                     placeholder="Orion account name"
                     name="name"
-                    width="95%"
+                    width="90%"
                     textContentType="name"/>
                 <AppFormField 
                     autoCapitalize="words"
@@ -38,7 +38,7 @@ function Signup(){
                     keyboardType="default"
                     placeholder="Full name"
                     name="fullname"
-                    width="95%"
+                    width="90%"
                     textContentType="name"/>
                 <AppFormField 
                     autoCapitalize="words"
@@ -47,7 +47,7 @@ function Signup(){
                     keyboardType="default"
                     placeholder="Your location"
                     name="location"
-                    width="95%"
+                    width="90%"
                     textContentType="name"/>
                 <View style={styles.submit}>
                     <SubmitButton title="Next"/>
@@ -64,8 +64,6 @@ const styles = StyleSheet.create({
     container :{
         backgroundColor : colours.background,
         padding:10,
-        paddingLeft: 20,
-        paddingRight: 20,
         flex: 1,
         flexDirection: "column",
         justifyContent: "flex-start",
