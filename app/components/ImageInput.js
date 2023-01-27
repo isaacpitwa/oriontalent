@@ -38,7 +38,6 @@ function ImageInput({imageUri, onChangeImage}){
         });
         try {
             if(!result.canceled){
-                console.log("Result -> ",extractImage(result.assets).uri)
                 onChangeImage(extractImage(result.assets).uri);
             } 
         } catch (error) {

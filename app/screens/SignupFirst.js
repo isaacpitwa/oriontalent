@@ -9,7 +9,7 @@ import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
 import SubmitButton from "../components/forms/SubmitButton";
 
-function Signup(){
+function SignupFirst(){
     return(
         <Screen style={styles.container}>
             <AppForm
@@ -75,4 +75,4 @@ const styles = StyleSheet.create({
     }
 })
 
-export default Signup;
+export default SignupFirst;
