@@ -81,9 +81,5 @@
                         "Country",
                         "Latin",
                         "Gospel"]
-    },
-    {
-        "type" : "Photography",
-        "subTypes" : []
     }
 ]

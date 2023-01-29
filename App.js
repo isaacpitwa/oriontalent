@@ -5,11 +5,13 @@ import Signin from './app/screens/Signin';
 import SignupFirst from './app/screens/SignupFirst';
 import SignupSecond from './app/screens/SignupSecond';
 import FeedScreen from './app/screens/FeedScreen';
+import ProfilePage from './app/screens/testScreen';
 
 export default function App() {
   return (
     // <WelcomeSreen />
-    <FeedScreen />
+    // <SignupSecond />
+    <ProfilePage/>
     // <Signin />
   );
 }

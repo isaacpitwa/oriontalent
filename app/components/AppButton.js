@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     },
     text:{
         color: colours.white,
-        fontSize: 18,
+        fontSize: 9,
         textTransform: "uppercase",
         fontWeight: "bold"
     }
