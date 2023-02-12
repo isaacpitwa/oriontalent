@@ -6,12 +6,13 @@ import SignupFirst from './app/screens/SignupFirst';
 import SignupSecond from './app/screens/SignupSecond';
 import FeedScreen from './app/screens/FeedScreen';
 import ProfilePage from './app/screens/testScreen';
+import InterestsPage from './app/screens/testScreen'
 
 export default function App() {
   return (
     // <WelcomeSreen />
     // <SignupSecond />
-    <ProfilePage/>
+    <InterestsPage/>
     // <Signin />
   );
 }

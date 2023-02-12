@@ -13,6 +13,7 @@ const InterestsPage = () => {
     const [subs, setSubs] = useState();
     const handlePressModal = (type) =>{
         const sub = InterestsData.filter(t => t.type == type)
+        console.log(type)
         setSubs(sub[0].subTypes)
         if(sub[0].subTypes.length > 0){
             setModalVisible(true)
@@ -26,29 +27,7 @@ const InterestsPage = () => {
     return (
       <View style={{ flex: 1, padding: 20 }}>
         <View style={{justifyContent: 'center', alignItems: 'center',}}>
-            {/* <Modal
-                animationType="slide"
-                transparent={true}
-                visible={modalVisible}
-                onRequestClose={() => {
-                Alert.alert('Modal has been closed.');
-                setModalVisible(!modalVisible);
-                }}>
-                <View style={styles.centeredView}>
-                <View style={styles.modalView}>
-                    {subs && subs.map(t => (
-                        <View>
-                            <Text>{t}</Text>
-                        </View>
-                    ))}
-                    <Pressable
-                        style={[styles.button, styles.buttonClose]}
-                        onPress={() => setModalVisible(!modalVisible)}>
-                    <Text style={styles.textStyle}>Hide Modal</Text>
-                    </Pressable>
-                </View>
-                </View>
-            </Modal> */}
+
             <AppModal
                 handleClose={() => setModalVisible(!modalVisible)}
                 animation='slide'
@@ -77,7 +56,7 @@ const InterestsPage = () => {
           renderItem={({ item }) => (
             <View style={{ flex: 1, padding: 10 }}>
               {/* <AppButton title={item.type} onPress={() => handlePressModal(item.type)} style={styles.button}/> */}
-              <Button mode={"elevated"} compact={true} onPress={() => handlePressModal(item.type)}>
+                <Button mode={"elevated"} compact={true} onPress={() => handlePressModal(item.type)}>
                 {item.type}
               </Button>
             </View>

@@ -65,7 +65,7 @@
     },
     {
         "type" : "Music",
-        "subTypes" : ["Rap", 
+        "subTypes" : [  "Rap", 
                         "Hip-hop",
                         "Jazz",
                         "Classical",

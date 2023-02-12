@@ -8,6 +8,7 @@ import AppForm from "../components/forms/AppForm";
 import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
 import SubmitButton from "../components/forms/SubmitButton";
+import InterestsPage from "./testScreen";
 
 function SignupFirst(){
     return(
@@ -49,6 +50,7 @@ function SignupFirst(){
                     name="location"
                     width="90%"
                     textContentType="name"/>
+                    {/* <InterestsPage /> */}
                 <View style={styles.submit}>
                     <SubmitButton title="Next"/>
                 </View>
