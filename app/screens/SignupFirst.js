@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, View, KeyboardAvoidingView } from "react-native";
+import { StyleSheet, View, KeyboardAvoidingView, FlatList } from "react-native";
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import colours from "../config/colours";
 
@@ -8,6 +8,10 @@ import AppForm from "../components/forms/AppForm";
 import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
 import SubmitButton from "../components/forms/SubmitButton";
+import Button from "../components/PaperComponents/Button";
+
+import interests from "../util/types.json"
+
 
 function SignupFirst(){
     return(
@@ -49,6 +53,18 @@ function SignupFirst(){
                     name="location"
                     width="90%"
                     textContentType="name"/>
+                <FlatList 
+                    data={interests}
+                    numColumns={3}
+                    renderItem={({item}) => (
+                        <View style={{margin: 5}}>
+                            <Button title={item.type} style={styles.button} type="outlined"/>
+                        </View>
+                    )}
+                    scrollEnabled={false}
+                    keyExtractor={(item) => item.type}
+                />
+                
                 <View style={styles.submit}>
                     <SubmitButton title="Next"/>
                 </View>
@@ -58,18 +74,23 @@ function SignupFirst(){
 }
 
 const styles = StyleSheet.create({
+    button:{
+        backgroundColor: colours.primaryColour,
+    },
     banner:{
         paddingBottom: 20
     },
     container :{
         backgroundColor : colours.background,
-        padding:10,
         flex: 1,
         flexDirection: "column",
         justifyContent: "flex-start",
-        alignItems: "center"
+        alignItems: "center",
+        width: "100%"
     },
     submit :{
+        flex: 1,
+        flexDirection: "column",
         width: "100%",
         padding: 20,
     }

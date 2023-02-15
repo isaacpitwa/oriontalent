@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Pressable, FlatList, StyleSheet, Modal } from 'react-native';
 import InterestsData from '../util/types.json';
-import AppButton from '../components/AppButton';
+// import AppButton from '../components/AppButton';
 import AppModal from '../components/AppModal';
 import { Button } from 'react-native-paper';
 
-
+import PaperButton from '../components/PaperComponents/Button'
 
 const InterestsPage = () => {
     const [interests, setInterests] = useState([]);
@@ -24,8 +24,8 @@ const InterestsPage = () => {
     }, []);
   
     return (
-      <View style={{ flex: 1, padding: 20 }}>
-        <View style={{justifyContent: 'center', alignItems: 'center',}}>
+      <View>
+        <View >
             {/* <Modal
                 animationType="slide"
                 transparent={true}
@@ -49,7 +49,7 @@ const InterestsPage = () => {
                 </View>
                 </View>
             </Modal> */}
-            <AppModal
+            {/* <AppModal
                 handleClose={() => setModalVisible(!modalVisible)}
                 animation='slide'
                 transparent={true}
@@ -69,7 +69,7 @@ const InterestsPage = () => {
                     </Pressable>
                 </View>
                 </View>
-            </AppModal>
+            </AppModal> */}
         </View>
         <FlatList
           data={interests}
@@ -77,9 +77,10 @@ const InterestsPage = () => {
           renderItem={({ item }) => (
             <View style={{ flex: 1, padding: 10 }}>
               {/* <AppButton title={item.type} onPress={() => handlePressModal(item.type)} style={styles.button}/> */}
-              <Button mode={"elevated"} compact={true} onPress={() => handlePressModal(item.type)}>
+              {/* <Button mode={"elevated"} compact={true} onPress={() => handlePressModal(item.type)}>
                 {item.type}
-              </Button>
+              </Button> */}
+              <PaperButton title={item.type} onPress={() => handlePressModal(item.type)}/>
             </View>
           )}
           keyExtractor={(item) => item.type}

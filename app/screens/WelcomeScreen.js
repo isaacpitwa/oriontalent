@@ -1,7 +1,7 @@
 import React from 'react';
 import { Image, ImageBackground, StyleSheet , View, Text } from 'react-native';
 import AppButton from '../components/AppButton';
-
+import PaperButton from '../components/PaperComponents/Button';
 import colours from '../config/colours';
 
 function WelcomeSreen(){
@@ -17,14 +17,17 @@ function WelcomeSreen(){
 
         </View>
         <View style={styles.buttonsContainer}>
-            <AppButton title="SignUp"/>
-            <AppButton title="Signin" colour='tertiaryColour'/>
+            <PaperButton title="SignUp" style={styles.button}/>
+            <PaperButton title="Signin" colour='tertiaryColour' style={styles.button} />
         </View>
         </ImageBackground>
     );
 }
 
 const styles = StyleSheet.create({  
+    button:{
+        margin: 5
+    },
     background:{
         flex: 1,
         flexDirection: "column",
