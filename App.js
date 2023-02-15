@@ -12,12 +12,10 @@ import theme from './app/config/theme';
 
 export default function App() {
   return (
-    <PaperProvider theme={theme}>
-        <SignupFirst />
-        {/* <SignupSecond /> */}
-        {/* <WelcomeSreen/> */}
-         {/* <Signin /> */}
-    </PaperProvider>
+    // <WelcomeSreen />
+    // <SignupSecond />
+    <InterestsPage/>
+    // <Signin />
   );
 }
 

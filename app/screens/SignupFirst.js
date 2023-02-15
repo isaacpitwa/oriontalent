@@ -12,7 +12,6 @@ import Button from "../components/PaperComponents/Button";
 
 import interests from "../util/types.json"
 
-
 function SignupFirst(){
     return(
         <Screen style={styles.container}>

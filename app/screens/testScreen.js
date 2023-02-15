@@ -13,6 +13,7 @@ const InterestsPage = () => {
     const [subs, setSubs] = useState();
     const handlePressModal = (type) =>{
         const sub = InterestsData.filter(t => t.type == type)
+        console.log(type)
         setSubs(sub[0].subTypes)
         if(sub[0].subTypes.length > 0){
             setModalVisible(true)
@@ -50,6 +51,10 @@ const InterestsPage = () => {
                 </View>
             </Modal> */}
             {/* <AppModal
+      <View style={{ flex: 1, padding: 20 }}>
+        <View style={{justifyContent: 'center', alignItems: 'center',}}>
+
+            <AppModal
                 handleClose={() => setModalVisible(!modalVisible)}
                 animation='slide'
                 transparent={true}
@@ -78,6 +83,7 @@ const InterestsPage = () => {
             <View style={{ flex: 1, padding: 10 }}>
               {/* <AppButton title={item.type} onPress={() => handlePressModal(item.type)} style={styles.button}/> */}
               {/* <Button mode={"elevated"} compact={true} onPress={() => handlePressModal(item.type)}>
+                <Button mode={"elevated"} compact={true} onPress={() => handlePressModal(item.type)}>
                 {item.type}
               </Button> */}
               <PaperButton title={item.type} onPress={() => handlePressModal(item.type)}/>
