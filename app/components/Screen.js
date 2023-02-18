@@ -1,14 +1,15 @@
 import React from 'react';
 import Constants from 'expo-constants';
 import { SafeAreaView, StyleSheet, View, KeyboardAvoidingView } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 function Screen({children, style}) {
     return (
-    <SafeAreaView style={[styles.screen, style]}>
+    <SafeAreaProvider style={[styles.screen, style]}>
             <View style={[styles.view, style]}>
                 {children}
             </View>
-    </SafeAreaView>
+    </SafeAreaProvider>
     );
 }
 

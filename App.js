@@ -6,15 +6,17 @@ import SignupFirst from './app/screens/SignupFirst';
 import SignupSecond from './app/screens/SignupSecond';
 import FeedScreen from './app/screens/FeedScreen';
 import ProfilePage from './app/screens/testScreen';
-// import InterestsPage from './app/screens/InterestsPage';
 import { Provider as PaperProvider } from 'react-native-paper'
 import theme from './app/config/theme';
+import Test from './app/screens/testScreen';
+
 
 export default function App() {
   return (
     // <WelcomeSreen />
     // <SignupSecond />
-    <InterestsPage/>
+    // <Test/>
+    <SignupFirst/>
     // <Signin />
   );
 }
