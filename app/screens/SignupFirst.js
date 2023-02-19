@@ -13,15 +13,8 @@ import SubmitButton from "../components/forms/SubmitButton";
 import interests from "../util/types.json"
 
 function SignupFirst(){
-    const numColumns = Math.ceil(interests.length / 5);
 
     return(
-        // <ScrollView
-        // disableVirtualization
-        // showsVerticalScrollIndicator={false}
-        // showsHorizontalScrollIndicator={false}
-        // contentContainerStyle={{ paddingVertical: 20, backgroundColor: colours.background}}
-        // >
             <Screen style={styles.container}>
                 <AppForm
                     initialValues={{
@@ -70,36 +63,12 @@ function SignupFirst(){
                         width="90%"
                         name="password"
                     />
-                    {/* <View style={styles.banner}>
-                        <AppText>Select your skills</AppText>
-                    </View> */}
-                    {/* <ScrollView
-                        horizontal
-                        showsVerticalScrollIndicator={false}
-                        showsHorizontalScrollIndicator={false}
-                        contentContainerStyle={{ paddingVertical: 20 }}>
-                        <FlatList
-                            scrollEnabled={false}
-                            contentContainerStyle={{
-                            alignSelf: 'flex-start',
-                            }}
-                            numColumns={numColumns}
-                            showsVerticalScrollIndicator={false}
-                            showsHorizontalScrollIndicator={false}
-                            data={interests}
-                            renderItem={({item}) => (
-                                <View style={{margin: 5}}>
-                                    <Button title={item.type}  style={styles.button} type="outlined"/>
-                                </View>
-                            )}
-                        />
-                        </ScrollView> */}
                     <View style={styles.submit}>
                         <SubmitButton title="Next"/>
                     </View>
                 </AppForm>
+                
             </Screen>
-            // </ScrollView>
     )
 }
 
@@ -110,15 +79,10 @@ const styles = StyleSheet.create({
         paddingBottom: 20
     },
     container :{
-        // backgroundColor : colours.background,
-        // flex: 1,
-        // flexDirection: "column",
-        // justifyContent: "center",
-        // alignItems: "center",
-        // width: "100%"
+        width: "100%",
         flex: 1,
-  justifyContent: 'center',
-  alignItems: 'center'
+        justifyContent: 'center',
+        alignItems: 'center'
     },
     submit :{
         flex: 1,

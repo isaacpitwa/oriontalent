@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal, View } from 'react-native'
+import { Modal, SafeAreaView } from 'react-native'
 
 function AppModal({
         children, 
@@ -15,7 +15,9 @@ function AppModal({
             visible={visibility}
             onRequestClose={handleClose}
         >
-            {children}
+            <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }}>
+                {children}
+            </SafeAreaView>
         </Modal>
     )
 }

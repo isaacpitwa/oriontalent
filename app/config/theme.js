@@ -10,6 +10,6 @@ export default {
         accentDark: "#bc0051",
         background: '#ededed',
         surface: "#fff",
-        font: 'light'
+        font: 'dark'
     },
 }
