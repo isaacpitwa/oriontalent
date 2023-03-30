@@ -10,9 +10,22 @@ import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
 import SubmitButton from "../components/forms/SubmitButton";
 
+import useAuth from "../auth/useAuth";
+import authApi from "../api/auth";
+
 import interests from "../util/types.json"
 
 function SignupFirst(){
+
+    const auth = useAuth();
+    
+    const handleSubmit = async ({email, fullname, location, password, image}) => {
+        const result = await authApi.signup(email, password);
+        const getUser = await authApi.getuser();
+        console.log(getUser);
+        if(!result.ok) alert("Could not register the user");
+        console.log(result);
+    }
 
     return(
             <Screen style={styles.container}>
@@ -20,7 +33,7 @@ function SignupFirst(){
                     initialValues={{
                         image: ""
                     }}
-                    onSubmit={() => console.log("Submit")}
+                    onSubmit={(values) => handleSubmit(values)}
                 >
                     <View style={styles.banner}>
                         <AppText>Sign up with Orion</AppText>
@@ -30,9 +43,9 @@ function SignupFirst(){
                         autoCapitalize="words"
                         autoCorrect={false}
                         icon="at"
-                        keyboardType="default"
-                        placeholder="Orion account name"
-                        name="name"
+                        keyboardType="email-address"
+                        placeholder="Email address"
+                        name="email"
                         width="90%"
                         textContentType="name"/>
                     <AppFormField 
