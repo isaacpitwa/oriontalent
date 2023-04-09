@@ -11,6 +11,8 @@ import { Provider as PaperProvider } from 'react-native-paper'
 import theme from './app/config/theme';
 import Test from './app/screens/testScreen';
 
+import { NavigationContainer, useNavigation } from '@react-navigation/native'
+import AuthNavigator from './app/navigation/authNavigation';
 import AuthContext from './app/auth/context';
 
 export default function App() {
@@ -18,11 +20,14 @@ export default function App() {
 
   return (
     <AuthContext.Provider value={{user, setUser}}>
-      {/* <WelcomeSreen />
-      <ProfilePage />
-      <Test/> */}
-      <SignupFirst/>
-      {/* <Signin /> */}
+      <NavigationContainer>
+          {/* <WelcomeSreen />
+        <ProfilePage />
+        <Test/> */}
+        {/* <SignupFirst/> */}
+        <AuthNavigator />
+        {/* <Signin /> */}
+      </NavigationContainer>
     </AuthContext.Provider>
   );
 }

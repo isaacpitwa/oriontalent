@@ -4,7 +4,9 @@ import AppButton from '../components/AppButton';
 import PaperButton from '../components/PaperComponents/Button';
 import colours from '../config/colours';
 
-function WelcomeSreen(){
+import routes from '../navigation/routes';
+
+function WelcomeSreen({ navigation }){
     return(
         <ImageBackground
             blurRadius={15}
@@ -17,8 +19,8 @@ function WelcomeSreen(){
 
         </View>
         <View style={styles.buttonsContainer}>
-            <PaperButton title="SignUp" style={styles.button}/>
-            <PaperButton title="Signin" colour='tertiaryColour' style={styles.button} />
+            <PaperButton title="SignUp" style={styles.button} onPress={() => navigation.navigate(routes.SIGNUP)}/>
+            <PaperButton title="Signin" colour='tertiaryColour' style={styles.button} onPress={() => navigation.navigate(routes.SIGNIN)} />
         </View>
         </ImageBackground>
     );

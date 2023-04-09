@@ -10,21 +10,27 @@ import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
 import SubmitButton from "../components/forms/SubmitButton";
 
+import routes from "../navigation/routes";
 import useAuth from "../auth/useAuth";
 import authApi from "../api/auth";
 
 import interests from "../util/types.json"
 
-function SignupFirst(){
+function SignupFirst({navigation}){
 
     const auth = useAuth();
     
-    const handleSubmit = async ({email, fullname, location, password, image}) => {
-        const result = await authApi.signup(email, password);
+    const handleSubmit = async (values) => {
+        console.log(values);
+        const {email, fullname, location, password, image} = values;
+        const result = await authApi.signup(email, password, location, fullname);
         const getUser = await authApi.getuser();
         console.log(getUser);
         if(!result.ok) alert("Could not register the user");
         console.log(result);
+        if(result.ok){
+            navigation.navigate(routes.SIGNUPSECOND);
+        }
     }
 
     return(
