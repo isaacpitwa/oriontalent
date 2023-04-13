@@ -23,12 +23,12 @@ function SignupFirst({navigation}){
     const handleSubmit = async (values) => {
         console.log(values);
         const {email, fullname, location, password, image} = values;
-        const result = await authApi.signup(email, password, location, fullname);
+        // const result = await authApi.signup(email, password, location, fullname);
+        const result1 = await authApi.sign(values);
         const getUser = await authApi.getuser();
-        console.log(getUser);
-        if(!result.ok) alert("Could not register the user");
-        console.log(result);
-        if(result.ok){
+        if(!result1.ok) alert("Could not register the user");
+        console.log("result1" + result1);
+        if(result1.ok){
             navigation.navigate(routes.SIGNUPSECOND);
         }
     }
@@ -39,7 +39,7 @@ function SignupFirst({navigation}){
                     initialValues={{
                         image: ""
                     }}
-                    onSubmit={(values) => handleSubmit(values)}
+                    onSubmit={handleSubmit}
                 >
                     <View style={styles.banner}>
                         <AppText>Sign up with Orion</AppText>
