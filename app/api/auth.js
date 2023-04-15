@@ -11,20 +11,20 @@ const signin = (email, password) => apiClient.post("/api/auth/signin", { email, 
 const signup = (email, password, location, fullname) => apiClient.post("/api/auth/signup", { email, password, location, fullname});
 
 const sign = (profileData) => {
-    console.log("profileData" + profileData.image);
+    console.log("profileData" + profileData.image.name);
     const data = new FormData();
     data.append("email", profileData.email);
     data.append("password", profileData.password);
     data.append("location", profileData.location);
     data.append("fullname", profileData.fullname);
     data.append("image", {
-        name: profileData.image.name,
-        type: profileData.image.type,
+        name: `profile_image_${profileData.email}`,
+        type: 'image/jpeg',
         uri: profileData.image
     });
     const headers = {
-        "content-type":"multipart/form-data"
-      }
+        'Content-Type': 'multipart/form-data'
+    }
     // return apiClient.post("/api/auth/signup", data, {
     //     onUploadProgress: progress => onUploadProgress(progress.loaded / progress.total)
     // });
