@@ -18,13 +18,13 @@ import authApi from "../api/auth";
 function SignupFirst({navigation}){
         
     const handleSubmit = async (values) => {
-        console.log(values);
+        let {email}  = values;
         const result = await authApi.signup(values);
 
         if(!result.ok) alert("Could not register the user");
         
         if(result.ok){
-            navigation.navigate(routes.SIGNUPSECOND, { data : result.data });
+            navigation.navigate(routes.SIGNUPSECOND, { data : email });
         }
     }
 

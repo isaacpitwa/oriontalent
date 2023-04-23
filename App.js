@@ -13,6 +13,7 @@ import Test from './app/screens/testScreen';
 
 import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import AuthNavigator from './app/navigation/authNavigation';
+import AppNavigator from './app/navigation/AppNavigator';
 import AuthContext from './app/auth/context';
 
 export default function App() {
@@ -24,9 +25,10 @@ export default function App() {
           {/* <WelcomeSreen />
         <ProfilePage />
         <Test/> */}
-        {/* <SignupFirst/> */}
-        <AuthNavigator />
+        {/* <SignupSecond/> */}
+        {/* <AuthNavigator /> */}
         {/* <Signin /> */}
+        {user ? <AppNavigator /> : <AuthNavigator />}
       </NavigationContainer>
     </AuthContext.Provider>
   );
