@@ -8,10 +8,15 @@ import AppText from "../components/AppText";
 import AppModal from '../components/AppModal';
 //TODO - fetch this from server later
 import interests from "../util/types.json"
+
 // TODO - users should be able to select modal content as normal
 // API layer
 
-function SignupSecond(){
+function SignupSecond({route, navigation}){
+
+    const { data } = route.params;
+    console.log("data from params :" + data);
+
     const [selectedTypes, setSelect] = useState([]);
     const [disable, setDisable] = useState(false);
     const [modalVisible, setModalVisible] = useState(false);

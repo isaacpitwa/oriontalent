@@ -14,22 +14,17 @@ import routes from "../navigation/routes";
 import useAuth from "../auth/useAuth";
 import authApi from "../api/auth";
 
-import interests from "../util/types.json"
 
 function SignupFirst({navigation}){
-
-    const auth = useAuth();
-    
+        
     const handleSubmit = async (values) => {
         console.log(values);
-        const {email, fullname, location, password, image} = values;
-        // const result = await authApi.signup(email, password, location, fullname);
-        const result1 = await authApi.sign(values);
-        const getUser = await authApi.getuser();
-        if(!result1.ok) alert("Could not register the user");
-        console.log("result1" + result1);
-        if(result1.ok){
-            navigation.navigate(routes.SIGNUPSECOND);
+        const result = await authApi.signup(values);
+
+        if(!result.ok) alert("Could not register the user");
+        
+        if(result.ok){
+            navigation.navigate(routes.SIGNUPSECOND, { data : result.data });
         }
     }
 
@@ -46,7 +41,7 @@ function SignupFirst({navigation}){
                     </View>
                     <FormSingleImagePicker name="image" />
                     <AppFormField 
-                        autoCapitalize="words"
+                        autoCapitalize="none"
                         autoCorrect={false}
                         icon="at"
                         keyboardType="email-address"
