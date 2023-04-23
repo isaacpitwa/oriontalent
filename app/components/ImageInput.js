@@ -1,3 +1,4 @@
+'use strict';
 import React, { useEffect } from "react";
 import { View, StyleSheet, Image, TouchableWithoutFeedback, Alert } from 'react-native'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
@@ -17,6 +18,10 @@ function ImageInput({imageUri, onChangeImage}){
         }
     }
 
+    const extractImage = (assets) => {
+        return assets[0]
+    }
+
     const handlePress = () =>{
         console.log(imageUri)
         if(!imageUri) selectImage();
@@ -28,15 +33,15 @@ function ImageInput({imageUri, onChangeImage}){
     const selectImage = async () => {
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
             quality: 0.5
         });
         try {
             if(!result.canceled){
-                console.log("Result -> ",result.assets.uri)
-                onChangeImage(result.assets.uri);
+                onChangeImage(extractImage(result.assets).uri);
             } 
         } catch (error) {
-            console.error(error)
+            console.error('Error -> ', error)
         }
         
     }
@@ -55,7 +60,7 @@ const styles = StyleSheet.create({
     container: {
         alignItems: 'center',
         backgroundColor:colours.light,
-        borderRadius: 15,
+        borderRadius: 50,
         justifyContent: 'center',
         overflow: 'hidden',
         height:100,

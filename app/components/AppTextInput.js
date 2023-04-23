@@ -18,9 +18,9 @@ function AppTextInput({icon, width = "100%", ...otherProps}) {
 const styles = StyleSheet.create({
     container:{
         backgroundColor: defaultStyles.colours.light,
-        borderRadius: 25,
+        borderRadius: 50,
         flexDirection: "row", 
-        padding: 15,
+        padding: 5,
         marginVertical: 10
     }, 
     icon:{

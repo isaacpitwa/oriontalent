@@ -1,38 +1,106 @@
 import React from "react";
-import { Image, ImageBackground, StyleSheet , View, Text } from 'react-native'
+import { Image, ImageBackground, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
 
 import Screen from "../components/Screen";
 import colours from "../config/colours";
+import AppForm from "../components/forms/AppForm";
+import AppText from "../components/AppText";
+import AppFormField from "../components/forms/AppFormField";
+import SubmitButton from "../components/forms/SubmitButton";
+
+import useAuth from "../auth/useAuth";
+import authApi from "../api/auth";
 
 function Signin () {
-    return (
-        <Screen style={styles.container}>
 
+    const handleSubmit = async (values) => {
+        console.log(values);
+        const result = await authApi.signin(values);
+        console.log(JSON.stringify(result))
+    }
+
+    return (
+        <KeyboardAvoidingView 
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            style={styles.container}>
+
+            <View
+                style={styles.form}
+            >
             <View style={styles.logoContainer}>
                 <Image style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
             </View>
+            <AppForm 
+                initialValues={{
+                    email: "",
+                    password: ""
+                }}
+                onSubmit={handleSubmit}
+                
+            >
+                <View style={styles.banner}>
+                    <AppText>Sign in to Orion.</AppText>
+                </View>
+                <AppFormField 
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    icon="at"
+                    keyboardType="email-address"
+                    placeholder="Email address"
+                    name="email"
+                    width="90%"
+                    textContentType="name"
+                />
+                <AppFormField
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    icon="lock"
+                    placeholder="Password"
+                    textContentType="password"
+                    secureTextEntry
+                    width="90%"
+                    name="password"
+                />
+                <View style={styles.submit}>
+                    <SubmitButton title="Sign in"/>
+                </View>
+            </AppForm>
+            </View>
             
-        </Screen>
+        </KeyboardAvoidingView>
     )
 }
 
 const styles = StyleSheet.create({
-    container :{
-        backgroundColor : colours.backgroundShade,
+    container : {
         flex: 1,
         flexDirection: "column",
-        justifyContent: "flex-end",
-        alignItems: "center"
+        justifyContent: "flex-start",
+        alignItems: "center",
+        paddingBottom: 80,
+        width: "100%"
     },
-    logo:{
+    banner: {
+        paddingBottom: 20,
+    },
+    form: {
+        paddingBottom: 50,
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+    },
+    logo: {
         width: 220,
         height: 220,
     },
-    logoContainer:{
-        position: "absolute",
-        top: 70,
+    logoContainer: {
         alignItems: "center"
     },
+    submit: {
+        flexDirection: "column",
+        width: "100%",
+        padding: 20,
+    }
 })
 
 export default Signin;
