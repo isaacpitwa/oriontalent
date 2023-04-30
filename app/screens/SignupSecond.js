@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { StyleSheet, View, Dimensions, KeyboardAvoidingView, FlatList } from "react-native";
 import Button from "../components/PaperComponents/Button";
 
@@ -7,16 +7,22 @@ import Screen from "../components/Screen";
 import AppText from "../components/AppText";
 import AppModal from '../components/AppModal';
 //TODO - fetch this from server later
-import interests from "../util/types.json"
+import categoriesApi from "../api/categories";
+import useAuth from "../auth/useAuth";
+import auth from '../api/auth';
 
 // TODO - users should be able to select modal content as normal
-// API layer
+// API layer {route, navigation}
 
-function SignupSecond({route, navigation}){
+function SignupSecond(){
 
-    const { data } = route.params;
-    console.log("data from params :" + data);
+    let temp = "newemail@gmail.com"
 
+    // const { data } = route.params;
+    // console.log("data from params :" + data);
+    const auth = useAuth();
+    const [categories, setCategories] = useState(null);
+    const [loading, setLoading] = useState(true);
     const [selectedTypes, setSelect] = useState([]);
     const [disable, setDisable] = useState(false);
     const [modalVisible, setModalVisible] = useState(false);
@@ -25,6 +31,18 @@ function SignupSecond({route, navigation}){
 
     const showModal = () => setModalVisible(true);
     const hideModal = () => setModalVisible(false);
+
+    useEffect(() => {
+        const fetchCategories = async () => {
+            setLoading(true);
+            const fetchedCategories = await categoriesApi.getCategories();
+            const {data} = fetchedCategories;
+            setCategories(data);
+            setLoading(false);
+        }
+        fetchCategories();
+    }, []);
+
 
     const handlePressed = (type) => {
         if (selectedTypes.includes(type)) {
@@ -39,26 +57,58 @@ function SignupSecond({route, navigation}){
                 setDisable(true);
             }
         }
-        if(interests.find((item) => item.type === type).subTypes.length > 0
+        if(categories.find((item) => item.type === type).subTypes.length > 0
             && !selectedTypes.includes(type)
         ){
-            setModalContent(interests.find((item) => item.type === type).subTypes);
+            setModalContent(categories.find((item) => item.type === type).subTypes);
             showModal();
             console.log("show modal");
         }
         
     };
+
+    const handleSubCategoriesPress = (type) => {
+        console.log("sub type pressed " + selectedTypes);
+        if (selectedTypes.includes(type)) {
+
+            setSelect(selectedTypes.filter((item) => item !== type));
+            setDisable(false);
+
+        } else if (selectedTypes.length < 3) {
+            
+            setSelect([...selectedTypes, type]);
+            if (selectedTypes.length + 1 === 3) {
+                setDisable(true);
+            }
+        }
+    }
+
+    const createProfile = async () => {
+        const result = await categoriesApi.updateCategories(temp, selectedTypes);
+        if(!result.ok){
+            console.log("Could not update categories");
+        }
+        let {data} = result
+        if(result.ok){
+            auth.logIn(result.data);
+        }
+    }
+
     return(
             <Screen style={styles.screenContainer}>
-
                 <AppModal  visibility={modalVisible}  handleClose={hideModal} >
                     <View style={styles.modalContainer}>
                         <View style={styles.modalContent}>
                             <FlatList
                                 data={modalConten}
-                                numColumns={4}
+                                numColumns={3}
                                 renderItem={({item}) => (
-                                    <Button title={item} style={styles.button} type="contained" />
+                                    <Button 
+                                        title={item} 
+                                        style={styles.button} 
+                                        onPress={() => handleSubCategoriesPress(item)}
+                                        type={selectedTypes.includes(item) ? "contained" : "outlined"}
+                                    />
                                 )}
                             />
                         </View>
@@ -74,7 +124,7 @@ function SignupSecond({route, navigation}){
                 <View style={styles.flatlist}>
                     <FlatList 
                             
-                            data={interests}
+                            data={categories}
                             numColumns={3}
                             renderItem={({item}) => {
                                 return(
@@ -88,13 +138,13 @@ function SignupSecond({route, navigation}){
                                 )
                                 
                             }}
-                            scrollEnabled={false}
+                            scrollEnabled={true}
                             keyExtractor={(item) => item.type}
                         />
                 </View>
                 <View style={styles.bottomContainer}>
                     <View style={styles.bottomRight}>
-                        <Button title="Create Profile" style={styles.CreateButton} type="contained"/>
+                        <Button title="Create Profile" style={styles.CreateButton} type="contained" onPress={createProfile}/>
                     </View>
                 </View>
             </Screen>
@@ -128,20 +178,21 @@ const styles = StyleSheet.create({
     flatlist:{
         margin: 0,
         padding: 0,
-        height: "60%",
+        height: "75%",
     },
     modalContainer : {
-        height: "50%",
+        height: "60%",
         flexDirection: "column",
         justifyContent: "flex-end",
         alignItems: "center",
         margin: 10,
         borderRadius: 30,
-        backgroundColor: colours.tertiaryColour,
+        backgroundColor: colours.white,
         shadowOpacity: 0.25,
     },
     modalContent : {
         flex: 1,
+        padding:20
     },
     modalFooter:{
         margin: 10,
