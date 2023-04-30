@@ -12,6 +12,7 @@ import theme from './app/config/theme';
 
 import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import AuthNavigator from './app/navigation/authNavigation';
+import AppNavigator from './app/navigation/AppNavigator';
 import AuthContext from './app/auth/context';
 
 // Testing Screen - Delete later
@@ -22,17 +23,10 @@ export default function App() {
 
   return (
     <AuthContext.Provider value={{user, setUser}}>
-      <PaperProvider>
-        <NavigationContainer>
-            {/* <WelcomeSreen />
-          <ProfilePage />
-          <Test/> */}
-          {/* <SignupFirst/> */}
-          {/* <AuthNavigator /> */}
-          {/* <Signin /> */}
-          <TestScreen />
-        </NavigationContainer>
-      </PaperProvider>
+      <NavigationContainer>
+        {/* {user ? <AppNavigator /> : <AuthNavigator />} */}
+        <TestScreen />
+      </NavigationContainer>
     </AuthContext.Provider>
   );
 }
