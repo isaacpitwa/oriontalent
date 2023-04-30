@@ -9,25 +9,30 @@ import FeedScreen from './app/screens/FeedScreen';
 import ProfilePage from './app/screens/ProfileScreen';
 import { Provider as PaperProvider } from 'react-native-paper'
 import theme from './app/config/theme';
-import Test from './app/screens/testScreen';
 
 import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import AuthNavigator from './app/navigation/authNavigation';
 import AuthContext from './app/auth/context';
+
+// Testing Screen - Delete later
+import TestScreen from './app/screens/testScreen';
 
 export default function App() {
   const [user, setUser] = useState();
 
   return (
     <AuthContext.Provider value={{user, setUser}}>
-      <NavigationContainer>
-          {/* <WelcomeSreen />
-        <ProfilePage />
-        <Test/> */}
-        {/* <SignupFirst/> */}
-        <AuthNavigator />
-        {/* <Signin /> */}
-      </NavigationContainer>
+      <PaperProvider>
+        <NavigationContainer>
+            {/* <WelcomeSreen />
+          <ProfilePage />
+          <Test/> */}
+          {/* <SignupFirst/> */}
+          {/* <AuthNavigator /> */}
+          {/* <Signin /> */}
+          <TestScreen />
+        </NavigationContainer>
+      </PaperProvider>
     </AuthContext.Provider>
   );
 }
