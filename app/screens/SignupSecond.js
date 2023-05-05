@@ -14,12 +14,12 @@ import auth from '../api/auth';
 // TODO - users should be able to select modal content as normal
 // API layer {route, navigation}
 
-function SignupSecond(){
+function SignupSecond({route, navigation}){
 
     let temp = "newemail@gmail.com"
 
-    // const { data } = route.params;
-    // console.log("data from params :" + data);
+    const { data } = route.params;
+    console.log("data from params :" + data);
     const auth = useAuth();
     const [categories, setCategories] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -83,8 +83,8 @@ function SignupSecond(){
         }
     }
 
-    const createProfile = async () => {
-        const result = await categoriesApi.updateCategories(temp, selectedTypes);
+    const createProfile = async (email) => {
+        const result = await categoriesApi.updateCategories(email, selectedTypes);
         if(!result.ok){
             console.log("Could not update categories");
         }
@@ -144,7 +144,7 @@ function SignupSecond(){
                 </View>
                 <View style={styles.bottomContainer}>
                     <View style={styles.bottomRight}>
-                        <Button title="Create Profile" style={styles.CreateButton} type="contained" onPress={createProfile}/>
+                        <Button title="Create Profile" style={styles.CreateButton} type="contained" onPress={() => createProfile(data)}/>
                     </View>
                 </View>
             </Screen>
