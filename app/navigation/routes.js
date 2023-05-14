@@ -1,4 +1,4 @@
-export default Object.freeze({
+ export default Object.freeze({
     SIGNUP: "Signup",
     SIGNIN: "Signin",
     SIGNUPSECOND: "SignupSecond",

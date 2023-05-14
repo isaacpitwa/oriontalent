@@ -16,10 +16,7 @@ import auth from '../api/auth';
 
 function SignupSecond({route, navigation}){
 
-    let temp = "newemail@gmail.com"
-
     const { data } = route.params;
-    console.log("data from params :" + data);
     const auth = useAuth();
     const [categories, setCategories] = useState(null);
     const [loading, setLoading] = useState(true);

@@ -29,59 +29,61 @@ function SignupFirst({navigation}){
     }
 
     return(
-            <Screen style={styles.container}>
-                <AppForm
-                    initialValues={{
-                        image: ""
-                    }}
-                    onSubmit={handleSubmit}
-                >
-                    <View style={styles.banner}>
-                        <AppText>Sign up with Orion</AppText>
-                    </View>
-                    <FormSingleImagePicker name="image" />
-                    <AppFormField 
-                        autoCapitalize="none"
-                        autoCorrect={false}
-                        icon="at"
-                        keyboardType="email-address"
-                        placeholder="Email address"
-                        name="email"
-                        width="90%"
-                        textContentType="name"/>
-                    <AppFormField 
-                        autoCapitalize="words"
-                        autoCorrect={false}
-                        icon="account"
-                        keyboardType="default"
-                        placeholder="Full name"
-                        name="fullname"
-                        width="90%"
-                        textContentType="name"/>
-                    <AppFormField 
-                        autoCapitalize="words"
-                        autoCorrect={false}
-                        icon="map-marker"
-                        keyboardType="default"
-                        placeholder="Your location"
-                        name="location"
-                        width="90%"
-                        textContentType="name"/>
-                    <AppFormField
-                        autoCapitalize="none"
-                        autoCorrect={false}
-                        icon="lock"
-                        placeholder="Password"
-                        textContentType="password"
-                        secureTextEntry
-                        width="90%"
-                        name="password"
-                    />
-                    <View style={styles.submit}>
-                        <SubmitButton title="Next"/>
-                    </View>
-                </AppForm>
-                
+            <Screen>
+                <KeyboardAvoidingView 
+                    behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
+                    <AppForm
+                        initialValues={{
+                            image: ""
+                        }}
+                        onSubmit={handleSubmit}
+                    >
+                        <View style={styles.banner}>
+                            <AppText>Sign up with Orion</AppText>
+                        </View>
+                        <FormSingleImagePicker name="image" />
+                        <AppFormField 
+                            autoCapitalize="none"
+                            autoCorrect={false}
+                            icon="at"
+                            keyboardType="email-address"
+                            placeholder="Email address"
+                            name="email"
+                            width="90%"
+                            textContentType="name"/>
+                        <AppFormField 
+                            autoCapitalize="words"
+                            autoCorrect={false}
+                            icon="account"
+                            keyboardType="default"
+                            placeholder="Full name"
+                            name="fullname"
+                            width="90%"
+                            textContentType="name"/>
+                        <AppFormField 
+                            autoCapitalize="words"
+                            autoCorrect={false}
+                            icon="map-marker"
+                            keyboardType="default"
+                            placeholder="Your location"
+                            name="location"
+                            width="90%"
+                            textContentType="name"/>
+                        <AppFormField
+                            autoCapitalize="none"
+                            autoCorrect={false}
+                            icon="lock"
+                            placeholder="Password"
+                            textContentType="password"
+                            secureTextEntry
+                            width="90%"
+                            name="password"
+                        />
+                        <View style={styles.submit}>
+                            <SubmitButton title="Next"/>
+                        </View>
+                    </AppForm>
+                </KeyboardAvoidingView>
             </Screen>
     )
 }

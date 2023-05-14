@@ -12,7 +12,7 @@ function Feed({avatar, title, feedImage, numOfLikes, numOfComments, handleConten
             <View style={styles.detailsContainer}>
                 <AppText style={styles.title}>{title}</AppText>
                 {feedImage && 
-                    <TouchableHighlight underlayColor={colours.light} onPress={handleContentPress}>
+                    <TouchableHighlight style={styles.touchableHighlight} underlayColor={colours.light} onPress={handleContentPress}>
                         <Image style={styles.feedImage} source={feedImage}/>
                     </TouchableHighlight>
                 }
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
         alignItems: "flex-start",
         flexDirection: "row",
         padding: 15, 
-        backgroundColor: colours.light
+        backgroundColor: "grey",
     },
     detailsContainer:{
         flex: 1,
@@ -83,7 +83,8 @@ const styles = StyleSheet.create({
     },
     feedImage :{
         height : 200,
-        width: "100%"
+        width: "100%",
+        borderRadius: 20,
     },
     commentIcon:{
 
@@ -93,6 +94,9 @@ const styles = StyleSheet.create({
         color: colours.black,
         marginTop: 5,
         marginBottom: 5
+    }, 
+    touchableHighlight :{
+        botderRadius: 30,
     }
 })
 
