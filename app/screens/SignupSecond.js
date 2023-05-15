@@ -12,7 +12,6 @@ import useAuth from "../auth/useAuth";
 import auth from '../api/auth';
 
 // TODO - users should be able to select modal content as normal
-// API layer {route, navigation}
 
 function SignupSecond({route, navigation}){
 

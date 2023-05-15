@@ -14,10 +14,9 @@ import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import AuthNavigator from './app/navigation/authNavigation';
 import AppNavigator from './app/navigation/AppNavigator';
 import AuthContext from './app/auth/context';
-
+import RecoveryDigits from './app/screens/RecoveryDigits';
 // Testing Screen - Delete later
-import TestScreen from './app/screens/testScreen';
-
+import RequestRecoveryDigits from './app/screens/RequestRecoveryDigits';
 export default function App() {
   const [user, setUser] = useState();
 
@@ -25,7 +24,7 @@ export default function App() {
     <AuthContext.Provider value={{user, setUser}}>
       <NavigationContainer>
         {user ? <AppNavigator /> : <AuthNavigator />}
-        {/* <TestScreen /> */}
+        {/* <RequestRecoveryDigits /> */}
       </NavigationContainer>
     </AuthContext.Provider>
   );
