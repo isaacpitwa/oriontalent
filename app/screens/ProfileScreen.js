@@ -1,23 +1,45 @@
-import react from "react";
+import react, { useEffect, useCallback, useState } from "react";
 import { StyleSheet, View, Text } from 'react-native'
 import { Avatar } from 'react-native-paper'
 
 import Screen from "../components/Screen";
 
+import me from '../api/me'
+
 const ProfileScreen = () => {
+    // Retrival and storing of user data for profile screen
+    const [user, setUser] = useState();
+    const [loading, setLoading] = useState(false);
+    const fetchProfile = useCallback(async () => {
+        const { data } = await me.getuser();
+        setUser(data);
+    }, []);
+
+    useEffect(() => {
+        setLoading(true);
+        fetchProfile().catch((error) => console.log(error));
+        setLoading(false);
+        console.log(user);
+    }, [fetchProfile]);
     return (
         <Screen style={styles.container}>
-            <View style={styles.profileSection}>
-                <View style={styles.leftSection}>
-                    <Avatar.Image size={100} source={require("../assets/placeholder_profile.jpg")} />
-                </View>
-                <View style={styles.rightSection}>
+            {!loading && user && 
+                <>
+                    <View style={styles.profileSection}>
+                        <View style={styles.leftSection}>
+                            <Avatar.Image size={100} source={{
+                                uri: "https://picsum.photos/200/300"
+                            }} />
+                        </View>
+                        <View style={styles.rightSection}>
 
-                </View>
-            </View>
-            <View style={styles.content}>
-                <Text>Content</Text>
-            </View>
+                        </View>
+                    </View>
+                    <View style={styles.content}>
+                        <Text>Content</Text>
+                    </View>
+                </>
+            }
         </Screen>
     );
 };

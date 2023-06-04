@@ -65,7 +65,7 @@ function NewPassword ({route, navigation}) {
                     }}
                 />
                 <View style={styles.submit}>
-                    <SubmitButton title="Request recovery digits"/>
+                    <SubmitButton title="Update password"/>
                 </View>
             </AppForm>   
         </Screen>

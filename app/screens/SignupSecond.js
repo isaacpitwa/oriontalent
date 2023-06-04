@@ -64,7 +64,6 @@ function SignupSecond({route, navigation}){
     };
 
     const handleSubCategoriesPress = (type) => {
-        console.log("sub type pressed " + selectedTypes);
         if (selectedTypes.includes(type)) {
 
             setSelect(selectedTypes.filter((item) => item !== type));
