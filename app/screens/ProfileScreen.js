@@ -12,6 +12,7 @@ const ProfileScreen = () => {
     const [loading, setLoading] = useState(false);
     const fetchProfile = useCallback(async () => {
         const { data } = await me.getuser();
+        console.log(data);
         setUser(data);
     }, []);
 
@@ -28,7 +29,7 @@ const ProfileScreen = () => {
                     <View style={styles.profileSection}>
                         <View style={styles.leftSection}>
                             <Avatar.Image size={100} source={{
-                                uri: "https://picsum.photos/200/300"
+                                uri: user.profileImage
                             }} />
                         </View>
                         <View style={styles.rightSection}>
