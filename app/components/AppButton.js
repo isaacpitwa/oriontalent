@@ -1,5 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+
 import colours from "../config/colours";
 
 function AppButton ({title, onPress, colour="primaryColour", selected = false}) {

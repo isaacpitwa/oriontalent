@@ -1,6 +1,6 @@
-import react, { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState } from "react";
 import { StyleSheet, View, Text } from 'react-native'
-import { Avatar } from 'react-native-paper'
+import { Avatar  } from 'react-native-paper'
 
 import Screen from "../components/Screen";
 
@@ -22,6 +22,7 @@ const ProfileScreen = () => {
         setLoading(false);
         console.log(user);
     }, [fetchProfile]);
+
     return (
         <Screen style={styles.container}>
             {!loading && user && 
@@ -33,7 +34,9 @@ const ProfileScreen = () => {
                             }} />
                         </View>
                         <View style={styles.rightSection}>
-
+                            <View style={styles.mediaSection}>
+                                
+                            </View>
                         </View>
                     </View>
                     <View style={styles.content}>
@@ -61,7 +64,11 @@ const styles = StyleSheet.create({
     },
     rightSection: {
         flex: 1,
-        backgroundColor: "green"
+        backgroundColor: "green",
+        flexDirection: "column"
+    },
+    mediaSection:{
+        backgroundColor: "yellow",
     },
     content: {
         flex: 1,

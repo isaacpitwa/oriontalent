@@ -1,10 +1,10 @@
 import React from 'react'
 import {useFormikContext} from 'formik';
 
-import ImageInputList from '../ImageInputList';
+import MultipleImageInput from '../MultipleImageInput';
 import ErrorMessage from './ErrorMessage';
 
-function FormMultipleImagePicker({name}) {
+function FormMultipleImagePicker({name, style}) {
     const {errors, setFieldValue, touched, values} = useFormikContext();
     const imageUris = values[name];
 
@@ -18,10 +18,11 @@ function FormMultipleImagePicker({name}) {
 
     return (
         <>
-            <ImageInputList 
+            <MultipleImageInput 
                 imageUris={imageUris}
                 onAddImage={handleAdd}
                 onRemoveImage={handleRemove}
+                style={style}
             />
             <ErrorMessage error={errors[name]} visible={touched[name]} />
         </>
