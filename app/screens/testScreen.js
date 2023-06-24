@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, TextInput, Modal, TouchableWithoutFeedback, Pressable, Dimensions  } from 'react-native';
+import { View, StyleSheet, TextInput, Modal, FlatList, Pressable, TouchableOpacity  } from 'react-native';
 import { Avatar, IconButton, Text } from 'react-native-paper';
 import AppForm from '../components/forms/AppForm';
 import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker';
 import AppTextInput from '../components/AppTextInput';
 import colours from '../config/colours';
-
 import Screen from '../components/Screen';
+
+import LocationItem from '../components/feed/LocationItem';
+import SubmitButtonIcon from '../components/forms/SubmitButtonIcon';
+
 
 function textScreen() {
     const [modalVisible, setModalVisible] = useState(false);
     const [text, setText] = useState('');
     const [wordCount, setWordCount] = useState(0); 
+    const [selectedId, setSelectedId] = useState();
 
     const [cameraVisible, setCameraVisible] = useState(false);
     const [height, setHeight] = useState(0); // dynamic height initialized to 0
@@ -19,6 +23,23 @@ function textScreen() {
     const cameraClicked = () => {
         setCameraVisible(!cameraVisible);
     }
+
+    const renderItem = ({item}) => {
+        const backgroundColor = item.id === selectedId ?  colours.backgroundShade :  colours.background;
+        const color = 'black';
+    
+        return (
+          <LocationItem
+            item={item}
+            onPress={() => {
+                setSelectedId(item.id)
+                setModalVisible(!modalVisible)
+            }}
+            backgroundColor={backgroundColor}
+            textColor={color}
+          />
+        );
+      };
 
     const handleTextChange = (inputText) => {
         const words = inputText.trim().split(/\s+/).filter(Boolean); // Split by whitespace and filter out empty strings
@@ -29,16 +50,43 @@ function textScreen() {
         } else {
             setWordCount(50 - words.length); // Update word count
         }
-
     }
 
     const handleLocationSelect = () => {
         setModalVisible(!modalVisible);
     }
 
+    const DATA = [
+        {
+          id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+          title: 'First Item',
+        },
+        {
+          id: '3ac68afc-c605-48d3-a4f8-fbd91aa97f63',
+          title: 'Second Item',
+        },
+        {
+          id: '58694a0f-3da1-471f-bd96-145571e29d72',
+          title: 'Third Item',
+        },
+      ];
+
+    const handleSubmit = (values) => {
+        console.log(values);
+    }
+
+    const findLocation = (value) => {
+        console.log(value);
+    }
 
   return (
     <Screen>
+        <AppForm
+            initialValues={{
+                images: []
+            }}
+            onSubmit={handleSubmit} 
+        >
         <View style={styles.main}>
             <View style={styles.topSection}>
                     <View style={styles.profileImage}>
@@ -60,11 +108,10 @@ function textScreen() {
                             />
                         </View>
                         <View style={styles.postBox}>
-                            <IconButton
-                                    icon="rocket-launch"
-                                    size={33}
-                                    onPress={() => console.log('Pressed')}
-                                />
+                            <SubmitButtonIcon
+                                icon="rocket-launch"
+                                size={33}
+                            />
                         </View>
                     </View>
             </View>
@@ -83,18 +130,14 @@ function textScreen() {
                     }}
                     placeholder="Type here..."
                 />
+
                 <View style={styles.wordCount}>
+                    <Text variant="bodySmall">{selectedId}</Text>
                     <Text variant="bodySmall">{wordCount}/50</Text>
                 </View>
-                <AppForm
-                    initialValues={{
-                        images: []
-                    }}
-                >
-                    {cameraVisible && <FormMultipleImagePicker name={"images"} style={{  }}/>}
+
+                {cameraVisible && <FormMultipleImagePicker name={"images"} style={{  }}/>}
                     
-                </AppForm>
-                
                 <Modal
                     animationType="slide"
                     transparent={true}
@@ -110,7 +153,14 @@ function textScreen() {
                                         <Text style={styles.textStyle}>Close</Text>
                                     </Pressable>
                                     <View style={styles.locationInput}>
-                                     <AppTextInput icon="map-search"/>
+                                        <AppTextInput onChangeText={findLocation} icon="map-search" textInputStyle={{ fontSize: 15}} />
+                                        <FlatList
+                                            data={DATA}
+                                            refreshing={true}
+                                            renderItem={renderItem}
+                                            keyExtractor={item => item.id}
+                                            extraData={selectedId}
+                                        />
                                     </View>
                                 </View>
                             </View>
@@ -119,10 +169,10 @@ function textScreen() {
 
             </View>
         </View>
+        </AppForm>
     </Screen>   
   );
 }
-const screenHeight = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
     main:{
@@ -160,7 +210,6 @@ const styles = StyleSheet.create({
     },
     textArea: {
         height: 180, 
-
         padding: 10,
         textAlignVertical: 'top'
     },
@@ -169,14 +218,10 @@ const styles = StyleSheet.create({
         justifyContent: "flex-end",
         paddingRight: 10,
     },
-
-
-
     container: {
-        // flex: 1,
         height: "80%",
         marginTop: 'auto',
-        justifyContent: 'top',
+        justifyContent: 'flex-start',
         radius: 30,
         alignItems: 'center',
         borderTopLeftRadius: 30,
@@ -188,12 +233,12 @@ const styles = StyleSheet.create({
         backgroundColor: colours.background,
         width: "100%",
         alignItems: 'center',
-        padding: 20,
+        padding: 10,
 
     },
     locationInput: {
         width: "100%",
-        marginTop: 20,
+        marginTop: 10,
     }
 
 

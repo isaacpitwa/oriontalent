@@ -4,13 +4,13 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import defaultStyles from '../config/styles'
 
-function AppTextInput({icon, width = "100%", ...otherProps}) {
+function AppTextInput({icon, textInputStyle, width = "100%", ...otherProps}) {
     return (
         <View style={[styles.container, {width}]}>
             {icon && <MaterialCommunityIcons name={icon} size={20} color={defaultStyles.colours.medium} style={styles.icon} />}
             <TextInput 
                 placeholderTextColor={defaultStyles.colours.medium}
-                style={[defaultStyles.text, styles.text]} {...otherProps}/>
+                style={[defaultStyles.text, styles.text, textInputStyle]} {...otherProps}/>
         </View>
     );
 }
