@@ -4,7 +4,7 @@ import { useFormikContext } from 'formik';
 import SingleImageInput from "../SingleImageInput";
 import ErrorMessage from "./ErrorMessage";
 
-function FormSingleImagePicker({name}){
+function FormSingleImagePicker({name, style}){
     const {errors, setFieldValue, touched, values} = useFormikContext();
     const imageURI = values[name];
 
@@ -22,6 +22,7 @@ function FormSingleImagePicker({name}){
                 onAddImage={handleAdd}
                 onRemoveImage={handleRemove}
                 imageUri={imageURI}
+                style={style}
             />
             <ErrorMessage error={errors[name]} visible={touched[name]} />
         </>

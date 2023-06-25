@@ -1,31 +1,37 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { View, StyleSheet, TextInput, Modal, FlatList, Pressable, TouchableOpacity  } from 'react-native';
+import { View, StyleSheet, TextInput  } from 'react-native';
 import { Avatar, IconButton, Text, Chip } from 'react-native-paper';
 import AppForm from '../components/forms/AppForm';
 import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker';
-import AppTextInput from '../components/AppTextInput';
 import colours from '../config/colours';
 import Screen from '../components/Screen';
-import me from '../api/me'
 
-import LocationItem from '../components/feed/LocationItem';
+import me from '../api/me'
+import useLocation from '../hooks/useLocation';
+
 import SubmitButtonIcon from '../components/forms/SubmitButtonIcon';
 import AppChip from '../components/AppChip';
 
+import CategorySelectorModal from '../components/feed/CategorySelector';
+import LocationPickModal from '../components/feed/LocationPickModal';
+
 function CreatePost() {
-    const [modalVisible, setModalVisible] = useState(false);
+    const location = useLocation();
+    const [locationmodalVisible, setLocationModalVisible] = useState(false);
+    const [categoryModalVisible, setCategoryModalVisible] = useState(false)
     const [text, setText] = useState('');
     const [wordCount, setWordCount] = useState(0); 
-    const [selectedId, setSelectedId] = useState();
+    const [selectedLocation, setSelectedLocation] = useState();
+    const [ postCategories, setPostCategories ] = useState();
     const [user, setUser] = useState();
     const [loading, setLoading] = useState(false);
 
     const [cameraVisible, setCameraVisible] = useState(false);
     const [height, setHeight] = useState(0); // dynamic height initialized to 0
 
-    const fetchProfile = useCallback(async () => {
+    const fetchProfile = useCallback( async () => {
         const { data } = await me.getuser();
-        console.log(data);
+        console.log(typeof data);
         setUser(data);
     }, []);
 
@@ -37,25 +43,7 @@ function CreatePost() {
         setLoading(true);
         fetchProfile().catch((error) => console.log(error));
         setLoading(false);
-        console.log(user);
     }, [fetchProfile]);
-
-    const renderItem = ({item}) => {
-        const backgroundColor = item.id === selectedId ?  colours.backgroundShade :  colours.background;
-        const color = 'black';
-    
-        return (
-          <LocationItem
-            item={item}
-            onPress={() => {
-                setSelectedId(item.id)
-                setModalVisible(!modalVisible)
-            }}
-            backgroundColor={backgroundColor}
-            textColor={color}
-          />
-        );
-      };
 
     const handleTextChange = (inputText) => {
         const words = inputText.trim().split(/\s+/).filter(Boolean); // Split by whitespace and filter out empty strings
@@ -69,31 +57,34 @@ function CreatePost() {
     }
 
     const handleLocationSelect = () => {
-        setModalVisible(!modalVisible);
+        setLocationModalVisible(!locationmodalVisible);
     }
 
-    const DATA = [
-        {
-          id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-          title: 'First Item',
-        },
-        {
-          id: '3ac68afc-c605-48d3-a4f8-fbd91aa97f63',
-          title: 'Second Item',
-        },
-        {
-          id: '58694a0f-3da1-471f-bd96-145571e29d72',
-          title: 'Third Item',
-        },
-      ];
+    const handleCategorySelect = () => {
+        setCategoryModalVisible(!categoryModalVisible)
+    }
 
     const handleSubmit = (values) => {
         console.log(values);
     }
 
-    const findLocation = (value) => {
-        console.log(value);
+    const seletedLocation = (selectedLocationData) => {
+        setSelectedLocation(selectedLocationData);
     }
+    const removeLocationChip = () => {
+        setSelectedLocation(null);
+    }
+    const selectedCategories = (selectedCategoryData) => {
+        setPostCategories(selectedCategoryData);
+    }
+    const closeLocationModal = () => setLocationModalVisible(!locationmodalVisible)
+    const closeCategoryModal = () => setCategoryModalVisible(!categoryModalVisible)
+
+    const handleRemoveCategories = (category) => {
+        setPostCategories((prevCategories) =>
+            prevCategories.filter((item) => item !== category)
+        );
+    };
 
   return (
     <Screen>
@@ -124,6 +115,11 @@ function CreatePost() {
                                 size={25}
                                 onPress={handleLocationSelect}
                             />
+                            <IconButton
+                                icon="table-of-contents"
+                                size={25}
+                                onPress={handleCategorySelect}
+                            />
                         </View>
                         <View style={styles.postBox}>
                             <SubmitButtonIcon
@@ -153,44 +149,49 @@ function CreatePost() {
                     <Text variant="bodySmall">{wordCount}/50</Text>
                 </View>
 
-                {cameraVisible && <FormMultipleImagePicker name={"images"} style={{  }}/>}
+                {cameraVisible && <FormMultipleImagePicker name={"images"} style={{ borderRadius: 10 }}/>}
+
                 <View style={styles.locationSection}>
-                <AppChip 
-                        icon="map-marker"
-                        title={"Example Chip"}
-                        closable={true}
-                        onPressClose={() => console.log("Pressed")}
-                    />
+                    {
+                        selectedLocation &&
+                        <AppChip 
+                                icon="map-marker"
+                                title={selectedLocation}
+                                closable={true}
+                                onPressClose={removeLocationChip}
+                            />
+                    }
                 </View>
-                <Modal
-                    animationType="slide"
-                    transparent={true}
-                    visible={modalVisible}
-                    onRequestClose={() => setModalVisible(!modalVisible)}>
-
-                    <Screen style={{ flex: 1, backgroundColor: "transparent" }}> 
-                            <View style={styles.container}>
-                                <View style={styles.modalContent}>
-                                    <Pressable
-                                        style={[styles.button, styles.buttonClose]}
-                                        onPress={() => setModalVisible(!modalVisible)}>
-                                        <Text style={styles.textStyle}>Close</Text>
-                                    </Pressable>
-                                    <View style={styles.locationInput}>
-                                        <AppTextInput onChangeText={findLocation} icon="map-search" textInputStyle={{ fontSize: 15}} />
-                                        <FlatList
-                                            data={DATA}
-                                            refreshing={true}
-                                            renderItem={renderItem}
-                                            keyExtractor={item => item.id}
-                                            extraData={selectedId}
-                                        />
-                                    </View>
-                                </View>
-                            </View>
-                    </Screen>
-                </Modal>
-
+                <View style={styles.categoriesSection}>
+                    {
+                        postCategories &&
+                        postCategories.map((category, index) => (
+                            <AppChip
+                                key={index}
+                                title={category}
+                                closable={true}
+                                onPressClose={() => handleRemoveCategories(category)}
+                            />
+                        ))
+                    }
+                </View>
+                
+                <LocationPickModal 
+                    visible={locationmodalVisible}
+                    onRequestClose={() => setLocationModalVisible(!locationmodalVisible)}
+                    modalClose={closeLocationModal}
+                    seletedLocation={seletedLocation}
+                />
+                {
+                    user &&
+                    <CategorySelectorModal 
+                        visible={categoryModalVisible}
+                        categories={user.skill_categories}
+                        onRequestClose={() => setCategoryModalVisible(!categoryModalVisible)}
+                        modalClose={closeCategoryModal}
+                        getSeletedCategories={selectedCategories}
+                    />
+                }
             </View>
         </View>
         </AppForm>
@@ -254,31 +255,13 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "flex-start",
         paddingRight: 10,
-    } ,
-    container: {
-        height: "80%",
-        marginTop: 'auto',
-        justifyContent: 'flex-start',
-        radius: 30,
-        alignItems: 'center',
-        borderTopLeftRadius: 30,
-        borderTopRightRadius: 30,
-        overflow: 'hidden',
     },
-    modalContent: {
-        height:"100%",
-        backgroundColor: colours.background,
-        width: "100%",
-        alignItems: 'center',
-        padding: 10,
-
-    },
-    locationInput: {
-        width: "100%",
-        marginTop: 10,
+    categoriesSection:{
+        paddingTop: 20,
+        flexDirection: "row",
+        justifyContent: "flex-start",
+        paddingRight: 10,
     }
-
-
 })
 
 export default CreatePost;

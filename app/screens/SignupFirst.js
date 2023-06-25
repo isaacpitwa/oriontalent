@@ -41,7 +41,7 @@ function SignupFirst({navigation}){
                         <View style={styles.banner}>
                             <AppText>Sign up with Orion</AppText>
                         </View>
-                        <FormSingleImagePicker name="image" />
+                        <FormSingleImagePicker name="image" style={{ borderRadius: 50 }}/>
                         <AppFormField 
                             autoCapitalize="none"
                             autoCorrect={false}
