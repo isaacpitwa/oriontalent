@@ -5,10 +5,10 @@ import AppForm from '../components/forms/AppForm';
 import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker';
 import colours from '../config/colours';
 import Screen from '../components/Screen';
+import useAuth from "../auth/useAuth";
 
-import me from '../api/me'
 import useLocation from '../hooks/useLocation';
-
+import feedApi from "../api/feed"
 import SubmitButtonIcon from '../components/forms/SubmitButtonIcon';
 import AppChip from '../components/AppChip';
 
@@ -16,34 +16,23 @@ import CategorySelectorModal from '../components/feed/CategorySelector';
 import LocationPickModal from '../components/feed/LocationPickModal';
 
 function CreatePost() {
-    const location = useLocation();
+    const location = useLocation(); //TODO location pick
+
+    const { user } = useAuth();
     const [locationmodalVisible, setLocationModalVisible] = useState(false);
     const [categoryModalVisible, setCategoryModalVisible] = useState(false)
     const [text, setText] = useState('');
     const [wordCount, setWordCount] = useState(0); 
     const [selectedLocation, setSelectedLocation] = useState();
-    const [ postCategories, setPostCategories ] = useState();
-    const [user, setUser] = useState();
+    const [postCategories, setPostCategories ] = useState([]);
     const [loading, setLoading] = useState(false);
 
     const [cameraVisible, setCameraVisible] = useState(false);
     const [height, setHeight] = useState(0); // dynamic height initialized to 0
 
-    const fetchProfile = useCallback( async () => {
-        const { data } = await me.getuser();
-        console.log(typeof data);
-        setUser(data);
-    }, []);
-
     const cameraClicked = () => {
         setCameraVisible(!cameraVisible);
     }
-
-    useEffect(() => {
-        setLoading(true);
-        fetchProfile().catch((error) => console.log(error));
-        setLoading(false);
-    }, [fetchProfile]);
 
     const handleTextChange = (inputText) => {
         const words = inputText.trim().split(/\s+/).filter(Boolean); // Split by whitespace and filter out empty strings
@@ -64,8 +53,18 @@ function CreatePost() {
         setCategoryModalVisible(!categoryModalVisible)
     }
 
-    const handleSubmit = (values) => {
-        console.log(values);
+    const handleSubmit = async ({images}) => {
+        const post = {
+            content: text,
+            location: selectedLocation,
+            categories: postCategories,
+            images,
+            author: user.user,
+        }
+
+        const result = await feedApi.createFeed(post);
+
+        console.log(post);
     }
 
     const seletedLocation = (selectedLocationData) => {

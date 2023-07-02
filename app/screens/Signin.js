@@ -15,7 +15,6 @@ import authApi from "../api/auth";
 function Signin ({navigation}) {
     const auth = useAuth();
     const handleSubmit = async (values) => {
-        console.log(values);
         const result = await authApi.signin(values);
         console.log(JSON.stringify(result))
         if(!result.ok) return alert("Could not log in the user");

@@ -4,7 +4,6 @@ import apiClient from "./client";
 const signin = ({email, password}) => apiClient.post("/api/auth/signin", { email, password });
 
 const signup = (profileData) => {
-    console.log("profileData" + profileData.image.name);
     const data = new FormData();
     data.append("email", profileData.email);
     data.append("password", profileData.password);
