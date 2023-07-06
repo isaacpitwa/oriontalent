@@ -5,10 +5,11 @@ import Screen from '../Screen';
 import AppTextInput from '../AppTextInput';
 import colours from '../../config/colours';
 import AppModal from '../AppModal';
+import AppText from '../AppText';
 
 import Button from '../PaperComponents/Button';
 
-function CategorySelectorModal({onRequestClose, visible, modalClose, categories , getSeletedCategories}) {
+function CategorySelectorModal({onRequestClose, visible, modalClose, categories, title, getSeletedCategories}) {
 
     const [selectedTypes, setSelect] = useState([]);
     const [selectedCategories, setSelectedCategories] = useState([]);
@@ -41,6 +42,9 @@ function CategorySelectorModal({onRequestClose, visible, modalClose, categories 
             >
                 <Screen style={{ flex: 1, backgroundColor: "transparent" }}> 
                     <View  style={styles.container}>
+                        <View style={styles.modalHeader}>
+                            <AppText style={{fontSize: 15}}>{title}</AppText>
+                        </View>
                         <View style={styles.modalContent}>
                             <FlatList
                                 data={categories}
@@ -89,6 +93,9 @@ const styles = StyleSheet.create({
         borderRadius: 30,
         alignItems: 'center',
         padding: 10,
+    },
+    modalHeader:{
+        margin: 10,
     },
     modalFooter:{
         margin: 10,

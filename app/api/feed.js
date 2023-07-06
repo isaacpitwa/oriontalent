@@ -26,6 +26,17 @@ const createFeed = (
     return apiClient.post("/api/feed", data, { headers });
 }
 
+const getFeeds = () => {
+    const token = authStorage.getToken();
+
+    const headers = {
+        'x-auth-token': token,
+    }
+
+    return apiClient.get("/api/feed", { headers });
+}
+
 export default {
-    createFeed
+    createFeed,
+    getFeeds,
 }

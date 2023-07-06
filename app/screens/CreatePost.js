@@ -1,9 +1,8 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { View, StyleSheet, TextInput  } from 'react-native';
-import { Avatar, IconButton, Text, Chip } from 'react-native-paper';
+import { View, StyleSheet, TextInput, Keyboard} from 'react-native';
+import { Avatar, IconButton, Text, Snackbar, ActivityIndicator } from 'react-native-paper';
 import AppForm from '../components/forms/AppForm';
 import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker';
-import colours from '../config/colours';
 import Screen from '../components/Screen';
 import useAuth from "../auth/useAuth";
 
@@ -11,7 +10,7 @@ import useLocation from '../hooks/useLocation';
 import feedApi from "../api/feed"
 import SubmitButtonIcon from '../components/forms/SubmitButtonIcon';
 import AppChip from '../components/AppChip';
-
+import colours from '../config/colours';
 import CategorySelectorModal from '../components/feed/CategorySelector';
 import LocationPickModal from '../components/feed/LocationPickModal';
 
@@ -26,13 +25,16 @@ function CreatePost() {
     const [selectedLocation, setSelectedLocation] = useState();
     const [postCategories, setPostCategories ] = useState([]);
     const [loading, setLoading] = useState(false);
-
+    const [snackbarVisible, setSnackbarVisible] = useState(false);
     const [cameraVisible, setCameraVisible] = useState(false);
     const [height, setHeight] = useState(0); // dynamic height initialized to 0
 
     const cameraClicked = () => {
         setCameraVisible(!cameraVisible);
     }
+
+    const onToggleSnackBar = () => setSnackbarVisible(!snackbarVisible);
+    const onDismissSnackBar = () => setSnackbarVisible(false);
 
     const handleTextChange = (inputText) => {
         const words = inputText.trim().split(/\s+/).filter(Boolean); // Split by whitespace and filter out empty strings
@@ -54,6 +56,8 @@ function CreatePost() {
     }
 
     const handleSubmit = async ({images}) => {
+        Keyboard.dismiss();
+        setLoading(true);
         const post = {
             content: text,
             location: selectedLocation,
@@ -63,8 +67,8 @@ function CreatePost() {
         }
 
         const result = await feedApi.createFeed(post);
-
-        console.log(post);
+        setLoading(false);
+        onToggleSnackBar();
     }
 
     const seletedLocation = (selectedLocationData) => {
@@ -121,20 +125,23 @@ function CreatePost() {
                             />
                         </View>
                         <View style={styles.postBox}>
-                            <SubmitButtonIcon
-                                icon="rocket-launch"
-                                size={33}
-                            />
+                            {
+                                loading ? <ActivityIndicator size={33} animating={true} color={colours.primary} /> :
+                                <SubmitButtonIcon
+                                    icon="rocket-launch"
+                                    size={33}
+                                />
+                            }
                         </View>
                     </View>
             </View>
+
             <View style={styles.bottomSection}>
                 <TextInput
                     style={[styles.textArea, {
                         height: Math.max(35, height),
                         maxHeight: 200
                     }]} 
-
                     onChangeText={handleTextChange}
                     value={text}
                     multiline={true} 
@@ -184,6 +191,7 @@ function CreatePost() {
                 {
                     user &&
                     <CategorySelectorModal 
+                        title={'Choose feed category'}
                         visible={categoryModalVisible}
                         categories={user.skill_categories}
                         onRequestClose={() => setCategoryModalVisible(!categoryModalVisible)}
@@ -194,6 +202,19 @@ function CreatePost() {
             </View>
         </View>
         </AppForm>
+        <Snackbar
+            visible={snackbarVisible}
+            onDismiss={onDismissSnackBar}
+            duration={3000}
+            action={{
+                label: 'Dismiss',
+                onPress: () => {
+                    onDismissSnackBar();
+                },
+            }}
+        >
+            Yay! Your post has been created!
+        </Snackbar>
     </Screen>   
   );
 }
@@ -238,6 +259,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: 'flex-end',
         flex: 1, 
+        paddingRight: "5%",
     },
     textArea: {
         height: 180, 
