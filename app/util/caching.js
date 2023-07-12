@@ -16,6 +16,13 @@ const store = async (key, value) => {
     }
 }
 
+const clear = async () => {
+    try {
+        await AsyncStorage.clear();
+    } catch (error) {
+        console.log(error);
+    }
+}
 
 const isExpired = (item) => {
     const now = moment(Date.now());
@@ -44,5 +51,6 @@ const get = async (key) => {
 
 export default {
     store,
-    get
+    get,
+    clear
 }

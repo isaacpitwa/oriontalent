@@ -55,7 +55,7 @@ function CreatePost() {
         setCategoryModalVisible(!categoryModalVisible)
     }
 
-    const handleSubmit = async ({images}) => {
+    const handleSubmit = async ({images}, {resetForm}) => {
         Keyboard.dismiss();
         setLoading(true);
         const post = {
@@ -69,6 +69,10 @@ function CreatePost() {
         const result = await feedApi.createFeed(post);
         setLoading(false);
         onToggleSnackBar();
+        resetForm();
+        setSelectedLocation(null);
+        setPostCategories([]);
+        setText('');
     }
 
     const seletedLocation = (selectedLocationData) => {
@@ -96,6 +100,7 @@ function CreatePost() {
                 images: []
             }}
             onSubmit={handleSubmit} 
+
         >
         <View style={styles.main}>
             <View style={styles.topSection}>

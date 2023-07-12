@@ -1,31 +1,17 @@
 import { useEffect, useCallback, useState } from "react";
-import { StyleSheet, View, Text } from 'react-native'
+import { StyleSheet, View, Text, Button } from 'react-native'
 import { Avatar  } from 'react-native-paper'
 
 import Screen from "../components/Screen";
-
-import me from '../api/me'
+import useAuth from "../auth/useAuth";
 
 const ProfileScreen = () => {
-    // Retrival and storing of user data for profile screen
-    const [user, setUser] = useState();
-    const [loading, setLoading] = useState(false);
-    const fetchProfile = useCallback(async () => {
-        const { data } = await me.getuser();
-        console.log(data);
-        setUser(data);
-    }, []);
 
-    useEffect(() => {
-        setLoading(true);
-        fetchProfile().catch((error) => console.log(error));
-        setLoading(false);
-        console.log(user);
-    }, [fetchProfile]);
-
+    const { user, logOut } = useAuth();
+    console.log(user);
     return (
         <Screen style={styles.container}>
-            {!loading && user && 
+            {user && 
                 <>
                     <View style={styles.profileSection}>
                         <View style={styles.leftSection}>
@@ -38,6 +24,9 @@ const ProfileScreen = () => {
                                 
                             </View>
                         </View>
+                    </View>
+                    <View style={styles.content}>
+                            <Button title="Logout" onPress={() => logOut()} />
                     </View>
                     <View style={styles.content}>
                         <Text>Content</Text>

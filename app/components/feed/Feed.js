@@ -12,9 +12,9 @@ function Feed({avatar, title, feedImage, numOfLikes, numOfComments, handleConten
             <View style={styles.detailsContainer}>
                 <AppText style={styles.title}>{title}</AppText>
                 {feedImage && 
-                    <TouchableHighlight style={styles.touchableHighlight} underlayColor={colours.light} onPress={handleContentPress}>
+                    // <TouchableHighlight style={styles.touchableHighlight} underlayColor={colours.light} onPress={handleContentPress}>
                         <Image style={styles.feedImage} source={feedImage}/>
-                    </TouchableHighlight>
+                    // {/* </TouchableHighlight> */}
                 }
                 <View style={styles.endorse}>
                     <View style={styles.endorseSection}>

@@ -4,7 +4,7 @@ import Screen from '../components/Screen'
 import Feed from '../components/feed/Feed'
 import useApi from '../hooks/useApi'
 import feedApi from '../api/feed'
-import feed from '../api/feed'
+
 function FeedScreen(){
     const {data, error, loading, request: getFeeds} = useApi(feedApi.getFeeds);
     const [refreshing, setRefreshing] = useState(false);

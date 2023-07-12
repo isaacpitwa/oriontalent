@@ -6,11 +6,11 @@ import colours from "../config/colours";
 import Screen from "../components/Screen";
 import AppText from "../components/AppText";
 import AppModal from '../components/AppModal';
-//TODO - fetch this from server later
 import categoriesApi from "../api/categories";
 import useAuth from "../auth/useAuth";
 import auth from '../api/auth';
-
+import useApi from "../hooks/useApi";
+import me from '../api/me';
 // TODO - users should be able to select modal content as normal
 
 function SignupSecond({route, navigation}){
@@ -58,7 +58,6 @@ function SignupSecond({route, navigation}){
         ){
             setModalContent(categories.find((item) => item.type === type).subTypes);
             showModal();
-            console.log("show modal");
         }
         
     };
@@ -83,9 +82,12 @@ function SignupSecond({route, navigation}){
         if(!result.ok){
             console.log("Could not update categories");
         }
-        let {data} = result
+        let { data } = result
+
         if(result.ok){
-            auth.logIn(result.data);
+            const user = await me.getuser(data)
+            // const user = useApi(me.getuser(data));
+            auth.logIn(user.data);
         }
     }
 
