@@ -83,10 +83,10 @@ function SignupSecond({route, navigation}){
             console.log("Could not update categories");
         }
         let { data } = result
-
+        console.log(data)
         if(result.ok){
-            const user = await me.getuser(data)
-            // const user = useApi(me.getuser(data));
+            const user = await me.getuser(data, email)
+
             auth.logIn(user.data);
         }
     }

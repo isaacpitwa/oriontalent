@@ -9,7 +9,6 @@ const createFeed = (
         'x-auth-token': token,
         'Content-Type': 'multipart/form-data'
     }
-    console.log("token: " + token, "content: " + feedData);
 
     const data = new FormData();
     data.append("content", feedData.content);

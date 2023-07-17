@@ -1,10 +1,17 @@
 import apiClient from "./client";
+import authStorage from "../auth/storage"
 
-const getuser = (token) => {
-    const headers ={
+const getuser = (user) => {
+
+    const token = authStorage.getToken();
+
+    const headers = {
         'x-auth-token': token
     }
-    return apiClient.get("/api/me", { headers });
+    const data = { 
+        user: user
+    }
+    return apiClient.get("/api/me", { headers }, data);
 }
 
 export default {
