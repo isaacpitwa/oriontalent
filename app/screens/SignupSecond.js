@@ -78,16 +78,21 @@ function SignupSecond({route, navigation}){
     }
 
     const createProfile = async (email) => {
-        const result = await categoriesApi.updateCategories(email, selectedTypes);
-        if(!result.ok){
-            console.log("Could not update categories");
-        }
-        let { data } = result
-        console.log(data)
-        if(result.ok){
-            const user = await me.getuser(data, email)
-
-            auth.logIn(user.data);
+        try {
+            const result = await categoriesApi.updateCategories(email, selectedTypes);
+            console.log("RESULT ", result);
+            if(!result.ok){
+                console.log("Could not update categories");
+                return; // return early from the function if there was an error
+            }
+            let { data } = result
+            console.log(data)
+            if(result.ok){
+                const user = await me.getuser(data, email)
+                auth.logIn(user.data);
+            } 
+        } catch (error) {
+            console.error("Error creating profile: ", error);
         }
     }
 
