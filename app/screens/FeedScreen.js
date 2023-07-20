@@ -17,7 +17,7 @@ function FeedScreen(){
     useEffect(() => {
         getFeeds();
     }, []);
-
+    console.log(data)
 
     const press = () => {
         console.log("press")
@@ -31,7 +31,7 @@ function FeedScreen(){
                     renderItem={({item}) =>  <Feed 
                             avatar={item.author.profileImage ? {uri: item.author.profileImage} : require("../assets/icon.png")}
                             title={item.content} 
-                            feedImage={item.image_urls[0] ? {uri: item.image_urls[0]} : null}
+                            feedImages={item.image_urls}
                             numOfComments={12}
                             numOfLikes={23}
                             handleContentPress={press}

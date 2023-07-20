@@ -1,21 +1,27 @@
 import { Image, View, StyleSheet, TouchableHighlight } from 'react-native'
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
+import ImageCarousel from './ImageCarousel';
 import AppText from '../AppText'
 import colours from '../../config/colours';
 
-function Feed({avatar, title, feedImage, numOfLikes, numOfComments, handleContentPress}){
+import Carousel from '../../screens/testScreen';
 
+
+function Feed({avatar, title, feedImages, numOfLikes, numOfComments, handleContentPress}){
     return(
         <View style={styles.container}>
             {avatar && <Image style={styles.image} source={avatar} />}
             <View style={styles.detailsContainer}>
                 <AppText style={styles.title}>{title}</AppText>
-                {feedImage && 
-                    // <TouchableHighlight style={styles.touchableHighlight} underlayColor={colours.light} onPress={handleContentPress}>
-                        <Image style={styles.feedImage} source={feedImage}/>
-                    // {/* </TouchableHighlight> */}
+                { feedImages.length == 1 &&
+                        <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
                 }
+
+                { feedImages.length > 1 && 
+                    <Carousel images={feedImages}/>
+                }
+
                 <View style={styles.endorse}>
                     <View style={styles.endorseSection}>
                         <MaterialCommunityIcons name="hexagram-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={handleContentPress}/>
@@ -47,7 +53,7 @@ const styles = StyleSheet.create({
         alignItems: "flex-start",
         flexDirection: "row",
         padding: 15, 
-        backgroundColor: "grey",
+        // backgroundColor: "grey",
     },
     detailsContainer:{
         flex: 1,

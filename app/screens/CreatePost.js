@@ -178,6 +178,7 @@ function CreatePost() {
                         postCategories &&
                         postCategories.map((category, index) => (
                             <AppChip
+                                icon={'pound'}
                                 key={index}
                                 title={category}
                                 closable={true}

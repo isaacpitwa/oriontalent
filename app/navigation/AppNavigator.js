@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
@@ -6,8 +6,12 @@ import FeedScreen from "../screens/FeedScreen";
 import ProfileScreen from "../screens/ProfileScreen";
 import CreatePost from "../screens/CreatePost";
 const Tab = createBottomTabNavigator();
+import AuthContext from "../auth/context";
 
-const AppNavigator = () => (
+const AppNavigator = () => {
+    const { isCreator } = useContext(AuthContext);
+
+    return (
     <Tab.Navigator>
         <Tab.Screen
             name="Feed"
@@ -19,16 +23,19 @@ const AppNavigator = () => (
                 ),
             }}
         />
-        <Tab.Screen
-            name="Post"
-            component={CreatePost}
-            options={{
-                headerShown: false,
-                tabBarIcon: ({ size, color }) => (
-                    <MaterialCommunityIcons name="loupe" size={size} color={color} />
-                ),
-            }}
-        />
+        {
+            isCreator &&
+            <Tab.Screen
+                name="Post"
+                component={CreatePost}
+                options={{
+                    headerShown: false,
+                    tabBarIcon: ({ size, color }) => (
+                        <MaterialCommunityIcons name="loupe" size={size} color={color} />
+                    ),
+                }}
+            />
+        }
         <Tab.Screen
             name="Account"
             component={ProfileScreen}
@@ -41,6 +48,6 @@ const AppNavigator = () => (
         />
 
     </Tab.Navigator>
-);
+)};
 
 export default AppNavigator;

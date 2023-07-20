@@ -4,8 +4,8 @@ import jwtDecode from 'jwt-decode';
 import AuthContext from './context';
 import authStorage from './storage';
 
-export default useAuth = () => {
-    const { user, setUser } = useContext(AuthContext);
+const useAuth = () => {
+    const { user, setUser, isCreator, setIsCreator } = useContext(AuthContext);
 
     const logIn = (authToken) => {
         const user = jwtDecode(authToken);
@@ -13,10 +13,16 @@ export default useAuth = () => {
         authStorage.storeToken(authToken);
     };
 
+    const setCreatorStatus = (isCreatorStatus) => {
+        setIsCreator(isCreatorStatus);
+    }
+
     const logOut = () => {
         setUser(null);
         authStorage.removeToken();
     };
 
-    return { user, setUser, logIn, logOut };
+    return { user, setUser, logIn, logOut, isCreator, setCreatorStatus  };
 };
+
+export default useAuth;

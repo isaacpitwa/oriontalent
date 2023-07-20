@@ -1,247 +1,138 @@
-import React, { useState } from 'react';
-import { View, StyleSheet, TextInput, Modal, FlatList, Pressable, TouchableOpacity  } from 'react-native';
-import { Avatar, IconButton, Text } from 'react-native-paper';
-import AppForm from '../components/forms/AppForm';
-import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker';
-import AppTextInput from '../components/AppTextInput';
-import colours from '../config/colours';
-import Screen from '../components/Screen';
+import React, { useCallback, memo, useRef, useState } from "react";
+import {
+  FlatList,
+  View,
+  Dimensions,
+  Text,
+  StyleSheet,
+  Image,
+} from "react-native";
 
-import LocationItem from '../components/feed/LocationItem';
-import SubmitButtonIcon from '../components/forms/SubmitButtonIcon';
+const { width: windowWidth, height: windowHeight } = Dimensions.get("window");
 
+const styles = StyleSheet.create({
+  slide: {
+    height: 200,
+    width: windowWidth,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  slideImage: { width: "100%", height: 200 },
+  slideTitle: { fontSize: 24 },
+  slideSubtitle: { fontSize: 18 },
 
-function textScreen() {
-    const [modalVisible, setModalVisible] = useState(false);
-    const [text, setText] = useState('');
-    const [wordCount, setWordCount] = useState(0); 
-    const [selectedId, setSelectedId] = useState();
+  pagination: {
+    position: "absolute",
+    bottom: 8,
+    width: "100%",
+    justifyContent: "center",
+    flexDirection: "row",
+  },
+  paginationDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    marginHorizontal: 2,
+  },
+  paginationDotActive: { backgroundColor: "lightblue" },
+  paginationDotInactive: { backgroundColor: "gray" },
 
-    const [cameraVisible, setCameraVisible] = useState(false);
-    const [height, setHeight] = useState(0); // dynamic height initialized to 0
+  carousel: { flex: 1 },
+});
 
-    const cameraClicked = () => {
-        setCameraVisible(!cameraVisible);
-    }
+const slideList = Array.from({ length: 3 }).map((_, i) => {
+  return {
+    id: i,
+    image: `https://picsum.photos/1440/2842?random=${i}`,
+    title: `This is the title ${i + 1}!`,
+    subtitle: `This is the subtitle ${i + 1}!`,
+  };
+});
 
-    const renderItem = ({item}) => {
-        const backgroundColor = item.id === selectedId ?  colours.backgroundShade :  colours.background;
-        const color = 'black';
-    
+const Slide = memo(function Slide({ data }) {
+  return (
+    <View style={styles.slide}>
+      <Image source={{ uri: data.image }} style={styles.slideImage}></Image>
+    </View>
+  );
+});
+
+function Pagination({ index, images }) {
+  return (
+    <View style={styles.pagination} pointerEvents="none">
+      {slideList.map((_, i) => {
         return (
-          <LocationItem
-            item={item}
-            onPress={() => {
-                setSelectedId(item.id)
-                setModalVisible(!modalVisible)
-            }}
-            backgroundColor={backgroundColor}
-            textColor={color}
+          <View
+            key={i}
+            style={[
+              styles.paginationDot,
+              index === i
+                ? styles.paginationDotActive
+                : styles.paginationDotInactive,
+            ]}
           />
         );
-      };
-
-    const handleTextChange = (inputText) => {
-        const words = inputText.trim().split(/\s+/).filter(Boolean); // Split by whitespace and filter out empty strings
-        setText(inputText);
-
-        if (words.length <= 50) { // Check if word count is less than or equal to 100
-            setWordCount(words.length); // Update word count
-        } else {
-            setWordCount(50 - words.length); // Update word count
-        }
-    }
-
-    const handleLocationSelect = () => {
-        setModalVisible(!modalVisible);
-    }
-
-    const DATA = [
-        {
-          id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-          title: 'First Item',
-        },
-        {
-          id: '3ac68afc-c605-48d3-a4f8-fbd91aa97f63',
-          title: 'Second Item',
-        },
-        {
-          id: '58694a0f-3da1-471f-bd96-145571e29d72',
-          title: 'Third Item',
-        },
-      ];
-
-    const handleSubmit = (values) => {
-        console.log(values);
-    }
-
-    const findLocation = (value) => {
-        console.log(value);
-    }
-
-  return (
-    <Screen>
-        <AppForm
-            initialValues={{
-                images: []
-            }}
-            onSubmit={handleSubmit} 
-        >
-        <View style={styles.main}>
-            <View style={styles.topSection}>
-                    <View style={styles.profileImage}>
-                            <Avatar.Image size={55} source={{
-                                uri: "https://picsum.photos/200/300"
-                            }} />
-                    </View>
-                    <View style={styles.feedButtons}>
-                        <View style={styles.buttonBox}>
-                            <IconButton
-                                icon="camera"
-                                size={25}
-                                onPress={cameraClicked}
-                            />
-                            <IconButton
-                                icon="map-marker"
-                                size={25}
-                                onPress={handleLocationSelect}
-                            />
-                        </View>
-                        <View style={styles.postBox}>
-                            <SubmitButtonIcon
-                                icon="rocket-launch"
-                                size={33}
-                            />
-                        </View>
-                    </View>
-            </View>
-            <View style={styles.bottomSection}>
-                <TextInput
-                    style={[styles.textArea, {
-                        height: Math.max(35, height),
-                        maxHeight: 200
-                    }]} 
-
-                    onChangeText={handleTextChange}
-                    value={text}
-                    multiline={true} 
-                    onContentSizeChange={(event) => {
-                        setHeight(event.nativeEvent.contentSize.height + 10);
-                    }}
-                    placeholder="Type here..."
-                />
-
-                <View style={styles.wordCount}>
-                    <Text variant="bodySmall">{selectedId}</Text>
-                    <Text variant="bodySmall">{wordCount}/50</Text>
-                </View>
-
-                {cameraVisible && <FormMultipleImagePicker name={"images"} style={{  }}/>}
-                    
-                <Modal
-                    animationType="slide"
-                    transparent={true}
-                    visible={modalVisible}
-                    onRequestClose={() => setModalVisible(!modalVisible)}>
-
-                    <Screen style={{ flex: 1, backgroundColor: "transparent" }}> 
-                            <View style={styles.container}>
-                                <View style={styles.modalContent}>
-                                    <Pressable
-                                        style={[styles.button, styles.buttonClose]}
-                                        onPress={() => setModalVisible(!modalVisible)}>
-                                        <Text style={styles.textStyle}>Close</Text>
-                                    </Pressable>
-                                    <View style={styles.locationInput}>
-                                        <AppTextInput onChangeText={findLocation} icon="map-search" textInputStyle={{ fontSize: 15}} />
-                                        <FlatList
-                                            data={DATA}
-                                            refreshing={true}
-                                            renderItem={renderItem}
-                                            keyExtractor={item => item.id}
-                                            extraData={selectedId}
-                                        />
-                                    </View>
-                                </View>
-                            </View>
-                    </Screen>
-                </Modal>
-
-            </View>
-        </View>
-        </AppForm>
-    </Screen>   
+      })}
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
-    main:{
-        flex: 1,
-        flexDirection: "column",
-    },
-    topSection:{
-        height: "8%",
-        flexDirection: "row",
-    },
-    bottomSection:{
-        height: "85%",
-        padding: 10,
-    },
-    profileImage:{
-        width: "30%",
-        justifyContent: "center",
-        alignItems: "center",
-    },    
-    feedButtons:{
-        width: "70%",
-        flexDirection: "row",
-        justifyContent: 'space-between', 
-        alignItems: "center",
-        paddingLeft: "5%",
-    },
-    buttonBox: {
-        flexDirection: 'row',
-        flex: 1, 
-    },
-    postBox: {
-        flexDirection: "row",
-        justifyContent: 'flex-end',
-        flex: 1, 
-    },
-    textArea: {
-        height: 180, 
-        padding: 10,
-        textAlignVertical: 'top'
-    },
-    wordCount: {
-        flexDirection: "row",
-        justifyContent: "flex-end",
-        paddingRight: 10,
-    },
-    container: {
-        height: "80%",
-        marginTop: 'auto',
-        justifyContent: 'flex-start',
-        radius: 30,
-        alignItems: 'center',
-        borderTopLeftRadius: 30,
-        borderTopRightRadius: 30,
-        overflow: 'hidden',
-    },
-    modalContent: {
-        height:"100%",
-        backgroundColor: colours.background,
-        width: "100%",
-        alignItems: 'center',
-        padding: 10,
+export default function Carousel({images}) {
+  const [index, setIndex] = useState(0);
+  const indexRef = useRef(index);
+  indexRef.current = index;
+  const onScroll = useCallback((event) => {
+    const slideSize = event.nativeEvent.layoutMeasurement.width;
+    const index = event.nativeEvent.contentOffset.x / slideSize;
+    const roundIndex = Math.round(index);
 
-    },
-    locationInput: {
-        width: "100%",
-        marginTop: 10,
+    const distance = Math.abs(roundIndex - index);
+
+    // Prevent one pixel triggering setIndex in the middle
+    // of the transition. With this we have to scroll a bit
+    // more to trigger the index change.
+    const isNoMansLand = 0.4 < distance;
+
+    if (roundIndex !== indexRef.current && !isNoMansLand) {
+      setIndex(roundIndex);
     }
+  }, []);
 
+  const flatListOptimizationProps = {
+    initialNumToRender: 0,
+    maxToRenderPerBatch: 1,
+    removeClippedSubviews: true,
+    scrollEventThrottle: 16,
+    windowSize: 2,
+    keyExtractor: useCallback(s => String(s.id), []),
+    getItemLayout: useCallback(
+      (_, index) => ({
+        index,
+        length: windowWidth,
+        offset: index * windowWidth,
+      }),
+      []
+    ),
+  };
 
-})
+  const renderItem = useCallback(function renderItem({ item }) {
+    return <Slide data={item} />;
+  }, []);
 
-export default textScreen;
+  return (
+    <>
+      <FlatList
+        data={slideList}
+        style={styles.carousel}
+        renderItem={renderItem}
+        pagingEnabled
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        bounces={false}
+        onScroll={onScroll}
+        {...flatListOptimizationProps}
+      />
+      <Pagination index={index}></Pagination>
+    </>
+  );
+}
