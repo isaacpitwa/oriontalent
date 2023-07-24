@@ -4,8 +4,6 @@ import { View, Image, Dimensions, ScrollView, Animated, StyleSheet } from 'react
 const { width: windowWidth } = Dimensions.get('window');
 
 const ImageCarousel = ({images}) => {
-
-
   const scrollX = useRef(new Animated.Value(0)).current;
 
   return (

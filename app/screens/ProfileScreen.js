@@ -10,6 +10,7 @@ import AuthContext from "../auth/context";
 
 const ProfileScreen = () => {
     const [isSwitchOn, setIsSwitchOn] = useState(false);
+    const { logOut } = useAuth();
     const { user, isCreator, setCreatorStatus } = useContext(AuthContext);
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
 
@@ -18,7 +19,6 @@ const ProfileScreen = () => {
         setCreatorStatus(!isSwitchOn);
     }
 
-    console.log(isCreator);
     return (
         <Screen style={styles.container}>
             <View style={styles.profileSwitchBar}>
@@ -81,9 +81,9 @@ const styles = StyleSheet.create({
         padding: 4,
     },
     profileSection: {
-        flex: 1,
+        // flex: 1,
         flexDirection: "row",
-        height: "30%"
+        height:"20%",
     },
     name:{
         margin : 4,
