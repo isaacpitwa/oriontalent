@@ -17,7 +17,6 @@ function FeedScreen(){
     useEffect(() => {
         getFeeds();
     }, []);
-    console.log(data)
 
     const press = () => {
         console.log("press")

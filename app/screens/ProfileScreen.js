@@ -5,11 +5,15 @@ import AppChip from '../components/AppChip';
 import CategoryItem from "../components/CategoryItem";
 import Screen from "../components/Screen";
 import useAuth from "../auth/useAuth";
-import { Switch } from 'react-native-paper';
+import { Switch, IconButton } from 'react-native-paper';
 import AuthContext from "../auth/context";
+
+import SettingsScreen from "./Settings";
 
 const ProfileScreen = () => {
     const [isSwitchOn, setIsSwitchOn] = useState(false);
+    const [activePage, setActivePage] = useState('profile');
+
     const { logOut } = useAuth();
     const { user, isCreator, setCreatorStatus } = useContext(AuthContext);
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
@@ -19,13 +23,33 @@ const ProfileScreen = () => {
         setCreatorStatus(!isSwitchOn);
     }
 
+    const goToSettings = () => {
+        setActivePage('settings');
+    }
+
+
+    if (activePage === 'settings') {
+        return (
+            <SettingsScreen setActivePage={setActivePage} />
+        )
+    }
+
     return (
         <Screen style={styles.container}>
-            <View style={styles.profileSwitchBar}>
-                <Switch value={isSwitchOn} onValueChange={onToggleSwitch} />
-                {
-                    isSwitchOn ? <Text>Creator</Text> : <Text>Follower</Text>
-                }
+            <View style={styles.topRow}>
+                <View style={styles.toggleSwitch}>
+                    <Switch value={isSwitchOn} onValueChange={onToggleSwitch} />
+                    {
+                        isSwitchOn ? <Text style={styles.label}>Creator</Text> : <Text style={styles.label}>Follower</Text>
+                    }
+                </View>
+                <View style={styles.settings}>
+                    <IconButton 
+                        icon="cog-outline"
+                        size={20}
+                        onPress={goToSettings}
+                    />
+                </View>
             </View>
             {user && 
                 <>
@@ -56,7 +80,7 @@ const ProfileScreen = () => {
                         </View>
                     </View>
                     <View style={styles.content}>
-                            <Button title="Logout" onPress={() => logOut()} />
+                            
                     </View>
                     <View style={styles.content}>
                         <Text>Content</Text>
@@ -71,8 +95,14 @@ const styles = StyleSheet.create({
     container: {
 
     },
-    profileSwitchBar:{
+    topRow:{
         height: "5%",
+        flexDirection:"row",
+        justifyContent: "space-between",
+        alignItems: "center",
+    },
+    toggleSwitch:{
+        flexDirection:"row",
         flexDirection:"row-reverse",
         alignItems: "center",
     },
@@ -93,8 +123,15 @@ const styles = StyleSheet.create({
         maxWidth: "40%",
         padding: 10,
     },
+    label: {
+        marginLeft: 10,
+        marginRight: 10,
+    },
     rightSection: {
         flexDirection: "row"
+    },
+    settings: {
+        flexDirection:"row",
     },
     mediaSection:{
         flex: 1,

@@ -16,7 +16,7 @@ import AppNavigator from './app/navigation/AppNavigator';
 import AuthContext from './app/auth/context';
 import RecoveryDigits from './app/screens/RecoveryDigits';
 
-import TestScreen from './app/screens/testScreen';
+import Testing from './app/screens/testScreen';
 // Testing Screen - Delete later
 import RequestRecoveryDigits from './app/screens/RequestRecoveryDigits';
 export default function App() {
@@ -26,8 +26,8 @@ export default function App() {
   return (
     <AuthContext.Provider value={{user, setUser, setCreatorStatus, isCreator}}>
       <NavigationContainer>
-        {user ? <AppNavigator /> : <AuthNavigator />}
-        {/* <TestScreen /> */}
+        {/* {user ? <AppNavigator /> : <AuthNavigator />} */}
+        <Testing />
       </NavigationContainer>
     </AuthContext.Provider>
   );

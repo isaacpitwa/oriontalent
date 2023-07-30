@@ -6,7 +6,7 @@ import AppText from '../AppText'
 import colours from '../../config/colours';
 
 import Carousel from '../../screens/testScreen';
-
+import Slider from './carousel/Slider';
 
 function Feed({avatar, title, feedImages, numOfLikes, numOfComments, handleContentPress}){
     return(
@@ -19,7 +19,9 @@ function Feed({avatar, title, feedImages, numOfLikes, numOfComments, handleConte
                 }
 
                 { feedImages.length > 1 && 
-                    <Carousel images={feedImages}/>
+                    <Slider images={feedImages}/>
+                    // <Carousel images={feedImages}/>
+                    // <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
                 }
 
                 <View style={styles.endorse}>
