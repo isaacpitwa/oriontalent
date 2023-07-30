@@ -8,23 +8,6 @@ const Slider = ({images}) => {
   const [index, setIndex] = useState(0);
   const scrollX = useRef(new Animated.Value(0)).current;
 
-  const handleOnScroll = event => {
-    Animated.event(
-      [
-        {
-          nativeEvent: {
-            contentOffset: {
-              x: scrollX,
-            },
-          },
-        },
-      ],
-      {
-        useNativeDriver: false,
-      },
-    )(event);
-  };
-
   const handleOnViewableItemsChanged = useRef(({ viewableItems }) => {
     if (viewableItems.length > 0) {
         setIndex(viewableItems[0].index);
@@ -59,6 +42,7 @@ export default Slider;
 const styles = StyleSheet.create({
     container: {
         width: '100%',
-        height: 200,
+        height: 320,
+        boRadius: 10,
     }
 });

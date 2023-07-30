@@ -26,8 +26,8 @@ export default function App() {
   return (
     <AuthContext.Provider value={{user, setUser, setCreatorStatus, isCreator}}>
       <NavigationContainer>
-        {/* {user ? <AppNavigator /> : <AuthNavigator />} */}
-        <Testing />
+        {user ? <AppNavigator /> : <AuthNavigator />}
+        {/* <Testing /> */}
       </NavigationContainer>
     </AuthContext.Provider>
   );

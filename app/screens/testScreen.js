@@ -142,7 +142,7 @@
 
 
 // import Slider from "../components/feed/carousel/Slider"
-// import Screen from "../components/Screen"
+import Screen from "../components/Screen"
 // import { View, Text } from "react-native"
 // import Carousel from 'react-native-snap-carousel-v4';
 
@@ -167,9 +167,19 @@ function Testing() {
     const width = Dimensions.get('window').width;
     const data = ["https://picsum.photos/1440/2842?random=1", "https://picsum.photos/1440/2842?random=2", "https://picsum.photos/1440/2842?random=3"]
     return (
-        <View style={{ flex: 1 }}>
-            <Slider images={data}/>
-        </View>
+
+        <Screen style={{ flex: 1 }}>
+            <View style={{
+                width: 100,   
+            }}>
+
+            </View>
+            <View style={{
+
+            }}>
+                <Slider images={data}/>
+            </View>
+        </Screen>
     );
 }
 

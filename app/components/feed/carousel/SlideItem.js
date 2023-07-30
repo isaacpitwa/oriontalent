@@ -10,7 +10,7 @@ import {
   import React from 'react';
   
   const {width, height} = Dimensions.get('window');
-  
+  console.log('width', width);
   const SlideItem = ({item}) => {
     console.log('item', item);
     const translateYImage = new Animated.Value(40);
@@ -30,15 +30,15 @@ import {
   
   const styles = StyleSheet.create({
     container: {
-      width,
+      width: 290,
       height,
       alignItems: 'center',
     },
     image: {
       // flex: 1,
 
-      // width: '90%',
-      width: 300,
-      height: 200,
+      width: "100%",
+      // width: 300,
+      height: 320,
     },
   });
