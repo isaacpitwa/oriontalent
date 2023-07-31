@@ -20,7 +20,9 @@ const SettingsScreen = ({setActivePage}) => {
 
 
 const styles = StyleSheet.create({
-
+    container: {
+        paddingTop: 40,
+    }
 });
 
 export default SettingsScreen;
