@@ -1,0 +1,58 @@
+[
+    {
+        "avatar" : "../assets/icon.png",
+        "title" : "Título 1",
+        "feedImage" : "../assets/icon.png",
+        "numOfComments": 10,
+        "numOfLikes": 20
+    },
+    {
+        "avatar" : "../assets/icon.png",
+        "title" : "Título 1",
+        "feedImage" : "../assets/icon.png",
+        "numOfComments": 10,
+        "numOfLikes": 20
+    },
+    {
+        "avatar" : "../assets/icon.png",
+        "title" : "Título 1",
+        "feedImage" : "../assets/icon.png",
+        "numOfComments": 10,
+        "numOfLikes": 20
+    },
+    {
+        "avatar" : "../assets/icon.png",
+        "title" : "Título 1",
+        "feedImage" : "../assets/icon.png",
+        "numOfComments": 10,
+        "numOfLikes": 20
+    },
+    {
+        "avatar" : "../assets/icon.png",
+        "title" : "Título 1",
+        "feedImage" : "../assets/icon.png",
+        "numOfComments": 10,
+        "numOfLikes": 20
+    },
+    {
+        "avatar" : "../assets/icon.png",
+        "title" : "Título 1",
+        "feedImage" : "../assets/icon.png",
+        "numOfComments": 10,
+        "numOfLikes": 20
+    },
+    {
+        "avatar" : "../assets/icon.png",
+        "title" : "Título 1",
+        "feedImage" : "../assets/icon.png",
+        "numOfComments": 10,
+        "numOfLikes": 20
+    },
+    {
+        "avatar" : "../assets/icon.png",
+        "title" : "Título 1",
+        "feedImage" : "../assets/icon.png",
+        "numOfComments": 10,
+        "numOfLikes": 20
+    }
+]

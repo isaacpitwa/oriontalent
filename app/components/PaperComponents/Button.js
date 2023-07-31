@@ -1,0 +1,26 @@
+import React from "react";
+import { StyleSheet } from 'react-native'
+import { Button } from "react-native-paper";
+import colours from "../../config/colours";
+
+function PaperButton({ title, onPress, style, colour = "primaryColour", type="contained", icon = null}) {
+  return (
+    <Button
+      mode={type}
+      icon={icon}
+      onPress={onPress}
+      compact={true}
+      style={[styles.button, {backgroundColor: colours[colour]}, style]}
+    >
+      {title}
+    </Button>
+  );
+}
+
+const styles = StyleSheet.create({
+    button: {
+        fontSize: 50,
+    }
+});
+
+export default PaperButton;
