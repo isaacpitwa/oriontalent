@@ -1,42 +1,49 @@
 import { Image, View, StyleSheet, TouchableHighlight } from 'react-native'
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-import ImageCarousel from './ImageCarousel';
+// import ImageCarousel from './ImageCarousel';
 import AppText from '../AppText'
 import colours from '../../config/colours';
+import ImageCarousel from './carousel/ImageCarousel'
 
-import Carousel from '../../screens/testScreen';
-import Slider from './carousel/Slider';
-
-function Feed({avatar, title, feedImages, numOfLikes, numOfComments, handleContentPress}){
+function Feed({avatar, author ,title, feedImages, numOfLikes, numOfComments, handleContentPress}){
     return(
         <View style={styles.container}>
-            {avatar && <Image style={styles.image} source={avatar} />}
-            <View style={styles.detailsContainer}>
-                <AppText style={styles.title}>{title}</AppText>
+            <View style={styles.topSection}>
+                {avatar && <Image style={styles.image} source={avatar} />}
+                <View style={styles.detailsContainer}>
+                    <AppText style={styles.title}>{title}</AppText>
+                </View>
+            </View>
+
+            {/* 
+                TODO:
+                - Following section needs to be moved to a new location callled MediaRender.
+                - MediaRender should decide what to render based on the type of media and how many media items there are.
+            */}
+            <View style={styles.middleSection}>
                 { feedImages.length == 1 &&
-                        <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
+                    <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
                 }
 
                 { feedImages.length > 1 && 
-                    <Slider images={feedImages}/>
-                    // <Carousel images={feedImages}/>
-                    // <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
+                    <ImageCarousel images={feedImages}/>
                 }
-
+            </View>
+            <View style={styles.bottomSection} >
                 <View style={styles.endorse}>
                     <View style={styles.endorseSection}>
                         <MaterialCommunityIcons name="hexagram-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={handleContentPress}/>
                         <AppText style={styles.counts}>{numOfLikes}</AppText>
                     </View>
-                    <View style={styles.endorseSection}>
-                        <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => console.log("comments show")}/>
-                        <AppText style={styles.counts}>{numOfComments}</AppText>
-                    </View>
+                <View style={styles.endorseSection}>
+                    <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => console.log("comments show")}/>
+                    <AppText style={styles.counts}>{numOfComments}</AppText>
                 </View>
-            <View style={styles.author}>
-                <AppText style={styles.authorName}>aaaaa</AppText>
-            </View>
+                </View>
+                <View style={styles.author}>
+                    <AppText style={styles.authorName}>@{author}</AppText>
+                </View>
             </View>
         </View>
     )
@@ -51,11 +58,21 @@ const styles = StyleSheet.create({
     authorName:{
         fontSize: 10
     },
-    container :{
+    container:{
+        borderBottomColor: colours.primaryColour,
+    },
+    topSection :{
         alignItems: "flex-start",
         flexDirection: "row",
         padding: 15, 
         // backgroundColor: "grey",
+    },
+    middleSection:{
+        // margin: 10,
+    },
+    bottomSection:{
+        flex: 1,
+        margin: 10
     },
     detailsContainer:{
         flex: 1,
@@ -90,9 +107,8 @@ const styles = StyleSheet.create({
         borderRadius: 30
     },
     feedImage :{
-        height : 200,
+        height : 300,
         width: "100%",
-        borderRadius: 20,
     },
     commentIcon:{
 

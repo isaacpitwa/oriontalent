@@ -34,6 +34,7 @@ function FeedScreen(){
                             numOfComments={12}
                             numOfLikes={23}
                             handleContentPress={press}
+                            author={item.author.fullname}
                         />
                     }
 

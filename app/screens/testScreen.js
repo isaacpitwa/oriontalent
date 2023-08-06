@@ -159,28 +159,76 @@ import Screen from "../components/Screen"
 // }
 
 // export default Testing
+// ImageCarousel.js
 
-import * as React from 'react';
-import { Dimensions, Text, View } from 'react-native';
-import Slider from '../components/feed/carousel/Slider';
-function Testing() {
-    const width = Dimensions.get('window').width;
+import { useState, useRef, useCallback } from 'react';
+
+import { 
+  View, 
+  Image,
+  FlatList,
+  Dimensions
+} from 'react-native';
+
+const { width } = Dimensions.get('window');
+
+const ImageCarousel = ({ images }) => {
+
     const data = ["https://picsum.photos/1440/2842?random=1", "https://picsum.photos/1440/2842?random=2", "https://picsum.photos/1440/2842?random=3"]
-    return (
+ 
+  const [activeIndex, setActiveIndex] = useState(0);
 
-        <Screen style={{ flex: 1 }}>
-            <View style={{
-                width: 100,   
-            }}>
+  const flatlistRef = useRef();
 
-            </View>
-            <View style={{
+  const handleOnScroll = useCallback((event) => {
+    const contentOffset = event.nativeEvent.contentOffset;
+    const currentIndex = Math.round(contentOffset.x / width);
+    setActiveIndex(currentIndex);
+}, []);
 
-            }}>
-                <Slider images={data}/>
-            </View>
-        </Screen>
-    );
+const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
+    if (viewableItems.length > 0) {
+      setActiveIndex(viewableItems[0].index);
+    }
+}, []);
+
+  return (
+    <View>
+      
+      <FlatList
+        ref={flatlistRef}
+        data={data}
+        renderItem={({item}) => (
+          <Image 
+            source={{uri: item}}
+            style={{ width, height: 200 }}
+          />  
+        )}
+        horizontal
+        pagingEnabled
+        onScroll={handleOnScroll}
+        onViewableItemsChanged={handleOnViewableItemsChanged}
+        viewabilityConfig={{
+          itemVisiblePercentThreshold: 50  // adjust as needed
+        }}      
+    />
+
+      <View style={{flexDirection: 'row', justifyContent: 'center'}}>
+        {data.map((image, index) => (
+          <View 
+            key={index}
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: 5,
+              backgroundColor: activeIndex === index ? '#aaa' : '#ccc' 
+            }}
+          />
+        ))}
+      </View>
+
+    </View>
+  );
 }
 
-export default Testing;
+export default ImageCarousel;

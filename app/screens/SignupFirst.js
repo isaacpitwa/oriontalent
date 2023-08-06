@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { StyleSheet, View, KeyboardAvoidingView, FlatList, ScrollView, Text } from "react-native";
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import colours from "../config/colours";
@@ -16,8 +16,10 @@ import authApi from "../api/auth";
 
 
 function SignupFirst({navigation}){
-        
+    const [disabled, setDisabled] = useState(false);
+
     const handleSubmit = async (values) => {
+        setDisabled(true);
         let {email}  = values;
         const result = await authApi.signup(values);
 
@@ -26,6 +28,7 @@ function SignupFirst({navigation}){
         if(result.ok){
             navigation.navigate(routes.SIGNUPSECOND, { data : email });
         }
+        setDisabled(false);
     }
 
     return(
@@ -80,7 +83,7 @@ function SignupFirst({navigation}){
                             name="password"
                         />
                         <View style={styles.submit}>
-                            <SubmitButton title="Next"/>
+                            <SubmitButton title="Next" disabled={disabled} />
                         </View>
                     </AppForm>
                 </KeyboardAvoidingView>
