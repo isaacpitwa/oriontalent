@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
         fontSize: 10
     },
     container:{
-        borderBottomColor: colours.primaryColour,
+        borderBottomColor: colours.black,
     },
     topSection :{
         alignItems: "flex-start",
