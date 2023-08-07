@@ -10,7 +10,7 @@ import AuthContext from "../auth/context";
 
 import SettingsScreen from "./Settings";
 
-const ProfileScreen = () => {
+const ProfileScreen = ({ navigation }) => {
     const [isSwitchOn, setIsSwitchOn] = useState(false);
     const [activePage, setActivePage] = useState('profile');
 
@@ -30,7 +30,7 @@ const ProfileScreen = () => {
 
     if (activePage === 'settings') {
         return (
-            <SettingsScreen setActivePage={setActivePage} />
+            <SettingsScreen setActivePage={setActivePage} navigation={navigation} />
         )
     }
 
