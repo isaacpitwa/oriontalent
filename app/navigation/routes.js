@@ -1,6 +1,7 @@
 export default Object.freeze({
     SIGNUP: "Signup",
     SIGNIN: "Signin",
+    PROFILESCREEN: "Profile",
     SIGNUPSECOND: "SignupSecond",
     REQUESTRECOVERYDIGITS: "RequestRecoveryDigits",
     RECOVERYDIGITS : "RecoveryDigits",

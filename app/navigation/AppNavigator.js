@@ -7,7 +7,7 @@ import ProfileScreen from "../screens/ProfileScreen";
 import CreatePost from "../screens/CreatePost";
 const Tab = createBottomTabNavigator();
 import AuthContext from "../auth/context";
-
+import ProfileNavigation from "./ProfileNavigation";
 const AppNavigator = () => {
     const { isCreator } = useContext(AuthContext);
 
@@ -38,7 +38,7 @@ const AppNavigator = () => {
         }
         <Tab.Screen
             name="Account"
-            component={ProfileScreen}
+            component={ProfileNavigation} // instead of Profile screen this should be a stack navigator
             options={{
                 headerShown: false,
                 tabBarIcon: ({ size, color }) => (

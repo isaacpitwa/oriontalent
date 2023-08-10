@@ -7,7 +7,7 @@ import Screen from "../components/Screen";
 import useAuth from "../auth/useAuth";
 import { Switch, IconButton } from 'react-native-paper';
 import AuthContext from "../auth/context";
-
+import routes from "../navigation/routes";
 import SettingsScreen from "./Settings";
 
 const ProfileScreen = ({ navigation }) => {
@@ -24,7 +24,7 @@ const ProfileScreen = ({ navigation }) => {
     }
 
     const goToSettings = () => {
-        setActivePage('settings');
+        navigation.navigate(routes.SETTINGSSCREEN);
     }
 
 

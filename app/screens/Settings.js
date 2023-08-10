@@ -1,33 +1,61 @@
-import { StyleSheet, View, Text, Button, TouchableOpacity } from 'react-native'
+import { StyleSheet, View, Text, Button, FlatList } from 'react-native'
 import useAuth from "../auth/useAuth";
+import routes from '../navigation/routes';
+import PressableListItem from '../components/PressableListItem';
+import ListItemSeparator from '../components/ListItemSeparator';
+import Icon from '../components/Icon';
 
-const settingsSections = [
-    { title: 'Profile Settings', detailPage: 'Profile' },
-    { title: 'Privacy Settings', detailPage: 'Privacy' },
-    { title: 'Notification Settings', detailPage: 'Notification' },  
+const menuItems = [
+    {
+        title: "Edit Details",
+        icon: {
+            name: "account-settings",
+            backgroundColor: "#f5c518"
+        }
+    },
+    {
+        title: "Change Profile Picture",
+        icon: {
+            name: "account-settings",
+            backgroundColor: "#f5c518"
+        }
+    },
+    {
+        title: "Change Password",
+        icon: {
+            name: "account-settings",
+            backgroundColor: "#f5c518"
+        }
+    }
 ];
 
 
 const SettingsScreen = ({setActivePage, navigation}) => {
     const { logOut } = useAuth();
 
-    const goToProfile = () => {
-        setActivePage('profile');
-    }   
+
+    const handleSettingsNavigation = (nextPageName) => {
+
+    }
 
     return (
         <View style={styles.container}>
-            <Text>Settings Screen</Text>
-            {settingsSections.map((section, index) => (
-                <TouchableOpacity
-                key={index}
-                style={styles.item}
-                onPress={() => navigation.navigate('SettingsDetails', { detailPage: section.detailPage })}
-                >
-                <Text style={styles.text}>{section.title}</Text>
-                </TouchableOpacity>
-            ))}
-            <Button title="Back to Profile" onPress={goToProfile} />
+            <FlatList
+                data={menuItems}
+                keyExtractor={menuItem => menuItem.title}
+                ItemSeparatorComponent={ListItemSeparator}
+                scrollEnabled={false}
+                renderItem={({ item }) => <PressableListItem 
+                        title={item.title}
+                        IconComponent={
+                            <Icon name={item.icon.name}  backgroundColor={item.icon.backgroundColor} />
+                        }
+                        onPress={() => navigation.navigate(routes.SETTINGDETAILSSCREEN, { pageName: item.title })}
+                    /> 
+                }
+                
+            />
+
             <Button title="Log Out" onPress={logOut} />
         </View>
     );
@@ -36,7 +64,7 @@ const SettingsScreen = ({setActivePage, navigation}) => {
 
 const styles = StyleSheet.create({
     container: {
-        paddingTop: 40,
+       
     }
 });
 
