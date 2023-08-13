@@ -6,20 +6,16 @@ import colours from "../config/colours";
 import Screen from "../components/Screen";
 import AppText from "../components/AppText";
 import AppModal from '../components/AppModal';
-//TODO - fetch this from server later
 import categoriesApi from "../api/categories";
 import useAuth from "../auth/useAuth";
 import auth from '../api/auth';
-
+import useApi from "../hooks/useApi";
+import me from '../api/me';
 // TODO - users should be able to select modal content as normal
-// API layer {route, navigation}
 
-function SignupSecond(){
+function SignupSecond({route, navigation}){
 
-    let temp = "newemail@gmail.com"
-
-    // const { data } = route.params;
-    // console.log("data from params :" + data);
+    const { data } = route.params;
     const auth = useAuth();
     const [categories, setCategories] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -62,13 +58,11 @@ function SignupSecond(){
         ){
             setModalContent(categories.find((item) => item.type === type).subTypes);
             showModal();
-            console.log("show modal");
         }
         
     };
 
     const handleSubCategoriesPress = (type) => {
-        console.log("sub type pressed " + selectedTypes);
         if (selectedTypes.includes(type)) {
 
             setSelect(selectedTypes.filter((item) => item !== type));
@@ -83,14 +77,22 @@ function SignupSecond(){
         }
     }
 
-    const createProfile = async () => {
-        const result = await categoriesApi.updateCategories(temp, selectedTypes);
-        if(!result.ok){
-            console.log("Could not update categories");
-        }
-        let {data} = result
-        if(result.ok){
-            auth.logIn(result.data);
+    const createProfile = async (email) => {
+        try {
+            const result = await categoriesApi.updateCategories(email, selectedTypes);
+            console.log("RESULT ", result);
+            if(!result.ok){
+                console.log("Could not update categories");
+                return; // return early from the function if there was an error
+            }
+            let { data } = result
+            console.log(data)
+            if(result.ok){
+                const user = await me.getuser(data, email)
+                auth.logIn(user.data);
+            } 
+        } catch (error) {
+            console.error("Error creating profile: ", error);
         }
     }
 
@@ -144,7 +146,7 @@ function SignupSecond(){
                 </View>
                 <View style={styles.bottomContainer}>
                     <View style={styles.bottomRight}>
-                        <Button title="Create Profile" style={styles.CreateButton} type="contained" onPress={createProfile}/>
+                        <Button title="Create Profile" style={styles.CreateButton} type="contained" onPress={() => createProfile(data)}/>
                     </View>
                 </View>
             </Screen>

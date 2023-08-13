@@ -1,14 +1,13 @@
 import React from 'react';
 import { useFormikContext } from 'formik';
 
-import AppButton from '../AppButton';
 import Button from '../PaperComponents/Button';
 
-function SubmitButton({ title }) {
+function SubmitButton({ title, disabled }) {
     const { handleSubmit } = useFormikContext();
 
     return (
-        <Button title={title} onPress={handleSubmit}/>
+        <Button title={title} onPress={handleSubmit} disabled={disabled} />
     );
 }
 

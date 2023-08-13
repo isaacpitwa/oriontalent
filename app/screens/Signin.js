@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Image, ImageBackground, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
 
 import Screen from "../components/Screen";
@@ -7,18 +7,27 @@ import AppForm from "../components/forms/AppForm";
 import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
 import SubmitButton from "../components/forms/SubmitButton";
+import routes from "../navigation/routes";
 
 import useAuth from "../auth/useAuth";
 import authApi from "../api/auth";
 
-function Signin () {
+function Signin ({navigation}) {
+
+    const [disabled, setDisabled] = useState(false);
+
     const auth = useAuth();
     const handleSubmit = async (values) => {
-        console.log(values);
+        setDisabled(true);
         const result = await authApi.signin(values);
-        console.log(JSON.stringify(result))
-        if(!result.ok) return alert("Could not log in the user");
+        
+        if(!result.ok) {
+            setDisabled(false);
+            return alert("Could not log in the user");
+        }
+        
         auth.logIn(result.data);
+        setDisabled(false);
     }
 
     return (
@@ -64,7 +73,10 @@ function Signin () {
                     name="password"
                 />
                 <View style={styles.submit}>
-                    <SubmitButton title="Sign in"/>
+                    <SubmitButton disabled={disabled} title="Sign in"/>
+                </View>
+                <View style={styles.passRec}>
+                    <Text style={styles.passRecText} onPress={() => navigation.navigate(routes.REQUESTRECOVERYDIGITS)}>Forgot password?</Text>
                 </View>
             </AppForm>
             </View>

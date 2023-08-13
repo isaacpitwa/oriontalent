@@ -5,7 +5,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons'
 import colours from "../config/colours";
 import * as ImagePicker from 'expo-image-picker'
 
-function ImageInput({imageUri, onChangeImage}){
+function ImageInput({imageUri, onChangeImage, style}){
     useEffect(() =>{
         requestPermissions()
     },[])
@@ -48,7 +48,7 @@ function ImageInput({imageUri, onChangeImage}){
 
     return (
         <TouchableWithoutFeedback onPress={handlePress}>
-            <View style={styles.container}>
+            <View style={[styles.container, style]}>
                 {!imageUri && <MaterialCommunityIcons color={colours.medium} size={40} name="camera" />}
                 {imageUri && <Image source={{uri: imageUri}} style={styles.image} />}
             </View>
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     container: {
         alignItems: 'center',
         backgroundColor:colours.light,
-        borderRadius: 50,
+        borderRadius: 10,
         justifyContent: 'center',
         overflow: 'hidden',
         height:100,

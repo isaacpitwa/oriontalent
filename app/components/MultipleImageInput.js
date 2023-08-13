@@ -2,7 +2,7 @@ import React, {useRef} from 'react'
 import { View, Text, StyleSheet, ScrollView } from 'react-native'
 import ImageInput from './ImageInput';
 
-function MultipleImageInput({imageUris = [], onRemoveImage, onAddImage}) {
+function MultipleImageInput({imageUris = [], onRemoveImage, onAddImage, style}) {
     const scrollView = useRef();
     
     return (
@@ -14,7 +14,7 @@ function MultipleImageInput({imageUris = [], onRemoveImage, onAddImage}) {
                             <ImageInput  imageUri={uri} onChangeImage={() => onRemoveImage(uri)} />
                         </View>
                     ))}
-                    <ImageInput onChangeImage={(uri) => onAddImage(uri)}/>
+                    <ImageInput onChangeImage={(uri) => onAddImage(uri)} style={style}/>
                 </View>
             </ScrollView>
         </View>
