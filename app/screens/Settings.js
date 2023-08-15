@@ -30,13 +30,8 @@ const menuItems = [
 ];
 
 
-const SettingsScreen = ({setActivePage, navigation}) => {
+const SettingsScreen = ({navigation}) => {
     const { logOut } = useAuth();
-
-
-    const handleSettingsNavigation = (nextPageName) => {
-
-    }
 
     return (
         <View style={styles.container}>

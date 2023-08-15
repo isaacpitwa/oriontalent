@@ -6,32 +6,17 @@ import CategoryItem from "../components/CategoryItem";
 import Screen from "../components/Screen";
 import useAuth from "../auth/useAuth";
 import { Switch, IconButton } from 'react-native-paper';
-import AuthContext from "../auth/context";
 import routes from "../navigation/routes";
-import SettingsScreen from "./Settings";
+
 
 const ProfileScreen = ({ navigation }) => {
     const [isSwitchOn, setIsSwitchOn] = useState(false);
-    const [activePage, setActivePage] = useState('profile');
 
-    const { logOut } = useAuth();
-    const { user, isCreator, setCreatorStatus } = useContext(AuthContext);
+    const { user } = useAuth();
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
-
-    const onToggleSwitch = () => {
-        setIsSwitchOn(!isSwitchOn);
-        setCreatorStatus(!isSwitchOn);
-    }
 
     const goToSettings = () => {
         navigation.navigate(routes.SETTINGSSCREEN);
-    }
-
-
-    if (activePage === 'settings') {
-        return (
-            <SettingsScreen setActivePage={setActivePage} navigation={navigation} />
-        )
     }
 
     return (

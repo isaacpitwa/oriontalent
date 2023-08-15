@@ -3,7 +3,6 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import FeedScreen from "../screens/FeedScreen";
-import ProfileScreen from "../screens/ProfileScreen";
 import CreatePost from "../screens/CreatePost";
 const Tab = createBottomTabNavigator();
 import AuthContext from "../auth/context";
