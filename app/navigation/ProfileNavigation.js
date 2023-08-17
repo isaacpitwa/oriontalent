@@ -1,5 +1,5 @@
-import { createStackNavigator } from '@react-navigation/stack';
-const Stack = createStackNavigator();
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+const Stack = createNativeStackNavigator();
 import routes from './routes';
 import ProfileScreen from '../screens/ProfileScreen';
 import SettingsScreen from '../screens/Settings';
