@@ -18,6 +18,12 @@ const ProfileScreen = ({ navigation }) => {
     const goToSettings = () => {
         navigation.navigate(routes.SETTINGSSCREEN);
     }
+    
+    const onToggleSwitch = () => {
+        setIsSwitchOn(!isSwitchOn);
+        setCreatorStatus(!isSwitchOn);
+    }
+
 
     return (
         <Screen style={styles.container}>
