@@ -9,9 +9,11 @@ import AuthContext from './app/auth/context';
 
 export default function App() {
   const [user, setUser] = useState();
+  const [isCreator, setCreatorStatus] = useState(false);
+
 
   return (
-    <AuthContext.Provider value={{user, setUser}}>
+    <AuthContext.Provider value={{user, setUser, setCreatorStatus, isCreator}}>
       <NavigationContainer>
         {user ? <AppNavigator/> : <AuthNavigator />}
         

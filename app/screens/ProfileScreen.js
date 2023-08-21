@@ -1,18 +1,21 @@
 import { useEffect, useCallback, useState, useContext } from "react";
 import { StyleSheet, View, Text, Button } from 'react-native'
-import { Avatar  } from 'react-native-paper'
+import { Avatar, Chip } from 'react-native-paper'
 import AppChip from '../components/AppChip';
 import CategoryItem from "../components/CategoryItem";
 import Screen from "../components/Screen";
 import useAuth from "../auth/useAuth";
 import { Switch, IconButton } from 'react-native-paper';
 import routes from "../navigation/routes";
-
+import AuthContext from "../auth/context";
 
 const ProfileScreen = ({ navigation }) => {
     const [isSwitchOn, setIsSwitchOn] = useState(false);
 
     const { user } = useAuth();
+    const { isCreator, setCreatorStatus } = useContext(AuthContext);
+
+
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
 
     const goToSettings = () => {
@@ -31,7 +34,7 @@ const ProfileScreen = ({ navigation }) => {
                 <View style={styles.toggleSwitch}>
                     <Switch value={isSwitchOn} onValueChange={onToggleSwitch} />
                     {
-                        isSwitchOn ? <Text style={styles.label}>Creator</Text> : <Text style={styles.label}>Follower</Text>
+                        isSwitchOn ? <Chip style={styles.label}>Creator</Chip> : <Chip style={styles.label}>Follower</Chip>
                     }
                 </View>
                 <View style={styles.settings}>
@@ -51,10 +54,20 @@ const ProfileScreen = ({ navigation }) => {
                             }} />
                             <View style={styles.infoSection}>
                                 <Text style={styles.name}>{fullname}</Text>
-                                <AppChip 
+                                {/* <AppChip 
                                     icon="map-marker"
                                     title={location}
-                                />
+                                /> */}
+                                <Chip
+                                    mode="outlined"
+                                    style={{
+                                        borderRadius:30,
+                                        width: "auto"
+                                    }}
+                                    icon="map-marker"
+                                >
+                                    {location}
+                                </Chip>
                             </View>
                         </View>
                         <View style={styles.rightSection}>
@@ -98,11 +111,10 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     infoSection: {
-        margin: 4,
-        padding: 4,
+        marginTop:10,
+        flexDirection: "column",
     },
     profileSection: {
-        // flex: 1,
         flexDirection: "row",
         height:"20%",
     },
@@ -115,6 +127,7 @@ const styles = StyleSheet.create({
         padding: 10,
     },
     label: {
+        borderRadius:30,
         marginLeft: 10,
         marginRight: 10,
     },
