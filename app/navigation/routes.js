@@ -8,4 +8,6 @@ export default Object.freeze({
     SETNEWPASSWORD : "SetNewPassword",
     SETTINGSSCREEN : "SettingsScreen",
     SETTINGDETAILSSCREEN : "SettingsDetailsScreen",
+    EDITDETAILS : "EditDetails",
+    EDITPROFILEIMAGE : "EditProfileImage",
 });
