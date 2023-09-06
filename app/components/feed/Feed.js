@@ -6,11 +6,21 @@ import AppText from '../AppText'
 import colours from '../../config/colours';
 import ImageCarousel from './carousel/ImageCarousel'
 
-function Feed({avatar, author ,title, feedImages, numOfLikes, numOfComments, handleContentPress}){
+function Feed({avatar, author ,title, feedImages, numOfLikes, numOfComments, handleContentPress, clickOnAuthor}){
     return(
         <View style={styles.container}>
             <View style={styles.topSection}>
-                {avatar && <Image style={styles.image} source={avatar} />}
+                {avatar &&
+                    <TouchableHighlight 
+                        style={styles.touchableHighlight} 
+                        onPress={clickOnAuthor}
+                        activeOpacity={0.6}
+                        underlayColor="transparent"    
+                    >
+                        <Image style={styles.image} source={avatar} />
+                    </TouchableHighlight>
+                     
+                }
                 <View style={styles.detailsContainer}>
                     <AppText style={styles.title}>{title}</AppText>
                 </View>
@@ -42,7 +52,7 @@ function Feed({avatar, author ,title, feedImages, numOfLikes, numOfComments, han
                 </View>
                 </View>
                 <View style={styles.author}>
-                    <AppText style={styles.authorName}>@{author}</AppText>
+                    <AppText style={styles.authorName}>posted by @{author}</AppText>
                 </View>
             </View>
         </View>

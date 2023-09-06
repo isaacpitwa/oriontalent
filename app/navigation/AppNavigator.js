@@ -7,6 +7,7 @@ import CreatePost from "../screens/CreatePost";
 const Tab = createBottomTabNavigator();
 import AuthContext from "../auth/context";
 import ProfileNavigation from "./ProfileNavigation";
+import ProfileVisitNavigator from "./ProfileVisitNavigator";
 const AppNavigator = () => {
     const { isCreator } = useContext(AuthContext);
 
@@ -14,7 +15,7 @@ const AppNavigator = () => {
     <Tab.Navigator>
         <Tab.Screen
             name="Feed"
-            component={FeedScreen}
+            component={ProfileVisitNavigator}
             options={{
                 headerShown: false,
                 tabBarIcon: ({ size, color }) => (

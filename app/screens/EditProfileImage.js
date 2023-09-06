@@ -6,8 +6,12 @@ import AppForm from '../components/forms/AppForm';
 import AppText from '../components/AppText';
 import AppFormField from '../components/forms/AppFormField';
 import SubmitButton from '../components/forms/SubmitButton';
+import ProfileImageEdit from '../components/ProfileImageEdit';
+import useAuth from '../auth/useAuth';
 
 function EditProfileImage({ navigation }) {
+
+    const { user } = useAuth();
 
     const handleSubmit = async (values) => {
         console.log(values);
@@ -23,9 +27,10 @@ function EditProfileImage({ navigation }) {
                 }}
                 onSubmit={handleSubmit}
             >
-            <FormSingleImagePicker name="image" style={styles.profileImage}/>
-
-            <SubmitButton title="Change profile image" />
+            <ProfileImageEdit name='image' imageUri={user.profileImage}  style={styles.profileImage}/>
+            <View style={styles.submit}>
+                <SubmitButton title="Change profile image" />
+            </View>
             </AppForm>
 
             </KeyboardAvoidingView>
@@ -47,7 +52,14 @@ const styles = StyleSheet.create({
         borderRadius: 100,
         height: 200,
         width: 200,
-    }
+        marginBottom: 30
+    },
+    submit :{
+        flex: 1,
+        flexDirection: "column",
+        width: "100%",
+        padding: 20,
+    },
 });
 
 export default EditProfileImage;

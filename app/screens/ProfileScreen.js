@@ -31,12 +31,6 @@ const ProfileScreen = ({ navigation }) => {
     return (
         <Screen style={styles.container}>
             <View style={styles.topRow}>
-                <View style={styles.toggleSwitch}>
-                    <Switch value={isSwitchOn} onValueChange={onToggleSwitch} />
-                    {
-                        isSwitchOn ? <Chip style={styles.label}>Creator</Chip> : <Chip style={styles.label}>Follower</Chip>
-                    }
-                </View>
                 <View style={styles.settings}>
                     <IconButton 
                         icon="cog-outline"
@@ -45,51 +39,60 @@ const ProfileScreen = ({ navigation }) => {
                     />
                 </View>
             </View>
-            {user && 
-                <>
-                    <View style={styles.profileSection}>
-                        <View style={styles.leftSection}>
-                            <Avatar.Image size={60} source={{
-                                uri: user.profileImage
-                            }} />
-                            <View style={styles.infoSection}>
-                                <Text style={styles.name}>{fullname}</Text>
-                                {/* <AppChip 
-                                    icon="map-marker"
-                                    title={location}
-                                /> */}
-                                <Chip
-                                    mode="outlined"
-                                    style={{
-                                        borderRadius:30,
-                                        width: "auto"
-                                    }}
-                                    icon="map-marker"
-                                >
-                                    {location}
-                                </Chip>
-                            </View>
-                        </View>
-                        <View style={styles.rightSection}>
-                            {
-                                skill_categories.map((item, index) => (
-                                    <View key={item} style={styles.locationChip}>
-                                        <CategoryItem item={item} />
-                                    </View>
-                                ))
-                            }
-                            <View style={styles.mediaSection}>
-                                
-                            </View>
-                        </View>
+            
+            <View style={{
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",   
+            }}>
+                <Avatar.Image size={90} source={{ uri: user.profileImage }} />
+                <View style={{
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    margin: 20
+                }}>
+                    <Text style={styles.name}>{fullname}</Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', margin: 10 }}>
+                        <Chip mode="outlined"
+                            style={{
+                                borderRadius: 30
+                            }} 
+                            icon="map-marker">
+                            {location}
+                        </Chip>
                     </View>
-                    <View style={styles.content}>
-                            
+                    <View style={{ flexDirection : "row", margin: 10}}>
+                        {
+                            skill_categories.map((item, index) => (
+                                <View key={item} style={styles.locationChip}>
+                                    <CategoryItem item={item} />
+                                </View>
+                            ))
+                        }
                     </View>
-                    <View style={styles.content}>
-                        <Text>Content</Text>
+                    <View style={styles.toggleSwitch}>
+                        <Switch value={isSwitchOn} onValueChange={onToggleSwitch} />
+                        {
+                            isSwitchOn ? <Chip style={styles.label}>Creator</Chip> : <Chip style={styles.label}>Follower</Chip>
+                        }
                     </View>
-                </>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', margin: 10 }}>
+                        <Chip mode="filled"
+                                style={{
+                                    borderRadius: 30
+                                }} 
+                                icon="flash">
+                                Orion Streak : 0
+                            </Chip>
+                    </View>
+                </View>
+            </View>
+            {
+                isCreator &&
+                <View>
+                    <Text>Content</Text>
+                </View>
             }
         </Screen>
     );
@@ -101,7 +104,7 @@ const styles = StyleSheet.create({
     },
     topRow:{
         height: "5%",
-        flexDirection:"row",
+        flexDirection:"row-reverse",
         justifyContent: "space-between",
         alignItems: "center",
     },

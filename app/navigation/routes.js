@@ -3,6 +3,7 @@ export default Object.freeze({
     SIGNIN: "Signin",
     PROFILESCREEN: "Profile",
     SIGNUPSECOND: "SignupSecond",
+    FEEDSCREEN: "FeedScreen",
     REQUESTRECOVERYDIGITS: "RequestRecoveryDigits",
     RECOVERYDIGITS : "RecoveryDigits",
     SETNEWPASSWORD : "SetNewPassword",
@@ -10,4 +11,5 @@ export default Object.freeze({
     SETTINGDETAILSSCREEN : "SettingsDetailsScreen",
     EDITDETAILS : "EditDetails",
     EDITPROFILEIMAGE : "EditProfileImage",
+    PROFILEVISIT : "ProfileVisit",
 });

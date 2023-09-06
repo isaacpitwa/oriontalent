@@ -4,8 +4,9 @@ import Screen from '../components/Screen'
 import Feed from '../components/feed/Feed'
 import useApi from '../hooks/useApi'
 import feedApi from '../api/feed'
+import routes from '../navigation/routes'
 
-function FeedScreen(){
+function FeedScreen({navigation}){
     const {data, error, loading, request: getFeeds} = useApi(feedApi.getFeeds);
     const [refreshing, setRefreshing] = useState(false);
 
@@ -17,6 +18,11 @@ function FeedScreen(){
     useEffect(() => {
         getFeeds();
     }, []);
+
+    const clickAuthor = (author) =>{
+        console.log(author)
+        navigation.navigate(routes.PROFILEVISIT, {data :author})
+    }
 
     const press = () => {
         console.log("press")
@@ -35,6 +41,7 @@ function FeedScreen(){
                             numOfLikes={23}
                             handleContentPress={press}
                             author={item.author.fullname}
+                            clickOnAuthor={() => clickAuthor(item.author)}
                         />
                     }
 
