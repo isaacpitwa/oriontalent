@@ -9,7 +9,8 @@ const ProfileNavigation = () => {
     return(
         <Stack.Navigator>
             <Stack.Screen name={routes.FEEDSCREEN} component={FeedScreen} options={{ headerShown: false }}  />
-            <Stack.Screen name={routes.PROFILEVISIT} component={ProfileVisit} options={{ headerShown: true }}  />
+            <Stack.Screen name={routes.PROFILEVISIT} component={ProfileVisit} options={({ route }) => ({ title: route.params.data.fullname })}
+            />
         </Stack.Navigator>
     );
 }
