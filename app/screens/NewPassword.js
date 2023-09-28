@@ -26,9 +26,6 @@ function NewPassword ({route, navigation}) {
 
     return (
         <Screen  style={styles.container}>
-            <View style={styles.logoContainer}>
-                <Image style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
-            </View>
             <AppForm
                 initialValues={{
                     password : "",
@@ -36,9 +33,16 @@ function NewPassword ({route, navigation}) {
                 }}
                 onSubmit={handleSubmit}
             >
-                <View style={styles.banner}>
-                    <AppText>Set your new password.</AppText>
-                </View>
+                <AppFormField
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    icon="lock"
+                    placeholder="Old Password"
+                    textContentType="password"
+                    secureTextEntry
+                    width="90%"
+                    name="password"
+                />
                 <AppFormField
                     autoCapitalize="none"
                     autoCorrect={false}

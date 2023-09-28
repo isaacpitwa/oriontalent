@@ -7,7 +7,13 @@ import AppText from '../components/AppText';
 import AppFormField from '../components/forms/AppFormField';
 import SubmitButton from '../components/forms/SubmitButton';
 
+import useAuth from '../auth/useAuth';
+
 function EditDetails({ navigation }) {
+
+    const { user } = useAuth();
+
+    console.log(user);
     const handleSubmit = async (values) => {
         console.log(values);
     }
@@ -18,7 +24,8 @@ function EditDetails({ navigation }) {
                     behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
             <AppForm
                 initialValues={{
-                    name: ""
+                    email: user.user,
+                    location: user.location
                 }}
                 onSubmit={handleSubmit}
             >
@@ -30,7 +37,7 @@ function EditDetails({ navigation }) {
                     placeholder="Email address"
                     name="email"
                     width="90%"
-                    textContentType="name"
+                    textContentType="emailAddress"
                 />
                 <AppFormField 
                     autoCapitalize="words"
@@ -42,6 +49,7 @@ function EditDetails({ navigation }) {
                     width="90%"
                     textContentType="name"
                 />
+            <SubmitButton title="Update" />
             </AppForm>
             </KeyboardAvoidingView>
         </View>

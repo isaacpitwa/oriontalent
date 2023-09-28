@@ -12,4 +12,5 @@ export default Object.freeze({
     EDITDETAILS : "EditDetails",
     EDITPROFILEIMAGE : "EditProfileImage",
     PROFILEVISIT : "ProfileVisit",
+    NEWPASSWORD: "NewPassword",
 });

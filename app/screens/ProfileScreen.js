@@ -1,5 +1,5 @@
 import { useEffect, useCallback, useState, useContext } from "react";
-import { StyleSheet, View, Text, Button } from 'react-native'
+import { StyleSheet, View, Text, ScrollView, FlatList } from 'react-native'
 import { Avatar, Chip } from 'react-native-paper'
 import AppChip from '../components/AppChip';
 import CategoryItem from "../components/CategoryItem";
@@ -8,28 +8,37 @@ import useAuth from "../auth/useAuth";
 import { Switch, IconButton } from 'react-native-paper';
 import routes from "../navigation/routes";
 import AuthContext from "../auth/context";
+import useApi from "../hooks/useApi";
+import meApi from '../api/me'
+import Feed from "../components/feed/Feed";
+
 
 const ProfileScreen = ({ navigation }) => {
     const [isSwitchOn, setIsSwitchOn] = useState(false);
-
     const { user } = useAuth();
-    const { isCreator, setCreatorStatus } = useContext(AuthContext);
+    const [flatListHeight, setFlatListHeight] = useState(0);
 
+    const { data, error, loading, request: getMyposts } = useApi(() => meApi.getMyposts(user.user));
+
+    const { isCreator, setCreatorStatus } = useContext(AuthContext);
 
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
 
     const goToSettings = () => {
         navigation.navigate(routes.SETTINGSSCREEN);
     }
-    
-    const onToggleSwitch = () => {
+    console.log(data, error, loading);
+
+    const onToggleSwitch = async () => {
         setIsSwitchOn(!isSwitchOn);
         setCreatorStatus(!isSwitchOn);
+        if(!isSwitchOn){
+            getMyposts().catch(error => console.error('Error:', error));
+        }
     }
 
-
-    return (
-        <Screen style={styles.container}>
+    const renderContent = () => (
+        <>
             <View style={styles.topRow}>
                 <View style={styles.settings}>
                     <IconButton 
@@ -88,12 +97,43 @@ const ProfileScreen = ({ navigation }) => {
                     </View>
                 </View>
             </View>
+        </>
+    );
+
+    const rendermyFeed = () => (
+        <>
             {
-                isCreator &&
-                <View>
-                    <Text>Content</Text>
-                </View>
+                data.length > 0 && !loading &&
+                data.map((item, index) => (
+                    <Feed 
+                        key={item._id}
+                        avatar={item.author.profileImage ? {uri: item.author.profileImage} : require("../assets/icon.png")}
+                        title={item.content} 
+                        feed_id={item._id}
+                        feedImages={item.image_urls}
+                        numOfComments={12}
+                        numOfLikes={23}
+                        author={item.author}
+                        clickOnAuthor={console.log("clicked")}
+                    />
+                ))
             }
+        </>
+    );
+
+    return (
+        <Screen style={styles.container}>
+            {isCreator ? (
+                <ScrollView 
+                    // stickyHeaderIndices={[7]} 
+                    contentContainerStyle={{ flexGrow: 1 }}
+                >
+                    {renderContent()}
+                    {isCreator && rendermyFeed()}
+                </ScrollView>
+            ) : (
+                renderContent()
+            )}
         </Screen>
     );
 };

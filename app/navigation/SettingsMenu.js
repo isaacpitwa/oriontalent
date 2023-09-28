@@ -23,6 +23,6 @@ export default menuItems = [
             name: "account-settings",
             backgroundColor: "#f5c518"
         },
-        route : routes.EDITDETAILS
+        route : routes.NEWPASSWORD
     }
 ];

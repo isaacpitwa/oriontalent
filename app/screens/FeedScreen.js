@@ -9,7 +9,7 @@ import useAuth from '../auth/useAuth'
 import likesHook from '../hooks/handleLikes'
 
 function FeedScreen({navigation}) {
-    const {user} = useAuth();
+    const { user } = useAuth();
     const {data, error, loading, request: getFeeds} = useApi(feedApi.getFeeds);
     const [refreshing, setRefreshing] = useState(false);
 
