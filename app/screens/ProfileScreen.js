@@ -11,7 +11,7 @@ import AuthContext from "../auth/context";
 import useApi from "../hooks/useApi";
 import meApi from '../api/me'
 import Feed from "../components/feed/Feed";
-
+import colours from "../config/colours";
 
 const ProfileScreen = ({ navigation }) => {
     const [isSwitchOn, setIsSwitchOn] = useState(false);
@@ -27,7 +27,6 @@ const ProfileScreen = ({ navigation }) => {
     const goToSettings = () => {
         navigation.navigate(routes.SETTINGSSCREEN);
     }
-    console.log(data, error, loading);
 
     const onToggleSwitch = async () => {
         setIsSwitchOn(!isSwitchOn);
@@ -37,8 +36,14 @@ const ProfileScreen = ({ navigation }) => {
         }
     }
 
+    const renderPostsHeader = () => (
+        <View key={2} style={{ backgroundColor:colours.backgroundShade ,zIndex: 1 }} >
+            <Text style={{ fontSize: 20, fontWeight: 'bold', padding: 10 }}>Posts</Text>
+        </View>
+    );
+
     const renderContent = () => (
-        <>
+        <View key={1}>
             <View style={styles.topRow}>
                 <View style={styles.settings}>
                     <IconButton 
@@ -52,7 +57,7 @@ const ProfileScreen = ({ navigation }) => {
             <View style={{
                 flexDirection: "column",
                 justifyContent: "center",
-                alignItems: "center",   
+                alignItems: "center",  
             }}>
                 <Avatar.Image size={90} source={{ uri: user.profileImage }} />
                 <View style={{
@@ -86,7 +91,7 @@ const ProfileScreen = ({ navigation }) => {
                             isSwitchOn ? <Chip style={styles.label}>Creator</Chip> : <Chip style={styles.label}>Follower</Chip>
                         }
                     </View>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', margin: 10 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
                         <Chip mode="filled"
                                 style={{
                                     borderRadius: 30
@@ -97,11 +102,11 @@ const ProfileScreen = ({ navigation }) => {
                     </View>
                 </View>
             </View>
-        </>
+        </View>
     );
 
     const rendermyFeed = () => (
-        <>
+        <View key={3}>
             {
                 data.length > 0 && !loading &&
                 data.map((item, index) => (
@@ -118,17 +123,18 @@ const ProfileScreen = ({ navigation }) => {
                     />
                 ))
             }
-        </>
+        </View>
     );
 
     return (
         <Screen style={styles.container}>
             {isCreator ? (
                 <ScrollView 
-                    // stickyHeaderIndices={[7]} 
+                    stickyHeaderIndices={[1]}
                     contentContainerStyle={{ flexGrow: 1 }}
                 >
                     {renderContent()}
+                    {renderPostsHeader()}
                     {isCreator && rendermyFeed()}
                 </ScrollView>
             ) : (
