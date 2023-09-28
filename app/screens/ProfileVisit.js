@@ -15,7 +15,6 @@ function ProfileVisit({route}){
     const { data } = route.params; //Following
     const { user } = useAuth(); //Follower
     const followStatus = useGetfollows(user._id, data._id);
-    console.log(followStatus)
     const { isFollowing } = followStatus;
 
     const [isFollowed, setIsFollowed] = useState(isFollowing);
@@ -32,6 +31,7 @@ function ProfileVisit({route}){
              setIsFollowed(true);
         }
     }
+    
     useEffect(() => {
         setIsFollowed(isFollowing);
     }, [isFollowing]);

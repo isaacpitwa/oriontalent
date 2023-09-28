@@ -1,12 +1,49 @@
+import { useState, useEffect } from 'react'
 import { Image, View, StyleSheet, TouchableHighlight } from 'react-native'
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-
+import useApi from '../../hooks/useApi'
+import useGetLikes from '../../hooks/handleLikes'
+import useAuth from '../../auth/useAuth'
+import likeApi from '../../api/likes'
 // import ImageCarousel from './ImageCarousel';
 import AppText from '../AppText'
 import colours from '../../config/colours';
 import ImageCarousel from './carousel/ImageCarousel'
 
-function Feed({avatar, author ,title, feedImages, numOfLikes, numOfComments, handleContentPress, clickOnAuthor}){
+function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
+    const {user} = useAuth();
+    const [liked, setLiked] = useState(false);
+    
+    useEffect(() => {
+        const getLike = async () => {
+            try {
+                const response = await likeApi.getLikes(author._id, feed_id, user._id);
+                setLiked(response.data.liked); 
+
+            } catch (error) {
+                console.error("Error fetching like status", error);
+            }
+        }
+    
+        if (user._id) {  // Check if the user is logged in
+            getLike();
+        }
+    }, [author._id, feed_id, user._id]); 
+
+
+    const likePressed = async () => {
+        if(!liked){
+            setLiked(true);
+        }
+        if(liked){
+            setLiked(false);
+        }
+        let res = await likeApi.likeAction(author._id, feed_id, user._id);
+        if(!res.ok){
+            setLiked(false);
+        }
+    }
+    
     return(
         <View style={styles.container}>
             <View style={styles.topSection}>
@@ -43,16 +80,14 @@ function Feed({avatar, author ,title, feedImages, numOfLikes, numOfComments, han
             <View style={styles.bottomSection} >
                 <View style={styles.endorse}>
                     <View style={styles.endorseSection}>
-                        <MaterialCommunityIcons name="hexagram-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={handleContentPress}/>
-                        <AppText style={styles.counts}>{numOfLikes}</AppText>
+                        <MaterialCommunityIcons name={liked ? "hexagram" : "hexagram-outline"} size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={likePressed}/>
                     </View>
                 <View style={styles.endorseSection}>
                     <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => console.log("comments show")}/>
-                    <AppText style={styles.counts}>{numOfComments}</AppText>
                 </View>
                 </View>
                 <View style={styles.author}>
-                    <AppText style={styles.authorName}>posted by @{author}</AppText>
+                    <AppText style={styles.authorName}>posted by @{author.fullname}</AppText>
                 </View>
             </View>
         </View>
