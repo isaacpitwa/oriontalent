@@ -9,11 +9,15 @@ import likeApi from '../../api/likes'
 import AppText from '../AppText'
 import colours from '../../config/colours';
 import ImageCarousel from './carousel/ImageCarousel'
+import CommentsSectionModal from '../comments/CommentsSection';
+
 
 function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
-    const {user} = useAuth();
+    const { user } = useAuth();
     const [liked, setLiked] = useState(false);
     
+    const [commentModalVisible, setCommentModalVisible] = useState(false);
+
     useEffect(() => {
         const getLike = async () => {
             try {
@@ -83,13 +87,19 @@ function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
                         <MaterialCommunityIcons name={liked ? "hexagram" : "hexagram-outline"} size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={likePressed}/>
                     </View>
                 <View style={styles.endorseSection}>
-                    <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => console.log("comments show")}/>
+                    <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)}/>
                 </View>
                 </View>
                 <View style={styles.author}>
                     <AppText style={styles.authorName}>posted by @{author.fullname}</AppText>
                 </View>
             </View>
+            <CommentsSectionModal 
+                visible={commentModalVisible} 
+                onRequestClose={() => setCommentModalVisible(!commentModalVisible)}
+                modalClose={() => setCommentModalVisible(!commentModalVisible)}
+                selectedPostId={feed_id} 
+                />
         </View>
     )
 }
