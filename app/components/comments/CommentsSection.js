@@ -1,8 +1,4 @@
-
-
-
 import React, { useState } from 'react';
-
 import { View, StyleSheet, Modal, FlatList, Pressable, Text  } from 'react-native';
 import Screen from '../Screen';
 import AppTextInput from '../AppTextInput';
@@ -31,7 +27,7 @@ function CommentsSectionModal({onRequestClose, visible, modalClose, selectedPost
                                 <Text style={styles.textStyle}>Close</Text>
                             </Pressable>
                             <View style={styles.commentInput}>
-                                <CreateComment onCommentSubmit={handleCommentSubmitDone} />
+                                <CreateComment onCommentSubmit={handleCommentSubmitDone} selectedPostId={selectedPostId}/>
                             </View>
                             <View>
                                 

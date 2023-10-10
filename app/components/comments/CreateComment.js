@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffec } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import AppForm from '../forms/AppForm';
 import AppFormField from '../forms/AppFormField';
@@ -9,11 +9,11 @@ import useAuth from '../../auth/useAuth';
 import useApi from '../../hooks/useApi';
 import commentsApi from '../../api/comments';
 
-function CreateComment({ onCommentSubmit }) {
+function CreateComment({ onCommentSubmit , selectedPostId}) {
     const { user } = useAuth();
     const [isFocused, setIsFocused] = useState(false);
 
-    const { data, error, loading, getComments } = useApi(commentsApi.getComments);
+    const { data, error, loading, getComments } = useApi(() => commentsApi.getComments(selectedPostId));
 
     console.log(data);
 
@@ -22,6 +22,21 @@ function CreateComment({ onCommentSubmit }) {
     const handleFocus = () => {
         setIsFocused(true);
     };
+
+    useEffect(() => {
+
+        const getdata = async () => {
+            try {
+                const response = await commentsApi.getComments(selectedPostId);
+                console.log(response.data);
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        getdata();
+
+    }, []);
 
     const handleBlur = () => {
         setIsFocused(false);
@@ -33,6 +48,13 @@ function CreateComment({ onCommentSubmit }) {
         resetForm();
         // setIsFocused(false); // Added this line to set isFocused to false when the form is submitted
         inputRef.current.blur();
+        try {
+            const response = await commentsApi.postComment(selectedPostId, values.comment, user._id);
+            console.log(response.data);
+
+        } catch (error) {
+            console.log(error);
+        }
     };
 
     return (

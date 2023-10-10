@@ -260,11 +260,11 @@ const styles = StyleSheet.create({
     buttonBox: {
         flexDirection: 'row',
         flex: 1, 
+        width: "100%",
     },
     postBox: {
         flexDirection: "row",
         justifyContent: 'flex-end',
-        flex: 1, 
         paddingRight: "5%",
     },
     textArea: {
