@@ -1,15 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, Modal, FlatList, Pressable, Text  } from 'react-native';
 import Screen from '../Screen';
 import AppTextInput from '../AppTextInput';
 import colours from '../../config/colours';
 import CreateComment from './CreateComment';
+import ListItemSeparator from '../ListItemSeparator';
+import commentsApi from '../../api/comments';
+import useApi from '../../hooks/useApi';
+import Comment from './Comment';
 
 function CommentsSectionModal({onRequestClose, visible, modalClose, selectedPostId}) {
 
-    const handleCommentSubmitDone = () => {
-        console.log("comment posted");
+    const [refresh, setRefresh] = useState(false);
+    const { data, error, loading, request : getComments } = useApi(() => commentsApi.getComments(selectedPostId));
+
+    useEffect(() => {
+        getComments(selectedPostId);
+    }, []);
+
+
+    const handleCommentSubmitDone = async () => {
+        setRefresh(true);
+        getComments(selectedPostId).then(() => {setRefresh(false)});
     }
+
     return(
         <>
             <Modal 
@@ -29,8 +43,16 @@ function CommentsSectionModal({onRequestClose, visible, modalClose, selectedPost
                             <View style={styles.commentInput}>
                                 <CreateComment onCommentSubmit={handleCommentSubmitDone} selectedPostId={selectedPostId}/>
                             </View>
-                            <View>
-                                
+                            <View style={styles.comments}>
+                                <FlatList 
+                                    data={data}
+                                    onRefresh={handleCommentSubmitDone}
+                                    refreshing={refresh}
+                                    scrollEnabled={true}
+                                    ItemSeparatorComponent={ListItemSeparator}
+                                    keyExtractor={(comment) => comment._id.toString()}
+                                    renderItem={({item}) => <Comment comment_text={item.comment_text} authorId={item.author_id} /> }
+                                />
                             </View>
                         </View>
                     </View>
@@ -63,6 +85,10 @@ const styles = StyleSheet.create({
     commentInput: {
         width: "100%",
         marginTop: 10,
+    },
+    comments :{
+        flex: 1,
+        width: "100%",
     }
 })
 

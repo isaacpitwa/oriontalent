@@ -13,30 +13,9 @@ function CreateComment({ onCommentSubmit , selectedPostId}) {
     const { user } = useAuth();
     const [isFocused, setIsFocused] = useState(false);
 
-    const { data, error, loading, getComments } = useApi(() => commentsApi.getComments(selectedPostId));
-
-    console.log(data);
-
-    const inputRef = useRef();
-
     const handleFocus = () => {
         setIsFocused(true);
     };
-
-    useEffect(() => {
-
-        const getdata = async () => {
-            try {
-                const response = await commentsApi.getComments(selectedPostId);
-                console.log(response.data);
-            } catch (error) {
-                console.log(error);
-            }
-        }
-
-        getdata();
-
-    }, []);
 
     const handleBlur = () => {
         setIsFocused(false);
@@ -47,7 +26,7 @@ function CreateComment({ onCommentSubmit , selectedPostId}) {
         onCommentSubmit();
         resetForm();
         // setIsFocused(false); // Added this line to set isFocused to false when the form is submitted
-        inputRef.current.blur();
+        // inputRef.current.blur();
         try {
             const response = await commentsApi.postComment(selectedPostId, values.comment, user._id);
             console.log(response.data);
