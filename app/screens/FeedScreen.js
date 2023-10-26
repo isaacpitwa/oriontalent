@@ -4,8 +4,12 @@ import Screen from '../components/Screen'
 import Feed from '../components/feed/Feed'
 import useApi from '../hooks/useApi'
 import feedApi from '../api/feed'
+import routes from '../navigation/routes'
+import useAuth from '../auth/useAuth'
+import likesHook from '../hooks/handleLikes'
 
-function FeedScreen(){
+function FeedScreen({navigation}) {
+    const { user } = useAuth();
     const {data, error, loading, request: getFeeds} = useApi(feedApi.getFeeds);
     const [refreshing, setRefreshing] = useState(false);
 
@@ -18,9 +22,11 @@ function FeedScreen(){
         getFeeds();
     }, []);
 
-    const press = () => {
-        console.log("press")
+    const clickAuthor = (author) =>{
+        console.log(author)
+        navigation.navigate(routes.PROFILEVISIT, {data :author})
     }
+
     return(
         <>
             <Screen>
@@ -30,11 +36,12 @@ function FeedScreen(){
                     renderItem={({item}) =>  <Feed 
                             avatar={item.author.profileImage ? {uri: item.author.profileImage} : require("../assets/icon.png")}
                             title={item.content} 
+                            feed_id={item._id}
                             feedImages={item.image_urls}
                             numOfComments={12}
                             numOfLikes={23}
-                            handleContentPress={press}
-                            author={item.author.fullname}
+                            author={item.author}
+                            clickOnAuthor={() => clickAuthor(item.author)}
                         />
                     }
 

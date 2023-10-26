@@ -17,6 +17,7 @@ function Signin ({navigation}) {
     const [disabled, setDisabled] = useState(false);
 
     const auth = useAuth();
+
     const handleSubmit = async (values) => {
         setDisabled(true);
         const result = await authApi.signin(values);
@@ -47,7 +48,6 @@ function Signin ({navigation}) {
                     password: ""
                 }}
                 onSubmit={handleSubmit}
-                
             >
                 <View style={styles.banner}>
                     <AppText>Sign in to Orion.</AppText>

@@ -4,31 +4,7 @@ import routes from '../navigation/routes';
 import PressableListItem from '../components/PressableListItem';
 import ListItemSeparator from '../components/ListItemSeparator';
 import Icon from '../components/Icon';
-
-const menuItems = [
-    {
-        title: "Edit Details",
-        icon: {
-            name: "account-settings",
-            backgroundColor: "#f5c518"
-        }
-    },
-    {
-        title: "Change Profile Picture",
-        icon: {
-            name: "account-settings",
-            backgroundColor: "#f5c518"
-        }
-    },
-    {
-        title: "Change Password",
-        icon: {
-            name: "account-settings",
-            backgroundColor: "#f5c518"
-        }
-    }
-];
-
+import menuItems from '../navigation/SettingsMenu';
 
 const SettingsScreen = ({navigation}) => {
     const { logOut } = useAuth();
@@ -45,7 +21,7 @@ const SettingsScreen = ({navigation}) => {
                         IconComponent={
                             <Icon name={item.icon.name}  backgroundColor={item.icon.backgroundColor} />
                         }
-                        onPress={() => navigation.navigate(routes.SETTINGDETAILSSCREEN, { pageName: item.title })}
+                        onPress={() => navigation.navigate(item.route , { pageName: item.title })}
                     /> 
                 }
                 

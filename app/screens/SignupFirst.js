@@ -22,7 +22,7 @@ function SignupFirst({navigation}){
         setDisabled(true);
         let {email}  = values;
         const result = await authApi.signup(values);
-
+        console.log(result);
         if(!result.ok) alert("Could not register the user");
         
         if(result.ok){
