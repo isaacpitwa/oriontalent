@@ -13,7 +13,6 @@ function EditDetails({ navigation }) {
 
     const { user } = useAuth();
 
-    console.log(user);
     const handleSubmit = async (values) => {
         console.log(values);
     }

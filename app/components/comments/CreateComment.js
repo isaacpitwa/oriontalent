@@ -22,18 +22,16 @@ function CreateComment({ onCommentSubmit , selectedPostId}) {
     };
 
     const handleSubmit = async (values, { resetForm }) => {
-        console.log(values);
-        onCommentSubmit();
         resetForm();
         // setIsFocused(false); // Added this line to set isFocused to false when the form is submitted
         // inputRef.current.blur();
         try {
-            const response = await commentsApi.postComment(selectedPostId, values.comment, user._id);
-            console.log(response.data);
-
+            await commentsApi.postComment(selectedPostId, values.comment, user._id);
         } catch (error) {
             console.log(error);
         }
+        onCommentSubmit();
+
     };
 
     return (
