@@ -23,14 +23,9 @@ const signup = (profileData) => {
     return apiClient.post("/api/auth/signup", data, { headers });
 }
 
-const getuser = () => apiClient.get("/user");
-// const signup = async (email, password) => {
-//     const hashedPassword = await hashPassword(password);
-//     return apiClient.post("/api/auth/signup", { email, password: hashedPassword });
-// };
+
 
 export default {
     signin,
-    signup,
-    getuser,
+    signup
 };

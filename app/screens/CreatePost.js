@@ -6,7 +6,6 @@ import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker
 import Screen from '../components/Screen';
 import useAuth from "../auth/useAuth";
 
-// import useLocation from '../hooks/useLocation';
 import feedApi from "../api/feed"
 import SubmitButtonIcon from '../components/forms/SubmitButtonIcon';
 import AppChip from '../components/AppChip';
@@ -15,8 +14,7 @@ import CategorySelectorModal from '../components/feed/CategorySelector';
 import LocationPickModal from '../components/feed/LocationPickModal';
 
 function CreatePost() {
-    // const location = useLocation(); //TODO location pick
-
+    
     const { user } = useAuth();
     const [locationmodalVisible, setLocationModalVisible] = useState(false);
     const [categoryModalVisible, setCategoryModalVisible] = useState(false)

@@ -8,6 +8,7 @@ import ListItemSeparator from '../ListItemSeparator';
 import commentsApi from '../../api/comments';
 import useApi from '../../hooks/useApi';
 import Comment from './Comment';
+import { get } from 'react-native/Libraries/Utilities/PixelRatio';
 
 function CommentsSectionModal({onRequestClose, visible, modalClose, selectedPostId}) {
 
@@ -19,9 +20,10 @@ function CommentsSectionModal({onRequestClose, visible, modalClose, selectedPost
     }, []);
 
 
+    //Callback function to refresh the comments section after a comment is submitted
     const handleCommentSubmitDone = async () => {
         setRefresh(true);
-        getComments(selectedPostId).then(() => {setRefresh(false)});
+        getComments(selectedPostId).then(() => setRefresh(false));
     }
 
     return(

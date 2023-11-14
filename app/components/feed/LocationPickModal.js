@@ -1,46 +1,62 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 
 import { View, StyleSheet, Modal, FlatList, Pressable, Text  } from 'react-native';
 import Screen from '../Screen';
 import AppTextInput from '../AppTextInput';
 import colours from '../../config/colours';
-
+import geoLocationApi from '../../api/geoLocation'
 import LocationItem from './LocationItem';
+import useLocation from '../../hooks/useLocation';
+import _ from 'lodash';
 
 function LocationPickModal({onRequestClose, visible, modalClose, seletedLocation}) {
 
+    const location = useLocation(); 
     const [selectedId, setSelectedId] = useState();
+    const [geoLocationData, setGeoLocationData] = useState([]);
 
 
-    const DATA = [
-        {
-          id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-          title: 'Melbourne',
-        },
-        {
-          id: '3ac68afc-c605-48d3-a4f8-fbd91aa97f63',
-          title: 'Sydney',
-        },
-        {
-          id: '58694a0f-3da1-471f-bd96-145571e29d72',
-          title: 'Brisbane',
-        },
-    ];
+    useEffect(() => {
+        const fetchGeoLocationData = async () => {
+            if (location) {
+                console.log("selecting location: ", location);
+                try{
+                    let res = await geoLocationApi.getGeoLocations(location.latitude, location.longitude)
+                    setGeoLocationData(res.data);
+                } catch (error) {
+                    console.log(error);
+                }
+            }
+        }
+        fetchGeoLocationData();
+        
+    }, [location]);
 
+
+    const debouncedSearch = useCallback(_.debounce(async (query) => {
+        if (query.length >= 3) {
+            try {
+                const response = await geoLocationApi.searchLocations(query); // Adjust this line based on your API
+                console.log(response.data);
+                setGeoLocationData(response.data);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+    }, 500), []);
 
     const findLocation = (value) => {
-        console.log(value);
+        debouncedSearch(value);
     }
 
     const renderItem = ({item}) => {
         const backgroundColor = item.id === selectedId ?  colours.backgroundShade :  colours.background;
         const color = 'black';
-    
         return (
           <LocationItem
             item={item}
             onPress={() => {
-                seletedLocation(item.title)
+                seletedLocation(item.name)
                 setSelectedId(item.id)
                 modalClose()
             }}
@@ -68,13 +84,16 @@ function LocationPickModal({onRequestClose, visible, modalClose, seletedLocation
                             </Pressable>
                             <View style={styles.locationInput}>
                                 <AppTextInput onChangeText={findLocation} icon="map-search" textInputStyle={{ fontSize: 15}} />
-                                <FlatList
-                                    data={DATA}
-                                    refreshing={true}
-                                    renderItem={renderItem}
-                                    keyExtractor={item => item.id}
-                                    extraData={selectedId}
-                                />
+                                {geoLocationData && 
+                                    <FlatList
+                                        data={geoLocationData}
+                                        refreshing={true}
+                                        renderItem={renderItem}
+                                        keyExtractor={item => item.geonameid}
+                                        extraData={selectedId}
+                                    />
+                                }
+                                
                             </View>
                         </View>
                     </View>

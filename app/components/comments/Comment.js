@@ -8,9 +8,8 @@ import commentsApi from '../../api/comments';
 function CommentItem({comment_text, authorId, ...otherProps}) {
     
     const { data, error, loading, request : getAuthorImage } = useApi(() => commentsApi.getAuthorImage(authorId));
-    // const {  } = otherProps;
+
     useEffect(() => {
-        console.log(otherProps);
         getAuthorImage(authorId);
     }, []);
 

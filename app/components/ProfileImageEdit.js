@@ -4,7 +4,6 @@ import SingleImageInput from "./SingleImageInput";
 
 function ProfileImageEdit({imageUri, style}) {
     const [uri, setUri] = useState(imageUri);
-    console.log(imageUri);
     const handleAdd = (uri) => {
         setUri(uri);
     }
