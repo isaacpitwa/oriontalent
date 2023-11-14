@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, View, KeyboardAvoidingView } from 'react-native';
 
-import Screen from '../components/Screen';
 import AppForm from '../components/forms/AppForm';
-import AppText from '../components/AppText';
 import AppFormField from '../components/forms/AppFormField';
 import SubmitButton from '../components/forms/SubmitButton';
 

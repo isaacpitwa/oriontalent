@@ -9,7 +9,7 @@ import AppForm from "../components/forms/AppForm";
 import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
 import SubmitButton from "../components/forms/SubmitButton";
-
+import LocationPickModal from "../components/feed/LocationPickModal";
 import routes from "../navigation/routes";
 import useAuth from "../auth/useAuth";
 import authApi from "../api/auth";
@@ -17,6 +17,8 @@ import authApi from "../api/auth";
 
 function SignupFirst({navigation}){
     const [disabled, setDisabled] = useState(false);
+    const [locationmodalVisible, setLocationModalVisible] = useState(false);
+    const [selectedLocation, setSelectedLocation] = useState();
 
     const handleSubmit = async (values) => {
         setDisabled(true);
@@ -29,6 +31,18 @@ function SignupFirst({navigation}){
             navigation.navigate(routes.SIGNUPSECOND, { data : email });
         }
         setDisabled(false);
+    }
+
+
+    const closeLocationModal = () => {
+        setLocationModalVisible(!locationmodalVisible);
+    }
+    const handleLocationSelect = () => {
+        setLocationModalVisible(!locationmodalVisible);
+    }
+
+    const seletedLocation = (selectedLocationData) => {
+        setSelectedLocation(selectedLocationData);
     }
 
     return(
@@ -71,6 +85,8 @@ function SignupFirst({navigation}){
                             placeholder="Your location"
                             name="location"
                             width="90%"
+                            // onPressIn={handleLocationSelect}
+                            // value={selectedLocation ? selectedLocation.name : ""}
                             textContentType="name"/>
                         <AppFormField
                             autoCapitalize="none"
@@ -86,6 +102,12 @@ function SignupFirst({navigation}){
                             <SubmitButton title="Next" disabled={disabled} />
                         </View>
                     </AppForm>
+                    {/* <LocationPickModal 
+                        visible={locationmodalVisible}
+                        onRequestClose={() => setLocationModalVisible(!locationmodalVisible)}
+                        modalClose={closeLocationModal}
+                        seletedLocation={seletedLocation}
+                    /> */}
                 </KeyboardAvoidingView>
             </Screen>
     )
