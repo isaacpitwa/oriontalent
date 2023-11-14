@@ -23,6 +23,7 @@ function Signin ({navigation}) {
         const result = await authApi.signin(values);
         
         if(!result.ok) {
+            console.log(result);
             setDisabled(false);
             return alert("Could not log in the user");
         }
