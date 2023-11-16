@@ -1,13 +1,28 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { useFormikContext } from 'formik';
-
+import {ActivityIndicator}  from 'react-native-paper';
 import Button from '../PaperComponents/Button';
+import colours from '../../config/colours';
+
 
 function SubmitButton({ title, disabled }) {
-    const { handleSubmit } = useFormikContext();
+    const { handleSubmit, isSubmitting } = useFormikContext();
+    const [loading, setLoading] = useState(false);
+
+    const handlePress = async () => {
+        setLoading(true);
+        await handleSubmit();
+        setLoading(false);
+    };
 
     return (
-        <Button title={title} onPress={handleSubmit} disabled={disabled} />
+        <>
+            {loading ? (
+                <ActivityIndicator   size={33} animating={true} color={colours.primary}/>
+            ) : (
+                <Button title={title} onPress={handlePress} disabled={disabled || isSubmitting} />
+            )}
+        </>
     );
 }
 
