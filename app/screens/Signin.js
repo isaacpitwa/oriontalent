@@ -15,7 +15,6 @@ function Signin ({navigation}) {
     const auth = useAuth();
     const handleSubmit = async (values) => {
         const result = await authApi.signin(values);
-        console.log(JSON.stringify(result))
         if(!result.ok) return alert("Could not log in the user");
         auth.logIn(result.data);
     }
