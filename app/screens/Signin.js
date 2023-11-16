@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Image, ImageBackground, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
 
 import Screen from "../components/Screen";
@@ -13,23 +13,12 @@ import useAuth from "../auth/useAuth";
 import authApi from "../api/auth";
 
 function Signin ({navigation}) {
-
-    const [disabled, setDisabled] = useState(false);
-
     const auth = useAuth();
-
     const handleSubmit = async (values) => {
-        setDisabled(true);
         const result = await authApi.signin(values);
-        
-        if(!result.ok) {
-            console.log(result);
-            setDisabled(false);
-            return alert("Could not log in the user");
-        }
-        
+        console.log(JSON.stringify(result))
+        if(!result.ok) return alert("Could not log in the user");
         auth.logIn(result.data);
-        setDisabled(false);
     }
 
     return (
@@ -49,6 +38,7 @@ function Signin ({navigation}) {
                     password: ""
                 }}
                 onSubmit={handleSubmit}
+                
             >
                 <View style={styles.banner}>
                     <AppText>Sign in to Orion.</AppText>
@@ -74,7 +64,7 @@ function Signin ({navigation}) {
                     name="password"
                 />
                 <View style={styles.submit}>
-                    <SubmitButton disabled={disabled} title="Sign in"/>
+                    <SubmitButton title="Sign in"/>
                 </View>
                 <View style={styles.passRec}>
                     <Text style={styles.passRecText} onPress={() => navigation.navigate(routes.REQUESTRECOVERYDIGITS)}>Forgot password?</Text>
