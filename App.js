@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native';
-import {StatusBar} from 'expo-status-bar';
 
 import { NavigationContainer } from '@react-navigation/native'
 import AuthNavigator from './app/navigation/authNavigation';
@@ -18,7 +17,6 @@ export default function App() {
       <NavigationContainer>
         {user ? <AppNavigator/> : <AuthNavigator />}
       </NavigationContainer>
-      <StatusBar style="dark" />
     </AuthContext.Provider>
 
   );
