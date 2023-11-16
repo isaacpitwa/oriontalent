@@ -1,9 +1,7 @@
 import React from "react";
-import { Image, ImageBackground, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
+import { Image, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
 import * as yup from 'yup';
 
-import Screen from "../components/Screen";
-import colours from "../config/colours";
 import AppForm from "../components/forms/AppForm";
 import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
