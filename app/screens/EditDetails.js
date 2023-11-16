@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, View, KeyboardAvoidingView } from 'react-native';
+import * as yup from 'yup';
 
 import AppForm from '../components/forms/AppForm';
 import AppFormField from '../components/forms/AppFormField';
@@ -25,6 +26,7 @@ function EditDetails({ navigation }) {
                     location: user.location
                 }}
                 onSubmit={handleSubmit}
+                validationSchema={validationSchema}
             >
                 <AppFormField
                     autoCapitalize="none"
@@ -53,6 +55,10 @@ function EditDetails({ navigation }) {
     )
 }
 
+const validationSchema = yup.object().shape({
+    location: yup.string().required('Location is required'),
+    email: yup.string().email('Please enter a valid email address').required('Email is required'),
+});
 const styles = StyleSheet.create({
     container: {
         padding: 10,
