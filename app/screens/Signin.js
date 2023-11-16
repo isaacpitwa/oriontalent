@@ -1,5 +1,6 @@
 import React from "react";
 import { Image, ImageBackground, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
+import * as yup from 'yup';
 
 import Screen from "../components/Screen";
 import colours from "../config/colours";
@@ -38,7 +39,7 @@ function Signin ({navigation}) {
                     password: ""
                 }}
                 onSubmit={handleSubmit}
-                
+                validationSchema={validationSchema}
             >
                 <View style={styles.banner}>
                     <AppText>Sign in to Orion.</AppText>
@@ -75,6 +76,16 @@ function Signin ({navigation}) {
         </KeyboardAvoidingView>
     )
 }
+const validationSchema = yup.object().shape({
+    email: yup
+        .string()
+        .email('Please enter a valid email address')
+        .required('Email is required'),
+    password: yup
+        .string()
+        .min(6, 'Password must be at least 6 characters')
+        .required('Password is required'),
+});
 
 const styles = StyleSheet.create({
     container : {
