@@ -80,7 +80,6 @@ function SignupSecond({route, navigation}){
     const createProfile = async (email) => {
         try {
             const result = await categoriesApi.updateCategories(email, selectedTypes);
-            console.log("RESULT ", result);
             if(!result.ok){
                 console.log("Could not update categories");
                 return; // return early from the function if there was an error

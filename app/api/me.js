@@ -8,7 +8,7 @@ const getuser = (token, user) => {
     const data = { 
         user: user
     }
-    return apiClient.get("/api/me",  data, { headers });
+    return apiClient.post("/api/me",  data, { headers });
 }
 
 const getMyposts = (user) => {
