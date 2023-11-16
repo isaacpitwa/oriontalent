@@ -62,7 +62,7 @@ function Signin ({navigation}) {
                     name="password"
                 />
                 <View style={styles.submit}>
-                    <SubmitButton title="Sign in"/>
+                    <SubmitButton title="Sign in" disabled={disabled}/>
                 </View>
                 <View style={styles.passRec}>
                     <Text style={styles.passRecText} onPress={() => navigation.navigate(routes.REQUESTRECOVERYDIGITS)}>Forgot password?</Text>
