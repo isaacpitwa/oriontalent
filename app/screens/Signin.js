@@ -1,8 +1,7 @@
 import React from "react";
-import { Image, ImageBackground, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
+import { Image, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
+import * as yup from 'yup';
 
-import Screen from "../components/Screen";
-import colours from "../config/colours";
 import AppForm from "../components/forms/AppForm";
 import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
@@ -16,7 +15,6 @@ function Signin ({navigation}) {
     const auth = useAuth();
     const handleSubmit = async (values) => {
         const result = await authApi.signin(values);
-        console.log(JSON.stringify(result))
         if(!result.ok) return alert("Could not log in the user");
         auth.logIn(result.data);
     }
@@ -38,7 +36,7 @@ function Signin ({navigation}) {
                     password: ""
                 }}
                 onSubmit={handleSubmit}
-                
+                validationSchema={validationSchema}
             >
                 <View style={styles.banner}>
                     <AppText>Sign in to Orion.</AppText>
@@ -64,7 +62,7 @@ function Signin ({navigation}) {
                     name="password"
                 />
                 <View style={styles.submit}>
-                    <SubmitButton title="Sign in"/>
+                    <SubmitButton title="Sign in" />
                 </View>
                 <View style={styles.passRec}>
                     <Text style={styles.passRecText} onPress={() => navigation.navigate(routes.REQUESTRECOVERYDIGITS)}>Forgot password?</Text>
@@ -75,6 +73,16 @@ function Signin ({navigation}) {
         </KeyboardAvoidingView>
     )
 }
+const validationSchema = yup.object().shape({
+    email: yup
+        .string()
+        .email('Please enter a valid email address')
+        .required('Email is required'),
+    password: yup
+        .string()
+        .min(6, 'Password must be at least 6 characters')
+        .required('Password is required'),
+});
 
 const styles = StyleSheet.create({
     container : {

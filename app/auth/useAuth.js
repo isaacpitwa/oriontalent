@@ -5,7 +5,7 @@ import AuthContext from './context';
 import authStorage from './storage';
 
 const useAuth = () => {
-    const { user, setUser, isCreator, setIsCreator } = useContext(AuthContext);
+    const { user, setUser } = useContext(AuthContext);
 
     const logIn = (authToken) => {
         const user = jwtDecode(authToken);
@@ -13,16 +13,12 @@ const useAuth = () => {
         authStorage.storeToken(authToken);
     };
 
-    const setCreatorStatus = (isCreatorStatus) => {
-        setIsCreator(isCreatorStatus);
-    }
-
     const logOut = () => {
         setUser(null);
         authStorage.removeToken();
     };
 
-    return { user, setUser, logIn, logOut, isCreator, setCreatorStatus  };
+    return { user, setUser, logIn, logOut  };
 };
 
 export default useAuth;

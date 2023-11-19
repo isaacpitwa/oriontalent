@@ -1,4 +1,5 @@
 import { Image, View, StyleSheet } from "react-native";
+import * as yup from "yup";
 import Screen from "../components/Screen";
 import AppForm from "../components/forms/AppForm";
 import AppFormField from "../components/forms/AppFormField";
@@ -31,6 +32,7 @@ function RequestRecoveryDigits ({navigation}) {
                     email : ""
                 }}
                 onSubmit={handleSubmit}
+                validationSchema={validationSchema}
             >
                 <View style={styles.banner}>
                     <AppText>Enter your email.</AppText>
@@ -52,6 +54,13 @@ function RequestRecoveryDigits ({navigation}) {
         </Screen>
     )
 }
+
+const validationSchema = yup.object().shape({
+    email: yup
+        .string()
+        .email('Please enter a valid email address')
+        .required('Email is required'),
+});
 
 const styles = StyleSheet.create({
     container :{

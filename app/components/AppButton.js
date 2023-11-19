@@ -4,9 +4,9 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import colours from "../config/colours";
 
-function AppButton ({title, onPress, colour="primaryColour", selected = false}) {
+function AppButton ({title, onPress, colour="primaryColour", selected = false, disabled=false}) {
     return(
-        <TouchableOpacity style={[styles.button, {backgroundColor: colours[colour]}]} onPress={onPress}>
+        <TouchableOpacity disabled={disabled} style={[styles.button, {backgroundColor: colours[colour]}]} onPress={onPress}>
             <Text style={styles.text}>{title}</Text>
         </TouchableOpacity>
     )

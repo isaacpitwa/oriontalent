@@ -4,9 +4,9 @@ import { useFormikContext } from 'formik';
 import SingleImageInput from "../SingleImageInput";
 import ErrorMessage from "./ErrorMessage";
 
-function FormSingleImagePicker({name, style}){
+function FormSingleImagePicker({name, style, defaultImageUri = null}){
     const {errors, setFieldValue, touched, values} = useFormikContext();
-    const imageURI = values[name];
+    const imageURI = values[name] || defaultImageUri;
 
     const handleAdd = (uri) => {
         setFieldValue(name, uri);

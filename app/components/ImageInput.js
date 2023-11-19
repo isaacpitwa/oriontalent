@@ -23,7 +23,6 @@ function ImageInput({imageUri, onChangeImage, style}){
     }
 
     const handlePress = () =>{
-        console.log(imageUri)
         if(!imageUri) selectImage();
         else Alert.alert('Delete', 'Are you sure you want to delete this image?',[
             {text: 'Yes', onPress: () => onChangeImage(null)},

@@ -5,8 +5,8 @@ import AppForm from '../components/forms/AppForm';
 import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker';
 import Screen from '../components/Screen';
 import useAuth from "../auth/useAuth";
+import * as yup from 'yup';
 
-import useLocation from '../hooks/useLocation';
 import feedApi from "../api/feed"
 import SubmitButtonIcon from '../components/forms/SubmitButtonIcon';
 import AppChip from '../components/AppChip';
@@ -15,8 +15,7 @@ import CategorySelectorModal from '../components/feed/CategorySelector';
 import LocationPickModal from '../components/feed/LocationPickModal';
 
 function CreatePost() {
-    const location = useLocation(); //TODO location pick
-
+    
     const { user } = useAuth();
     const [locationmodalVisible, setLocationModalVisible] = useState(false);
     const [categoryModalVisible, setCategoryModalVisible] = useState(false)
@@ -57,7 +56,29 @@ function CreatePost() {
 
     const handleSubmit = async ({images}, {resetForm}) => {
         Keyboard.dismiss();
+        // Basic form validation
+        if (!text) {
+            alert('Please enter some text before submitting.');
+            return;
+        }
+
+        if (!selectedLocation) {
+            alert('Please select a location before submitting.');
+            return;
+        }
+
+        if (postCategories.length === 0) {
+            alert('Please select at least one category before submitting.');
+            return;
+        }
+
+        if (!images || images.length === 0) {
+            alert('Please add at least one image before submitting.');
+            return;
+        }
+
         setLoading(true);
+        
         const post = {
             content: text,
             location: selectedLocation,
@@ -75,7 +96,7 @@ function CreatePost() {
         setText('');
     }
 
-    const seletedLocation = (selectedLocationData) => {
+    const selectedLocationCallback = (selectedLocationData) => {
         setSelectedLocation(selectedLocationData);
     }
     const removeLocationChip = () => {
@@ -100,7 +121,7 @@ function CreatePost() {
                 images: []
             }}
             onSubmit={handleSubmit} 
-
+            // validationSchema={validationSchema}
         >
         <View style={styles.main}>
             <View style={styles.topSection}>
@@ -192,7 +213,7 @@ function CreatePost() {
                     visible={locationmodalVisible}
                     onRequestClose={() => setLocationModalVisible(!locationmodalVisible)}
                     modalClose={closeLocationModal}
-                    seletedLocation={seletedLocation}
+                    selectedLocationCallback={selectedLocationCallback}
                 />
                 {
                     user &&
@@ -224,6 +245,13 @@ function CreatePost() {
     </Screen>   
   );
 }
+
+const validationSchema = yup.object().shape({
+    text: yup.string().required('Please enter some caption before submitting.'),
+    selectedLocation: yup.object().required('Please select a location before submitting.'),
+    postCategories: yup.array().min(1, 'Please select at least one category before submitting.'),
+    images: yup.array().min(1, 'Please add at least one image before submitting.'),
+});
 
 const styles = StyleSheet.create({
     main:{
@@ -260,11 +288,11 @@ const styles = StyleSheet.create({
     buttonBox: {
         flexDirection: 'row',
         flex: 1, 
+        width: "100%",
     },
     postBox: {
         flexDirection: "row",
         justifyContent: 'flex-end',
-        flex: 1, 
         paddingRight: "5%",
     },
     textArea: {
