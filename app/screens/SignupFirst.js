@@ -15,6 +15,9 @@ import authApi from "../api/auth";
 
 function SignupFirst({navigation}){
     const [disabled, setDisabled] = useState(false);
+    const [locationmodalVisible, setLocationModalVisible] = useState(false);
+    const closeLocationModal = () => setLocationModalVisible(!locationmodalVisible)
+    const [seletedLocation, setSelectedLocation] = useState();
 
     const handleSubmit = async (values) => {
         setDisabled(true);
@@ -28,7 +31,9 @@ function SignupFirst({navigation}){
         }
         setDisabled(false);
     }
-
+    const selectedLocationCallback = (selectedLocationData) => {
+        setSelectedLocation(selectedLocationData);
+    }
 
     return(
             <Screen>
@@ -86,12 +91,12 @@ function SignupFirst({navigation}){
                             <SubmitButton title="Next" disabled={disabled} />
                         </View>
                     </AppForm>
-                    {/* <LocationPickModal 
+                    <LocationPickModal 
                         visible={locationmodalVisible}
                         onRequestClose={() => setLocationModalVisible(!locationmodalVisible)}
                         modalClose={closeLocationModal}
-                        seletedLocation={seletedLocation}
-                    /> */}
+                        selectedLocationCallback={selectedLocationCallback}
+                    />
                 </KeyboardAvoidingView>
             </Screen>
     )
