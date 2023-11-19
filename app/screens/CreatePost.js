@@ -96,7 +96,7 @@ function CreatePost() {
         setText('');
     }
 
-    const seletedLocation = (selectedLocationData) => {
+    const selectedLocationCallback = (selectedLocationData) => {
         setSelectedLocation(selectedLocationData);
     }
     const removeLocationChip = () => {
@@ -213,7 +213,7 @@ function CreatePost() {
                     visible={locationmodalVisible}
                     onRequestClose={() => setLocationModalVisible(!locationmodalVisible)}
                     modalClose={closeLocationModal}
-                    seletedLocation={seletedLocation}
+                    selectedLocationCallback={selectedLocationCallback}
                 />
                 {
                     user &&
