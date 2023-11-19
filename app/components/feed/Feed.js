@@ -1,43 +1,105 @@
+import { useState, useEffect } from 'react'
 import { Image, View, StyleSheet, TouchableHighlight } from 'react-native'
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-
-import ImageCarousel from './ImageCarousel';
+import useApi from '../../hooks/useApi'
+import useGetLikes from '../../hooks/handleLikes'
+import useAuth from '../../auth/useAuth'
+import likeApi from '../../api/likes'
+// import ImageCarousel from './ImageCarousel';
 import AppText from '../AppText'
 import colours from '../../config/colours';
+import ImageCarousel from './carousel/ImageCarousel'
+import CommentsSectionModal from '../comments/CommentsSection';
 
-import Carousel from '../../screens/testScreen';
-import Slider from './carousel/Slider';
 
-function Feed({avatar, title, feedImages, numOfLikes, numOfComments, handleContentPress}){
+function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
+    const { user } = useAuth();
+    const [liked, setLiked] = useState(false);
+    
+    const [commentModalVisible, setCommentModalVisible] = useState(false);
+
+    useEffect(() => {
+        const getLike = async () => {
+            try {
+                const response = await likeApi.getLikes(author._id, feed_id, user._id);
+                setLiked(response.data.liked); 
+
+            } catch (error) {
+                console.error("Error fetching like status", error);
+            }
+        }
+    
+        if (user._id) {  // Check if the user is logged in
+            getLike();
+        }
+    }, [author._id, feed_id, user._id]); 
+
+
+    const likePressed = async () => {
+        if(!liked){
+            setLiked(true);
+        }
+        if(liked){
+            setLiked(false);
+        }
+        let res = await likeApi.likeAction(author._id, feed_id, user._id);
+        if(!res.ok){
+            setLiked(false);
+        }
+    }
+    
     return(
         <View style={styles.container}>
-            {avatar && <Image style={styles.image} source={avatar} />}
-            <View style={styles.detailsContainer}>
-                <AppText style={styles.title}>{title}</AppText>
+            <View style={styles.topSection}>
+                {avatar &&
+                    <TouchableHighlight 
+                        style={styles.touchableHighlight} 
+                        onPress={clickOnAuthor}
+                        activeOpacity={0.6}
+                        underlayColor="transparent"    
+                    >
+                        <Image style={styles.image} source={avatar} />
+                    </TouchableHighlight>
+                     
+                }
+                <View style={styles.detailsContainer}>
+                    <AppText style={styles.title}>{title}</AppText>
+                </View>
+            </View>
+
+            {/* 
+                TODO:
+                - Following section needs to be moved to a new location callled MediaRender.
+                - MediaRender should decide what to render based on the type of media and how many media items there are.
+            */}
+            <View style={styles.middleSection}>
                 { feedImages.length == 1 &&
-                        <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
+                    <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
                 }
 
                 { feedImages.length > 1 && 
-                    <Slider images={feedImages}/>
-                    // <Carousel images={feedImages}/>
-                    // <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
+                    <ImageCarousel images={feedImages}/>
                 }
-
+            </View>
+            <View style={styles.bottomSection} >
                 <View style={styles.endorse}>
                     <View style={styles.endorseSection}>
-                        <MaterialCommunityIcons name="hexagram-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={handleContentPress}/>
-                        <AppText style={styles.counts}>{numOfLikes}</AppText>
+                        <MaterialCommunityIcons name={liked ? "hexagram" : "hexagram-outline"} size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={likePressed}/>
                     </View>
-                    <View style={styles.endorseSection}>
-                        <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => console.log("comments show")}/>
-                        <AppText style={styles.counts}>{numOfComments}</AppText>
-                    </View>
+                <View style={styles.endorseSection}>
+                    <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)}/>
                 </View>
-            <View style={styles.author}>
-                <AppText style={styles.authorName}>aaaaa</AppText>
+                </View>
+                <View style={styles.author}>
+                    <AppText style={styles.authorName}>posted by @{author.fullname}</AppText>
+                </View>
             </View>
-            </View>
+            <CommentsSectionModal 
+                visible={commentModalVisible} 
+                onRequestClose={() => setCommentModalVisible(!commentModalVisible)}
+                modalClose={() => setCommentModalVisible(!commentModalVisible)}
+                selectedPostId={feed_id} 
+                />
         </View>
     )
 }
@@ -51,11 +113,21 @@ const styles = StyleSheet.create({
     authorName:{
         fontSize: 10
     },
-    container :{
+    container:{
+        borderBottomColor: colours.black,
+    },
+    topSection :{
         alignItems: "flex-start",
         flexDirection: "row",
         padding: 15, 
         // backgroundColor: "grey",
+    },
+    middleSection:{
+        // margin: 10,
+    },
+    bottomSection:{
+        flex: 1,
+        margin: 10
     },
     detailsContainer:{
         flex: 1,
@@ -90,9 +162,8 @@ const styles = StyleSheet.create({
         borderRadius: 30
     },
     feedImage :{
-        height : 200,
+        height : 300,
         width: "100%",
-        borderRadius: 20,
     },
     commentIcon:{
 

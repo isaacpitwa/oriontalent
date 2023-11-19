@@ -1,48 +1,50 @@
 import { useEffect, useCallback, useState, useContext } from "react";
-import { StyleSheet, View, Text, Button } from 'react-native'
-import { Avatar  } from 'react-native-paper'
+import { StyleSheet, View, Text, ScrollView, FlatList } from 'react-native'
+import { Avatar, Chip } from 'react-native-paper'
 import AppChip from '../components/AppChip';
 import CategoryItem from "../components/CategoryItem";
 import Screen from "../components/Screen";
 import useAuth from "../auth/useAuth";
 import { Switch, IconButton } from 'react-native-paper';
+import routes from "../navigation/routes";
 import AuthContext from "../auth/context";
+import useApi from "../hooks/useApi";
+import meApi from '../api/me'
+import Feed from "../components/feed/Feed";
+import colours from "../config/colours";
 
-import SettingsScreen from "./Settings";
-
-const ProfileScreen = () => {
+const ProfileScreen = ({ navigation }) => {
     const [isSwitchOn, setIsSwitchOn] = useState(false);
-    const [activePage, setActivePage] = useState('profile');
+    const { user } = useAuth();
+    const [flatListHeight, setFlatListHeight] = useState(0);
 
-    const { logOut } = useAuth();
-    const { user, isCreator, setCreatorStatus } = useContext(AuthContext);
+    const { data, error, loading, request: getMyposts } = useApi(() => meApi.getMyposts(user.user));
+
+    const { isCreator, setCreatorStatus } = useContext(AuthContext);
+
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
 
-    const onToggleSwitch = () => {
+    const goToSettings = () => {
+        navigation.navigate(routes.SETTINGSSCREEN);
+    }
+
+    const onToggleSwitch = async () => {
         setIsSwitchOn(!isSwitchOn);
         setCreatorStatus(!isSwitchOn);
+        if(!isSwitchOn){
+            getMyposts().catch(error => console.error('Error:', error));
+        }
     }
 
-    const goToSettings = () => {
-        setActivePage('settings');
-    }
+    const renderPostsHeader = () => (
+        <View key={2} style={{ backgroundColor:colours.backgroundShade ,zIndex: 1 }} >
+            <Text style={{ fontSize: 20, fontWeight: 'bold', padding: 10 }}>Posts</Text>
+        </View>
+    );
 
-
-    if (activePage === 'settings') {
-        return (
-            <SettingsScreen setActivePage={setActivePage} />
-        )
-    }
-
-    return (
-        <Screen style={styles.container}>
+    const renderContent = () => (
+        <View key={1}>
             <View style={styles.topRow}>
-                <View style={styles.toggleSwitch}>
-                    <Switch value={isSwitchOn} onValueChange={onToggleSwitch} />
-                    {
-                        isSwitchOn ? <Text style={styles.label}>Creator</Text> : <Text style={styles.label}>Follower</Text>
-                    }
-                </View>
                 <View style={styles.settings}>
                     <IconButton 
                         icon="cog-outline"
@@ -51,42 +53,93 @@ const ProfileScreen = () => {
                     />
                 </View>
             </View>
-            {user && 
-                <>
-                    <View style={styles.profileSection}>
-                        <View style={styles.leftSection}>
-                            <Avatar.Image size={60} source={{
-                                uri: user.profileImage
-                            }} />
-                            <View style={styles.infoSection}>
-                                <Text style={styles.name}>{fullname}</Text>
-                                <AppChip 
-                                    icon="map-marker"
-                                    title={location}
-                                />
-                            </View>
-                        </View>
-                        <View style={styles.rightSection}>
-                            {
-                                skill_categories.map((item, index) => (
-                                    <View key={item} style={styles.locationChip}>
-                                        <CategoryItem item={item} />
-                                    </View>
-                                ))
-                            }
-                            <View style={styles.mediaSection}>
-                                
-                            </View>
-                        </View>
+            
+            <View style={{
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",  
+            }}>
+                <Avatar.Image size={90} source={{ uri: user.profileImage }} />
+                <View style={{
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    margin: 20
+                }}>
+                    <Text style={styles.name}>{fullname}</Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', margin: 10 }}>
+                        <Chip mode="outlined"
+                            style={{
+                                borderRadius: 30
+                            }} 
+                            icon="map-marker">
+                            {location}
+                        </Chip>
                     </View>
-                    <View style={styles.content}>
-                            
+                    <View style={{ flexDirection : "row", margin: 10}}>
+                        {
+                            skill_categories.map((item, index) => (
+                                <View key={item} style={styles.locationChip}>
+                                    <CategoryItem item={item} />
+                                </View>
+                            ))
+                        }
                     </View>
-                    <View style={styles.content}>
-                        <Text>Content</Text>
+                    <View style={styles.toggleSwitch}>
+                        <Switch value={isSwitchOn} onValueChange={onToggleSwitch} />
+                        {
+                            isSwitchOn ? <Chip style={styles.label}>Creator</Chip> : <Chip style={styles.label}>Follower</Chip>
+                        }
                     </View>
-                </>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
+                        <Chip mode="filled"
+                                style={{
+                                    borderRadius: 30
+                                }} 
+                                icon="flash">
+                                Orion Streak : 0
+                            </Chip>
+                    </View>
+                </View>
+            </View>
+        </View>
+    );
+
+    const rendermyFeed = () => (
+        <View key={3}>
+            {
+                data.length > 0 && !loading &&
+                data.map((item, index) => (
+                    <Feed 
+                        key={item._id}
+                        avatar={item.author.profileImage ? {uri: item.author.profileImage} : require("../assets/icon.png")}
+                        title={item.content} 
+                        feed_id={item._id}
+                        feedImages={item.image_urls}
+                        numOfComments={12}
+                        numOfLikes={23}
+                        author={item.author}
+                        clickOnAuthor={console.log("clicked")}
+                    />
+                ))
             }
+        </View>
+    );
+
+    return (
+        <Screen style={styles.container}>
+            {isCreator ? (
+                <ScrollView 
+                    stickyHeaderIndices={[1]}
+                    contentContainerStyle={{ flexGrow: 1 }}
+                >
+                    {renderContent()}
+                    {renderPostsHeader()}
+                    {isCreator && rendermyFeed()}
+                </ScrollView>
+            ) : (
+                renderContent()
+            )}
         </Screen>
     );
 };
@@ -97,7 +150,7 @@ const styles = StyleSheet.create({
     },
     topRow:{
         height: "5%",
-        flexDirection:"row",
+        flexDirection:"row-reverse",
         justifyContent: "space-between",
         alignItems: "center",
     },
@@ -107,11 +160,10 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     infoSection: {
-        margin: 4,
-        padding: 4,
+        marginTop:10,
+        flexDirection: "column",
     },
     profileSection: {
-        // flex: 1,
         flexDirection: "row",
         height:"20%",
     },
@@ -124,6 +176,7 @@ const styles = StyleSheet.create({
         padding: 10,
     },
     label: {
+        borderRadius:30,
         marginLeft: 10,
         marginRight: 10,
     },

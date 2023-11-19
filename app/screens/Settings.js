@@ -1,18 +1,32 @@
-import { StyleSheet, View, Text, Button } from 'react-native'
+import { StyleSheet, View, Text, Button, FlatList } from 'react-native'
 import useAuth from "../auth/useAuth";
+import routes from '../navigation/routes';
+import PressableListItem from '../components/PressableListItem';
+import ListItemSeparator from '../components/ListItemSeparator';
+import Icon from '../components/Icon';
+import menuItems from '../navigation/SettingsMenu';
 
-
-const SettingsScreen = ({setActivePage}) => {
+const SettingsScreen = ({navigation}) => {
     const { logOut } = useAuth();
-
-    const goToProfile = () => {
-        setActivePage('profile');
-    }   
 
     return (
         <View style={styles.container}>
-            <Text>Settings Screen</Text>
-            <Button title="Back to Profile" onPress={goToProfile} />
+            <FlatList
+                data={menuItems}
+                keyExtractor={menuItem => menuItem.title}
+                ItemSeparatorComponent={ListItemSeparator}
+                scrollEnabled={false}
+                renderItem={({ item }) => <PressableListItem 
+                        title={item.title}
+                        IconComponent={
+                            <Icon name={item.icon.name}  backgroundColor={item.icon.backgroundColor} />
+                        }
+                        onPress={() => navigation.navigate(item.route , { pageName: item.title })}
+                    /> 
+                }
+                
+            />
+
             <Button title="Log Out" onPress={logOut} />
         </View>
     );
@@ -21,7 +35,7 @@ const SettingsScreen = ({setActivePage}) => {
 
 const styles = StyleSheet.create({
     container: {
-        paddingTop: 40,
+       
     }
 });
 

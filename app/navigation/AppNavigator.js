@@ -3,11 +3,11 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import FeedScreen from "../screens/FeedScreen";
-import ProfileScreen from "../screens/ProfileScreen";
 import CreatePost from "../screens/CreatePost";
 const Tab = createBottomTabNavigator();
 import AuthContext from "../auth/context";
-
+import ProfileNavigation from "./ProfileNavigation";
+import ProfileVisitNavigator from "./ProfileVisitNavigator";
 const AppNavigator = () => {
     const { isCreator } = useContext(AuthContext);
 
@@ -15,7 +15,7 @@ const AppNavigator = () => {
     <Tab.Navigator>
         <Tab.Screen
             name="Feed"
-            component={FeedScreen}
+            component={ProfileVisitNavigator}
             options={{
                 headerShown: false,
                 tabBarIcon: ({ size, color }) => (
@@ -38,7 +38,7 @@ const AppNavigator = () => {
         }
         <Tab.Screen
             name="Account"
-            component={ProfileScreen}
+            component={ProfileNavigation} // instead of Profile screen this should be a stack navigator
             options={{
                 headerShown: false,
                 tabBarIcon: ({ size, color }) => (
