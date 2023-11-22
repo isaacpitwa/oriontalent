@@ -16,8 +16,8 @@ function CommentItem({comment_text, authorId, ...otherProps}) {
     return(
         <>
             <View style={styles.container}>
-                <View style={styles.author_image}>
-                    <Avatar.Image size={40} source={data ? {uri: data.profileImage} : require("../../assets/icon.png")} />
+                <View style={styles.author_image} >
+                    <Avatar.Image testID="avatar-image" size={40} source={data.profileImage ? {uri: data.profileImage} : require("../../assets/icon.png")}   />
                 </View>
                 <View style={styles.comment}>
                     <AppText>{comment_text}</AppText>
