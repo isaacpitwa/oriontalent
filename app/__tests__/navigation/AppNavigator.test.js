@@ -2,7 +2,6 @@ import React from "react";
 import { render } from "@testing-library/react-native";
 import AppNavigator from "../../navigation/AppNavigator";
 import { NavigationContainer } from "@react-navigation/native";
-import { Animated } from "react-native";
 
 import AuthContext from '../../../app/auth/context';
 

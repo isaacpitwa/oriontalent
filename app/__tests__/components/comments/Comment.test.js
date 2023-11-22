@@ -33,3 +33,4 @@ describe('CommentItem', () => {
         await waitFor(() => expect(getByTestId('avatar-image').props.source).toEqual(1));
     });
 });
+
