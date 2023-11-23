@@ -102,7 +102,7 @@ function CreatePost() {
             >
                 <View style={styles.main}>
                     <View style={styles.topSection}>
-                        <View   style={styles.profileImage}>
+                        <View  accessibilityLabel="profile-image" style={styles.profileImage}>
                             {!loading && user &&
                                 <Avatar.Image size={55} source={{
                                     uri: user.profileImage

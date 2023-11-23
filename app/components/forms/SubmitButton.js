@@ -7,7 +7,7 @@ function SubmitButton({ title, disabled }) {
     const { handleSubmit } = useFormikContext();
 
     return (
-        <Button title={title} onPress={handleSubmit} disabled={disabled} />
+        <Button  testID="submit-button" title={title} onPress={handleSubmit} disabled={disabled}/>
     );
 }
 
