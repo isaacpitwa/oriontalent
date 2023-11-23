@@ -1,15 +1,40 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
-import FeedScreen from "../screens/FeedScreen";
 import CreatePost from "../screens/CreatePost";
 const Tab = createBottomTabNavigator();
 import AuthContext from "../auth/context";
 import ProfileNavigation from "./ProfileNavigation";
 import ProfileVisitNavigator from "./ProfileVisitNavigator";
+
+import * as Notifications from 'expo-notifications';
+
+
 const AppNavigator = () => {
     const { isCreator } = useContext(AuthContext);
+
+    useEffect(() => {
+        registerForPushNotifications();
+    },[])
+
+    const registerForPushNotifications = async () => {
+        try{
+            const { status: existingStatus } = await Notifications.getPermissionsAsync();
+            let finalStatus = existingStatus;
+            if (existingStatus !== 'granted') {
+                const { status } = await Notifications.requestPermissionsAsync();
+                finalStatus = status;
+            }
+            if (finalStatus !== 'granted') {
+                return;
+            }
+            const token = await Notifications.getExpoPushTokenAsync();
+            console.log(token);
+        } catch(error){
+            console.log("Error getting a push token", error);
+        }
+    }
 
     return (
     <Tab.Navigator>
