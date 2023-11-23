@@ -3,10 +3,10 @@ import { create } from 'apisauce'
 import authStorage from '../auth/storage'
 import cache from '../util/caching'
 
-const API_URL = 'http://192.168.1.147:3000';
+import settings from '../config/settings'
 
 const apiClient = create({
-    baseURL: API_URL,
+    baseURL: settings.apiUrl,
 });
 
 const get = apiClient.get;
