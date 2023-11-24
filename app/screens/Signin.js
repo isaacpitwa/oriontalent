@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Image, ImageBackground, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
+import { Image, ImageBackground, StyleSheet , View, Text, KeyboardAvoidingView, Platform } from 'react-native'
 
 import Screen from "../components/Screen";
 import colours from "../config/colours";
@@ -37,10 +37,11 @@ function Signin ({navigation}) {
             style={styles.container}>
 
             <View
+                testID="form"
                 style={styles.form}
             >
             <View style={styles.logoContainer}>
-                <Image style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
+                <Image  testID="logo" style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
             </View>
             <AppForm 
                 initialValues={{
