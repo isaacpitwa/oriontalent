@@ -37,9 +37,9 @@ function ProfileVisit({route}){
     }, [isFollowing]);
 
     return(
-        <Screen style={styles.container}>
+        <Screen  testID="profile-visit-container" style={styles.container}>
             <View style={styles.firstSection} >
-                <Avatar.Image size={90} source={{ uri: data.profileImage }} />
+                <Avatar.Image testID="profile-visit-avatar"  size={90} source={{ uri: data.profileImage }} />
                 <View style={styles.details}>
                     <Text style={styles.name}>{data.fullname}</Text>
                 </View>
