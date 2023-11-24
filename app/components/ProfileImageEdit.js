@@ -15,6 +15,7 @@ function ProfileImageEdit({imageUri, style}) {
     return(
         <>
             <SingleImageInput
+                testID = "profile-image-edit"
                 onAddImage={handleAdd}
                 onRemoveImage={handleRemove}
                 imageUri={uri}
