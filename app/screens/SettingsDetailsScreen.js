@@ -2,9 +2,9 @@ import { View, Text, StyleSheet } from 'react-native';
 
 function SettingsDetailsScreen ({navigation}) {
     return (
-        <View style={styles.container}>
+        <View  testID="settings-details-screen-container" style={styles.container}>
             <Text>Settings Details Screen  </Text>
-            <Text style={styles.text}>You are in the {detailPage} Settings page.</Text>
+            <Text style={styles.text}>You are in the detailPage Settings page.</Text>
         </View>
     );
 }

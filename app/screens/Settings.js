@@ -10,7 +10,7 @@ const SettingsScreen = ({navigation}) => {
     const { logOut } = useAuth();
 
     return (
-        <View style={styles.container}>
+        <View testID="settings-screen-container" style={styles.container}>
             <FlatList
                 data={menuItems}
                 keyExtractor={menuItem => menuItem.title}
