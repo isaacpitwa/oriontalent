@@ -48,7 +48,7 @@ function ImageInput({imageUri, onChangeImage, style, testID=""}){
     return (
         <TouchableWithoutFeedback  testID={testID} onPress={handlePress} >
             <View style={[styles.container, style]}>
-                {!imageUri && <MaterialCommunityIcons color={colours.medium} size={40} name="camera" />}
+                {!imageUri && <MaterialCommunityIcons  color={colours.medium} size={40} name="camera" />}
                 {imageUri && <Image  source={{uri: imageUri}} style={styles.image} />}
             </View>
         </TouchableWithoutFeedback>
