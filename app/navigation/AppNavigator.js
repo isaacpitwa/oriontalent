@@ -81,7 +81,7 @@ const AppNavigator = () => {
             options={{
                 headerShown: false,
                 tabBarIcon: ({ size, color }) => {
-                    let iconColor = notificationReceived ? colours.danger : color;
+                    let iconColor = notificationReceived ? colours.purpleShade : color;
                     return (
                     <MaterialCommunityIcons 
                         name="bell" 

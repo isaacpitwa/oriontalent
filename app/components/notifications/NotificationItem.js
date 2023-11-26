@@ -17,6 +17,7 @@ function NotificationItem({
     isRead,
 }){
     const iconName = notification_iconTypes[notification_type] || "alert";  // Default icon
+    const formattedDate = moment(notification_data).format('MMMM Do YYYY, h:mm:ss a');
 
     return (
         <View style={styles.container}>
@@ -24,7 +25,7 @@ function NotificationItem({
                 <MaterialCommunityIcons name={iconName} size={20} style={styles.notification_icon} />
                 <AppText style={styles.notification}>{notification_text}</AppText>
             </View>
-            <AppText style={styles.date}>{moment(notification_data).fromNow()}</AppText>
+            <AppText style={styles.date}>{formattedDate}</AppText>
         </View>
     );
 }
