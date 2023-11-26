@@ -40,7 +40,6 @@ const useNotifications = () => {
         return;
       }
       const token = await Notifications.getExpoPushTokenAsync();
-      console.log(token);
       expoPushTokenApi.registerPushToken(token.data);
     } catch (error) {
       console.log("Error getting a push token", error);
@@ -49,9 +48,7 @@ const useNotifications = () => {
 
   const fetchAllNotifications = async (user) => {
     try {
-        console.log("user", user);
       const { data } = await notificationsApi.getNotifications(user);
-      console.log("data", data);
       return data;
     } catch (error) {
       console.log("Error getting notifications", error);
