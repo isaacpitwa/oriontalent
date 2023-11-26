@@ -13,7 +13,8 @@ const storeToken = async (authToken) => {
 
 const getToken = async () => {
     try {
-        return await SecureStorage.getItemAsync(key);
+        const token = await SecureStorage.getItemAsync(key);
+        return token;
     } catch (error) {
         console.log('Error getting the auth token', error);
     }
