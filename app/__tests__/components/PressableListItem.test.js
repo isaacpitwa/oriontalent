@@ -8,7 +8,7 @@ describe('PressableListItem', () => {
     const mockTitle = 'Test Title';
     const mockSubTitle = 'Test Subtitle';
     const mockImage = require('../../assets/icon.png');
-    const mockIconComponent = <Icon name="test-icon" />;
+    const mockIconComponent = <Icon name="home" />;
     
     it('renders correctly', () => {
         const { getByTestId, getByText } = render(

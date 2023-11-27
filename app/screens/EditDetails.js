@@ -8,7 +8,6 @@ import SubmitButton from '../components/forms/SubmitButton';
 import useAuth from '../auth/useAuth';
 
 function EditDetails({ navigation }) {
-
     const { user } = useAuth();
 
     const handleSubmit = async (values) => {
