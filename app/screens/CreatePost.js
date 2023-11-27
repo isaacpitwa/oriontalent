@@ -5,6 +5,7 @@ import AppForm from '../components/forms/AppForm';
 import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker';
 import Screen from '../components/Screen';
 import useAuth from "../auth/useAuth";
+import * as yup from 'yup';
 
 import feedApi from "../api/feed"
 import SubmitButtonIcon from '../components/forms/SubmitButtonIcon';
@@ -55,7 +56,29 @@ function CreatePost() {
 
     const handleSubmit = async ({ images }, { resetForm }) => {
         Keyboard.dismiss();
+        // Basic form validation
+        if (!text) {
+            alert('Please enter some text before submitting.');
+            return;
+        }
+
+        if (!selectedLocation) {
+            alert('Please select a location before submitting.');
+            return;
+        }
+
+        if (postCategories.length === 0) {
+            alert('Please select at least one category before submitting.');
+            return;
+        }
+
+        if (!images || images.length === 0) {
+            alert('Please add at least one image before submitting.');
+            return;
+        }
+
         setLoading(true);
+        
         const post = {
             content: text,
             location: selectedLocation,
@@ -73,7 +96,7 @@ function CreatePost() {
         setText('');
     }
 
-    const seletedLocation = (selectedLocationData) => {
+    const selectedLocationCallback = (selectedLocationData) => {
         setSelectedLocation(selectedLocationData);
     }
     const removeLocationChip = () => {
@@ -108,6 +131,24 @@ function CreatePost() {
                                     uri: user.profileImage
                                 }} />
                             }
+                    </View>
+                    <View style={styles.feedButtons}>
+                        <View style={styles.buttonBox}>
+                            <IconButton
+                                icon="camera"
+                                size={25}
+                                onPress={cameraClicked}
+                            />
+                            <IconButton
+                                icon="map-marker"
+                                size={25}
+                                onPress={handleLocationSelect}
+                            />
+                            <IconButton
+                                icon="table-of-contents"
+                                size={25}
+                                onPress={handleCategorySelect}
+                            />
                         </View>
                         <View style={styles.feedButtons}>
                             <View style={styles.buttonBox}>
@@ -207,23 +248,32 @@ function CreatePost() {
                         }
                     </View>
                 </View>
-            </AppForm>
-            <Snackbar
-                visible={snackbarVisible}
-                onDismiss={onDismissSnackBar}
-                duration={3000}
-                action={{
-                    label: 'Dismiss',
-                    onPress: () => {
-                        onDismissSnackBar();
-                    },
-                }}
-            >
-                Yay! Your post has been created!
-            </Snackbar>
-        </Screen>
-    );
+                </View>
+                </AppForm>
+        <Snackbar
+            visible={snackbarVisible}
+            onDismiss={onDismissSnackBar}
+            duration={3000}
+            action={{
+                label: 'Dismiss',
+                onPress: () => {
+                    onDismissSnackBar();
+                },
+            }}
+        >
+            Yay! Your post has been created!
+        </Snackbar>
+   
+    </Screen>   
+  );
 }
+
+const validationSchema = yup.object().shape({
+    text: yup.string().required('Please enter some caption before submitting.'),
+    selectedLocation: yup.object().required('Please select a location before submitting.'),
+    postCategories: yup.array().min(1, 'Please select at least one category before submitting.'),
+    images: yup.array().min(1, 'Please add at least one image before submitting.'),
+});
 
 const styles = StyleSheet.create({
     main: {

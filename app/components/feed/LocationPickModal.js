@@ -9,7 +9,7 @@ import LocationItem from './LocationItem';
 import useLocation from '../../hooks/useLocation';
 import _ from 'lodash';
 
-function LocationPickModal({onRequestClose, visible, modalClose, seletedLocation}) {
+function LocationPickModal({onRequestClose, visible, modalClose, selectedLocationCallback}) {
 
     const location = useLocation(); 
     const [selectedId, setSelectedId] = useState();
@@ -56,7 +56,7 @@ function LocationPickModal({onRequestClose, visible, modalClose, seletedLocation
           <LocationItem
             item={item}
             onPress={() => {
-                seletedLocation(item.name)
+                selectedLocationCallback(item.name)
                 setSelectedId(item.id)
                 modalClose()
             }}

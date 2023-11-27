@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { StyleSheet, View, KeyboardAvoidingView, Platform } from "react-native";
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
-import colours from "../config/colours";
-import Button from "../components/PaperComponents/Button";
-
+import * as yup from "yup";
 import Screen from "../components/Screen";
 import AppForm from "../components/forms/AppForm";
 import AppText from "../components/AppText";
@@ -18,7 +16,8 @@ import authApi from "../api/auth";
 function SignupFirst({navigation}){
     const [disabled, setDisabled] = useState(false);
     const [locationmodalVisible, setLocationModalVisible] = useState(false);
-    const [selectedLocation, setSelectedLocation] = useState();
+    const closeLocationModal = () => setLocationModalVisible(!locationmodalVisible)
+    const [seletedLocation, setSelectedLocation] = useState();
 
     const handleSubmit = async (values) => {
         setDisabled(true);
@@ -32,16 +31,7 @@ function SignupFirst({navigation}){
         }
         setDisabled(false);
     }
-
-
-    const closeLocationModal = () => {
-        setLocationModalVisible(!locationmodalVisible);
-    }
-    const handleLocationSelect = () => {
-        setLocationModalVisible(!locationmodalVisible);
-    }
-
-    const seletedLocation = (selectedLocationData) => {
+    const selectedLocationCallback = (selectedLocationData) => {
         setSelectedLocation(selectedLocationData);
     }
 
@@ -54,6 +44,7 @@ function SignupFirst({navigation}){
                             image: ""
                         }}
                         onSubmit={handleSubmit}
+                        validationSchema={validationSchema}
                     >
                         <View style={styles.banner}>
                             <AppText>Sign up with Orion</AppText>
@@ -85,8 +76,6 @@ function SignupFirst({navigation}){
                             placeholder="Your location"
                             name="location"
                             width="90%"
-                            // onPressIn={handleLocationSelect}
-                            // value={selectedLocation ? selectedLocation.name : ""}
                             textContentType="name"/>
                         <AppFormField
                             autoCapitalize="none"
@@ -102,17 +91,24 @@ function SignupFirst({navigation}){
                             <SubmitButton title="Next" disabled={disabled} />
                         </View>
                     </AppForm>
-                    {/* <LocationPickModal 
+                    <LocationPickModal 
                         visible={locationmodalVisible}
                         onRequestClose={() => setLocationModalVisible(!locationmodalVisible)}
                         modalClose={closeLocationModal}
-                        seletedLocation={seletedLocation}
-                    /> */}
+                        selectedLocationCallback={selectedLocationCallback}
+                    />
                 </KeyboardAvoidingView>
             </Screen>
     )
 }
 
+const validationSchema = yup.object().shape({
+    email: yup.string().email('Please enter a valid email address').required('Email is required'),
+    fullname: yup.string().required('Full Name is required'),
+    location: yup.string().required('Location is required'),
+    password: yup.string().min(6, 'Password must be at least 6 characters').required('Password is required'),
+    image: yup.string().required('Image is required'),
+});
 const styles = StyleSheet.create({
     button:{
     },

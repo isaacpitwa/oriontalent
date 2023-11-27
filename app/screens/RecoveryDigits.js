@@ -6,6 +6,7 @@ import AppText from "../components/AppText";
 import SubmitButton from "../components/forms/SubmitButton";
 import routes from "../navigation/routes";
 import recovery from "../api/passwordRecovery"
+import * as yup from "yup";
 
 function RecoveryDigits ({route, navigation}) {
 
@@ -31,6 +32,7 @@ function RecoveryDigits ({route, navigation}) {
                     digits : ""
                 }}
                 onSubmit={handleSubmit}
+                validationSchema={validationSchema}
             >
                 <View style={styles.banner}>
                     <AppText>Enter 6 digits sent to your email.</AppText>
@@ -54,6 +56,13 @@ function RecoveryDigits ({route, navigation}) {
         </Screen>
     )
 }
+const validationSchema = yup.object().shape({
+    digits: yup
+        .string()
+        .matches(/^\d{6}$/, 'Must be exactly 6 digits')
+        .length(6, 'Must be exactly 6 characters')
+        .required('Digits is required'),
+});
 
 const styles = StyleSheet.create({
     container :{
