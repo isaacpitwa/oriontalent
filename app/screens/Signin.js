@@ -1,5 +1,5 @@
 import React from "react";
-import { Image, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
+import { Image, StyleSheet , View, Text, KeyboardAvoidingView, Platform } from 'react-native'
 import * as yup from 'yup';
 
 import AppForm from "../components/forms/AppForm";

@@ -37,7 +37,7 @@ describe('getMyposts', () => {
 
     await myApi.getuser(token, user);
 
-    expect(apiClient.get).toHaveBeenCalledWith('/api/me', data, { headers });
+    expect(apiClient.get).toHaveBeenCalledWith('/api/feed/userposts', data, { headers });
   });
-  
+
 });
