@@ -85,7 +85,6 @@ function SignupSecond({route, navigation}){
                 return; // return early from the function if there was an error
             }
             let { data } = result
-            console.log(data)
             if(result.ok){
                 const user = await me.getuser(data, email)
                 auth.logIn(user.data);

@@ -13,4 +13,5 @@ export default Object.freeze({
     EDITPROFILEIMAGE : "EditProfileImage",
     PROFILEVISIT : "ProfileVisit",
     NEWPASSWORD: "NewPassword",
+    NOTIFICATIONSSCREEN: "NotificationsScreen",
 });

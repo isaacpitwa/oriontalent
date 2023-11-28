@@ -6,6 +6,7 @@ import AuthNavigator from './app/navigation/authNavigation';
 import AppNavigator from './app/navigation/AppNavigator';
 import AuthContext from './app/auth/context';
 
+import { navigationRef } from './app/navigation/rootnavigation';
 
 export default function App() {
   const [user, setUser] = useState();
@@ -14,7 +15,7 @@ export default function App() {
 
   return (
     <AuthContext.Provider value={{user, setUser, setCreatorStatus, isCreator}}>
-      <NavigationContainer>
+      <NavigationContainer  ref={navigationRef} >
         {user ? <AppNavigator/> : <AuthNavigator />}
       </NavigationContainer>
     </AuthContext.Provider>

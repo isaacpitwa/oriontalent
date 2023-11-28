@@ -1,15 +1,20 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-
-import FeedScreen from "../screens/FeedScreen";
+import { TouchableOpacity } from "react-native";
 import CreatePost from "../screens/CreatePost";
-const Tab = createBottomTabNavigator();
-import AuthContext from "../auth/context";
 import ProfileNavigation from "./ProfileNavigation";
 import ProfileVisitNavigator from "./ProfileVisitNavigator";
+import NotificationsScreen from "../screens/Notifications";
+
+import useNotifications from "../hooks/useNotifications";
+import colours from "../config/colours";
+
+const Tab = createBottomTabNavigator();
+
 const AppNavigator = () => {
-    const { isCreator } = useContext(AuthContext);
+
+    const { notificationReceived, isCreator, resetNotification } = useNotifications();
 
     return (
     <Tab.Navigator>
@@ -21,6 +26,14 @@ const AppNavigator = () => {
                 tabBarIcon: ({ size, color }) => (
                     <MaterialCommunityIcons name="rss" size={size} color={color} />
                 ),
+                tabBarButton: (props) => (
+                    <TouchableOpacity
+                        {...props}
+                        onPress={() => {
+                            props.onPress();
+                        }}
+                    />
+                )
             }}
         />
         {
@@ -33,6 +46,14 @@ const AppNavigator = () => {
                     tabBarIcon: ({ size, color }) => (
                         <MaterialCommunityIcons name="loupe" size={size} color={color} />
                     ),
+                    tabBarButton: (props) => (
+                        <TouchableOpacity
+                            {...props}
+                            onPress={() => {
+                                props.onPress();
+                            }}
+                        />
+                    )
                 }}
             />
         }
@@ -44,6 +65,38 @@ const AppNavigator = () => {
                 tabBarIcon: ({ size, color }) => (
                     <MaterialCommunityIcons name="account" size={size} color={color} />
                 ),
+                tabBarButton: (props) => (
+                    <TouchableOpacity
+                        {...props}
+                        onPress={() => {
+                            props.onPress();
+                        }}
+                    />
+                )
+            }}
+        />
+        <Tab.Screen 
+            name="Notifications"
+            component={NotificationsScreen}
+            options={{
+                headerShown: false,
+                tabBarIcon: ({ size, color }) => {
+                    let iconColor = notificationReceived ? colours.purpleShade : color;
+                    return (
+                    <MaterialCommunityIcons 
+                        name="bell" 
+                        size={size} 
+                        color={iconColor}  />
+                )},
+                tabBarButton: (props) => (
+                    <TouchableOpacity
+                        {...props}
+                        onPress={() => {
+                            resetNotification();
+                            props.onPress();
+                        }}
+                    />
+                )
             }}
         />
 
