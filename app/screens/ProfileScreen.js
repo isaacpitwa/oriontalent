@@ -119,7 +119,7 @@ const ProfileScreen = ({ navigation }) => {
                         numOfComments={12}
                         numOfLikes={23}
                         author={item.author}
-                        clickOnAuthor={console.log("clicked")}
+                        clickOnAuthor={() => {return null}}
                     />
                 ))
             }
