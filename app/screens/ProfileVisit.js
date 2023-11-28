@@ -10,7 +10,7 @@ import Screen from '../components/Screen';
 import useApi from '../hooks/useApi';
 import util from '../util/util'
 import feedsApi from '../api/feed';
-import Feed from '../components/feed/Feed';
+import Post from '../components/feed/Post';
 
 import colours from '../config/colours';
 
@@ -96,21 +96,14 @@ function ProfileVisit({ route }) {
                     error && <Text>Could not load posts</Text>
                 }
                 {
-                    !loading && posts &&
+                    posts &&
                     <FlatList
                         data={posts}
                         numColumns={3}
-                        renderItem={({ item }) => <Feed
-                            key={item._id}
-                            avatar={item.author.profileImage ? { uri: item.author.profileImage } : require("../assets/icon.png")}
-                            title={item.content}
-                            feed_id={item._id}
-                            feedImages={item.image_urls}
-                            numOfComments={12}
-                            numOfLikes={23}
-                            author={item.author}
-                            clickOnAuthor={console.log("clicked")}
-                        />}
+                        renderItem={({ item }) => <Post feed={item} />}
+                        ItemSeparatorComponent={
+                            () => <View style={{ width: 16, backgroundColor: 'pink' }} />
+                        }
                     />
                 }
 
