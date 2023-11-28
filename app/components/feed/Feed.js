@@ -15,6 +15,8 @@ import CommentsSectionModal from '../comments/CommentsSection';
 function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
+    const [isImageLoading, setIsImageLoading] = useState(true);
+
     
     const [commentModalVisible, setCommentModalVisible] = useState(false);
 
@@ -74,8 +76,12 @@ function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
             */}
             <View style={styles.middleSection}>
                 { feedImages.length == 1 &&
-                    <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
+                    <Image style={styles.feedImage}
+                    source={{uri: feedImages[0]}} 
+                    onLoadStart={() => setIsImageLoading(true)}
+                    onLoadEnd={() => setIsImageLoading(false)}/>
                 }
+                {feedImages.length == 1 && isImageLoading && <View style={styles.FeedImageskeleton} />}
 
                 { feedImages.length > 1 && 
                     <ImageCarousel images={feedImages}/>
@@ -176,7 +182,14 @@ const styles = StyleSheet.create({
     }, 
     touchableHighlight :{
         botderRadius: 30,
-    }
+    },
+    FeedImageskeleton: {
+        height: 300,
+        width: '100%',
+        backgroundColor: '#E1E9EE',
+        position: 'absolute',
+        zIndex: 1,
+    },
 })
 
 export default Feed;

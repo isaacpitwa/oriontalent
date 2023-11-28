@@ -101,9 +101,7 @@ function ProfileVisit({ route }) {
                         data={posts}
                         numColumns={3}
                         renderItem={({ item }) => <Post feed={item} />}
-                        ItemSeparatorComponent={
-                            () => <View style={{ width: 16, backgroundColor: 'pink' }} />
-                        }
+                        style={styles.postsList}
                     />
                 }
 
@@ -142,6 +140,10 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         margin: 10
+    },
+    postsList: {
+        marginTop: 10,
+        marginBottom: 10,
     }
 })
 

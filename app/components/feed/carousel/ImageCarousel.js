@@ -7,6 +7,7 @@ import {
   Dimensions,
   StyleSheet
 } from 'react-native';
+import CouraselImage from './couraselImage';
 
 const { width } = Dimensions.get('window');
 
@@ -35,9 +36,8 @@ const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
         ref={flatlistRef}
         data={images}
         renderItem={({item}) => (
-          <Image 
-            source={{uri: item}}
-            style={styles.image}
+          <CouraselImage 
+            uri={item}
           />  
         )}
         horizontal

@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#E1E9EE',
         position: 'absolute',
         zIndex: 1,
-        },
+    },
 });
 
 export default Post;
