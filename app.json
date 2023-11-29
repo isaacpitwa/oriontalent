@@ -4,7 +4,7 @@
     "slug": "orion-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./app/assets/icon.png",
+    "icon": "./app/assets/Brandmark_positive.png",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./app/assets/splash.png",
@@ -22,7 +22,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./app/assets/adaptive-icon.png",
+        "foregroundImage": "./app/assets/Brandmark_positive.png",
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.orion.ecosystem"
