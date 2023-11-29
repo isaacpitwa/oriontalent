@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList } from 'react-native';
-import { Avatar, Chip, Button } from 'react-native-paper'
+import { Avatar, Chip, Button, ActivityIndicator } from 'react-native-paper'
 import CategoryItem from "../components/CategoryItem";
 import followLabel from '../util/follows';
 import useAuth from '../auth/useAuth';
@@ -21,7 +21,7 @@ function ProfileVisit({ route }) {
     const { isFollowing } = followStatus;
 
     const [isFollowed, setIsFollowed] = useState(isFollowing);
-    const { data: posts, error, loading, request: getUserPosts } = useApi(() => feedsApi.getUserPosts(data.email));
+    const { data: posts, error, loading,errorMessage, request: getUserPosts } = useApi(() => feedsApi.getUserPosts(data.email));
 
 
     const handleFollowPress = async () => {
@@ -58,7 +58,7 @@ function ProfileVisit({ route }) {
                         {data.location}
                     </Chip>
                 </View>
-                <View style={{ flexDirection: "row", margin: 10 }}>
+                <View style={{ flexDirection: "row", margin: 8 }}>
                     {
                         data.skill_categories.map((item, index) => (
                             <View key={item} style={styles.locationChip}>
@@ -90,19 +90,22 @@ function ProfileVisit({ route }) {
                 }
 
                 {
-                    loading && <Text>Loading...</Text>
+                    loading && <ActivityIndicator animating={true} color={colours.primaryColour} />
                 }
                 {
-                    error && <Text>Could not load posts</Text>
+                    error && <Text style={styles.error}>{errorMessage}</Text>
                 }
                 {
-                    posts &&
+                    !error && posts &&
                     <FlatList
                         data={posts}
                         numColumns={3}
                         renderItem={({ item }) => <Post feed={item} />}
                         style={styles.postsList}
                     />
+                }
+                {
+                    !error && posts && posts.length == 0 && <Text>No posts to show</Text>
                 }
 
             </View>
@@ -123,10 +126,10 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        margin: 20
+        margin: 10
     },
     name: {
-        margin: 4,
+        margin: 2,
     },
     streak: {
         flexDirection: 'row',
@@ -139,11 +142,18 @@ const styles = StyleSheet.create({
     location: {
         flexDirection: 'row',
         alignItems: 'center',
-        margin: 10
+        margin: 8,
+        marginBottom:4,
+        marginTop:4
     },
     postsList: {
         marginTop: 10,
         marginBottom: 10,
+    },
+    error:{
+        color: colours.danger,
+        fontSize: 15,
+        textAlign: "center",
     }
 })
 
