@@ -52,7 +52,7 @@ function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
     }
     
     return(
-        <View style={styles.container}>
+        <View role="feed-item" style={styles.container} >
             <View style={styles.topSection}>
                 {avatar &&
                     <TouchableHighlight 

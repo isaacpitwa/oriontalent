@@ -29,7 +29,7 @@ function FeedScreen({navigation}) {
 
     return(
         <>
-            <Screen>
+            <Screen testID='feed-screen'>
                 <FlatList
                     data={data}
                     keyExtractor={(feed) => feed._id.toString()}

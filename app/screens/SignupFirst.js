@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, View, KeyboardAvoidingView, FlatList, ScrollView, Text } from "react-native";
+import { StyleSheet, View, KeyboardAvoidingView, Platform } from "react-native";
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import * as yup from "yup";
 import Screen from "../components/Screen";
@@ -36,7 +36,7 @@ function SignupFirst({navigation}){
     }
 
     return(
-            <Screen>
+            <Screen testID="SignupFirst">
                 <KeyboardAvoidingView 
                     behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
                     <AppForm

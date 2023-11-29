@@ -1,5 +1,6 @@
 
 import colours from './colours';
+import { Platform } from 'react-native';
 
 export default {
     colours,
