@@ -6,20 +6,40 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "ios":{
+      "ios": {
         "resourceClass": "m-medium"
+      },
+      "android": {
+        "releaseChannel": "staging"
+      },
+      "env": {
+        "API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
+        "ENVR": "development"
       }
     },
     "preview": {
       "distribution": "internal",
-      "ios":{
+      "ios": {
         "resourceClass": "m-medium"
+      },
+      "android": {
+        "releaseChannel": "staging"
+      },
+      "env": {
+        "API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
+        "ENVR": "preview"
       }
-
     },
     "production": {
-      "ios":{
+      "ios": {
         "resourceClass": "m-medium"
+      },
+      "android": {
+        "releaseChannel": "default"
+      },
+      "env": {
+        "API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
+        "ENVR": "production"
       }
     }
   },
