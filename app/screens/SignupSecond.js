@@ -85,7 +85,6 @@ function SignupSecond({route, navigation}){
                 return; // return early from the function if there was an error
             }
             let { data } = result
-            console.log(data)
             if(result.ok){
                 const user = await me.getuser(data, email)
                 auth.logIn(user.data);
@@ -96,7 +95,7 @@ function SignupSecond({route, navigation}){
     }
 
     return(
-            <Screen style={styles.screenContainer}>
+            <Screen  testID="screen-container" style={styles.screenContainer}>
                 <AppModal  visibility={modalVisible}  handleClose={hideModal} >
                     <View style={styles.modalContainer}>
                         <View style={styles.modalContent}>
@@ -144,8 +143,8 @@ function SignupSecond({route, navigation}){
                         />
                 </View>
                 <View style={styles.bottomContainer}>
-                    <View style={styles.bottomRight}>
-                        <Button title="Create Profile" style={styles.CreateButton} type="contained" onPress={() => createProfile(data)}/>
+                    <View style={styles.bottomRight} testID="create-profile-btn">
+                        <Button   title="Create Profile" style={styles.CreateButton} type="contained" onPress={() => createProfile(data)}/>
                     </View>
                 </View>
             </Screen>

@@ -1,5 +1,7 @@
 import apiClient from "./client"
 import authStorage from "../auth/storage"
+import FormData from 'form-data';
+
 
 const createFeed = (
     feedData

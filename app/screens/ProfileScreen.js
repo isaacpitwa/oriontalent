@@ -43,7 +43,7 @@ const ProfileScreen = ({ navigation }) => {
     );
 
     const renderContent = () => (
-        <View key={1}>
+        <View  key={1}>
             <View style={styles.topRow}>
                 <View style={styles.settings}>
                     <IconButton 
@@ -119,7 +119,7 @@ const ProfileScreen = ({ navigation }) => {
                         numOfComments={12}
                         numOfLikes={23}
                         author={item.author}
-                        clickOnAuthor={console.log("clicked")}
+                        clickOnAuthor={() => {return null}}
                     />
                 ))
             }
@@ -127,7 +127,7 @@ const ProfileScreen = ({ navigation }) => {
     );
 
     return (
-        <Screen style={styles.container}>
+        <Screen testID="profile-screen-container" style={styles.container}>
             {isCreator ? (
                 <ScrollView 
                     stickyHeaderIndices={[1]}

@@ -14,4 +14,5 @@ export default Object.freeze({
     PROFILEVISIT : "ProfileVisit",
     POSTDETAILS_PROFILEVISIT : "PostDetailsProfileVisit",
     NEWPASSWORD: "NewPassword",
+    NOTIFICATIONSSCREEN: "NotificationsScreen",
 });

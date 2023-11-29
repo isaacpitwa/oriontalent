@@ -4,6 +4,7 @@ import React from 'react';
 function AppForm({initialValues, onSubmit, validationSchema, children}) {
     return (
         <Formik
+        testID="formik-component"
         initialValues={initialValues}
         onSubmit={onSubmit}
         validationSchema={validationSchema}

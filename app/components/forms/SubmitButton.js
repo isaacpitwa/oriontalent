@@ -20,7 +20,7 @@ function SubmitButton({ title, disabled }) {
             {loading ? (
                 <ActivityIndicator   size={33} animating={true} color={colours.primary}/>
             ) : (
-                <Button title={title} onPress={handlePress} disabled={disabled || isSubmitting} />
+                <Button testID="submit-button" title={title} onPress={handlePress} disabled={disabled || isSubmitting} />
             )}
         </>
     );
