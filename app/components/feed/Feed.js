@@ -10,7 +10,7 @@ import CommentsSectionModal from '../comments/CommentsSection';
 import AppImage from './carousel/couraselImage';
 
 
-function Feed({ feed_id, avatar, author, title, feedImages, clickOnAuthor }) {
+function Feed({ feed_id, avatar, author, title, feedImages, clickOnAuthor, isProfile=false }) {
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
     const [isImageLoading, setIsImageLoading] = useState(true);
@@ -57,7 +57,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, clickOnAuthor }) {
     return(
         <View role="feed-item" style={styles.container} >
             <View style={styles.topSection}>
-                {avatar &&
+                { !isProfile && avatar &&
                     <TouchableHighlight
                         style={styles.touchableHighlight}
                         onPress={clickOnAuthor}

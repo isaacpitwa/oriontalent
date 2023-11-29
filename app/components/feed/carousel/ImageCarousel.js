@@ -52,7 +52,7 @@ const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
         style={styles.container}  
     />
 
-      <View style={{flexDirection: 'row', justifyContent: 'center'}}>
+      <View style={{flexDirection: 'row', justifyContent: 'center',marginTop: 4}}>
         {images.map((image, index) => (
           <View 
             key={index}
