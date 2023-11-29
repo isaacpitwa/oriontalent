@@ -1,20 +1,21 @@
 import { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList } from 'react-native';
 import { Avatar, Chip, Button, ActivityIndicator } from 'react-native-paper'
-import CategoryItem from "../components/CategoryItem";
-import followLabel from '../util/follows';
-import useAuth from '../auth/useAuth';
-import useGetfollows from '../hooks/useGetfollows';
-import followApi from '../api/follows';
-import Screen from '../components/Screen';
-import useApi from '../hooks/useApi';
-import util from '../util/util'
-import feedsApi from '../api/feed';
-import Post from '../components/feed/Post';
+import CategoryItem from "../../components/CategoryItem";
+import followLabel from '../../util/follows';
+import useAuth from '../../auth/useAuth';
+import useGetfollows from '../../hooks/useGetfollows';
+import followApi from '../../api/follows';
+import Screen from '../../components/Screen';
+import useApi from '../../hooks/useApi';
+import util from '../../util/util'
+import feedsApi from '../../api/feed';
+import Post from '../../components/feed/Post';
+import routes from '../../navigation/routes';
 
-import colours from '../config/colours';
+import colours from '../../config/colours';
 
-function ProfileVisit({ route }) {
+function ProfileVisit({ route, navigation }) {
     const { data } = route.params; //Following
     const { user } = useAuth(); //Follower
     const followStatus = useGetfollows(user._id, data._id);
@@ -41,6 +42,10 @@ function ProfileVisit({ route }) {
         setIsFollowed(isFollowing);
         getUserPosts(data.email);
     }, [isFollowing]);
+
+    const clickPost = (post) =>{
+        navigation.navigate(routes.POSTDETAILS_PROFILEVISIT, {data :{author:data,post}})
+    }
 
     return (
         <Screen style={styles.container}>
@@ -100,7 +105,7 @@ function ProfileVisit({ route }) {
                     <FlatList
                         data={posts}
                         numColumns={3}
-                        renderItem={({ item }) => <Post feed={item} />}
+                        renderItem={({ item }) => <Post feed={item} onPress={()=>{clickPost(item)}} />}
                         style={styles.postsList}
                     />
                 }

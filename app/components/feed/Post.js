@@ -1,16 +1,18 @@
 import { useState } from 'react';
-import { View, StyleSheet, Image, } from 'react-native';
+import { View, StyleSheet, Image,TouchableOpacity } from 'react-native';
 
-function Post({ feed }) {
+function Post({ feed, onPress }) {
     const [isLoading, setIsLoading] = useState(true);
     return (
         <View style={{ width: '32%', margin: 2, }}>
-            <Image
-                style={styles.image}
-                source={{ uri: feed.image_urls[0] }}
-                onLoadStart={() => setIsLoading(true)}
-                onLoadEnd={() => setIsLoading(false)}
-            />
+            <TouchableOpacity  onPress={onPress}>
+                <Image
+                    style={styles.image}
+                    source={{ uri: feed.image_urls[0] }}
+                    onLoadStart={() => setIsLoading(true)}
+                    onLoadEnd={() => setIsLoading(false)}
+                />
+            </TouchableOpacity>
             {isLoading && <View style={styles.skeleton} />}
         </View>
     );

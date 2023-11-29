@@ -65,7 +65,6 @@ function Feed({ feed_id, avatar, author, title, feedImages, clickOnAuthor }) {
                             isProfile={true}
                             uri={avatar.uri}
                         />
-                        {/* <Image  source={avatar} /> */}
                     </TouchableHighlight>
 
                 }
