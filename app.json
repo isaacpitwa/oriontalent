@@ -24,14 +24,19 @@
       "adaptiveIcon": {
         "foregroundImage": "./app/assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
-      }
+      },
+      "package": "com.orion.ecosystem"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "notification" : {
+    "notification": {
       "iosDisplayInForeground": true
-    } 
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c509c76f-79d8-4e86-b0ae-cfee070e3d9b"
+      }
+    }
   }
-
 }
