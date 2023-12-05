@@ -13,7 +13,7 @@
         "releaseChannel": "staging"
       },
       "env": {
-        "API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
+        "EXPO_PUBLIC_API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
         "ENVR": "development"
       }
     },
@@ -26,7 +26,7 @@
         "releaseChannel": "staging"
       },
       "env": {
-        "API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
+        "EXPO_PUBLIC_API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
         "ENVR": "preview"
       }
     },
@@ -38,7 +38,7 @@
         "releaseChannel": "default"
       },
       "env": {
-        "API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
+        "EXPO_PUBLIC_API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
         "ENVR": "production"
       }
     }
