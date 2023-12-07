@@ -10,6 +10,7 @@ export default ({ config }) => {
         apiUrl: process.env.API_URL,
         envr: process.env.ENVR,
       },
+        owner: "orionexpo"
     };
   };
   
