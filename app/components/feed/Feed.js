@@ -7,25 +7,28 @@ import AppText from '../AppText'
 import colours from '../../config/colours';
 import ImageCarousel from './carousel/ImageCarousel'
 import CommentsSectionModal from '../comments/CommentsSection';
+import AppImage from './carousel/couraselImage';
 
 
-function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
+function Feed({ feed_id, avatar, author, title, feedImages, clickOnAuthor, isProfile=false }) {
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
-    
+    const [isImageLoading, setIsImageLoading] = useState(true);
+
+
     const [commentModalVisible, setCommentModalVisible] = useState(false);
 
     useEffect(() => {
         const getLike = async () => {
             try {
                 const response = await likeApi.getLikes(author._id, feed_id, user._id);
-                setLiked(response.data.liked); 
+                setLiked(response.data.liked);
 
             } catch (error) {
                 console.error("Error fetching like status", error);
             }
         }
-    
+
         if (user._id) {  // Check if the user is logged in
             getLike();
         }
@@ -54,16 +57,19 @@ function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
     return(
         <View role="feed-item" style={styles.container} >
             <View style={styles.topSection}>
-                {avatar &&
-                    <TouchableHighlight 
-                        style={styles.touchableHighlight} 
+                { !isProfile && avatar &&
+                    <TouchableHighlight
+                        style={styles.touchableHighlight}
                         onPress={clickOnAuthor}
                         activeOpacity={0.6}
-                        underlayColor="transparent"    
+                        underlayColor="transparent"
                     >
-                        <Image style={styles.image} source={avatar} />
+                    <AppImage 
+                            isProfile={true}
+                            uri={avatar.uri}
+                        />
                     </TouchableHighlight>
-                     
+
                 }
                 <View style={styles.detailsContainer}>
                     <AppText style={styles.title}>{title}</AppText>
@@ -76,110 +82,121 @@ function Feed({feed_id, avatar, author ,title, feedImages, clickOnAuthor}){
                 - MediaRender should decide what to render based on the type of media and how many media items there are.
             */}
             <View style={styles.middleSection}>
-                { feedImages.length == 1 &&
-                    <Image style={styles.feedImage} source={{uri: feedImages[0]}}/>
+                {feedImages.length == 1 &&
+                    <Image style={styles.feedImage}
+                        source={{ uri: feedImages[0] }}
+                        onLoadStart={() => setIsImageLoading(true)}
+                        onLoadEnd={() => setIsImageLoading(false)} />
                 }
+                {feedImages.length == 1 && isImageLoading && <View style={styles.FeedImageskeleton} />}
 
-                { feedImages.length > 1 && 
-                    <ImageCarousel images={feedImages}/>
+                {feedImages.length > 1 &&
+                    <ImageCarousel images={feedImages} />
                 }
             </View>
             <View style={styles.bottomSection} >
                 <View style={styles.endorse}>
                     <View style={styles.endorseSection}>
-                        <MaterialCommunityIcons name={liked ? "hexagram" : "hexagram-outline"} size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={likePressed}/>
+                        <MaterialCommunityIcons name={liked ? "hexagram" : "hexagram-outline"} size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={likePressed} />
                     </View>
-                <View style={styles.endorseSection}>
-                    <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)}/>
-                </View>
+                    <View style={styles.endorseSection}>
+                        <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)} />
+                    </View>
                 </View>
                 <View style={styles.author}>
                     <AppText style={styles.authorName}>posted by @{author.fullname}</AppText>
                 </View>
             </View>
-            <CommentsSectionModal 
-                visible={commentModalVisible} 
+            <CommentsSectionModal
+                visible={commentModalVisible}
                 onRequestClose={() => setCommentModalVisible(!commentModalVisible)}
                 modalClose={() => setCommentModalVisible(!commentModalVisible)}
-                selectedPostId={feed_id} 
-                />
+                selectedPostId={feed_id}
+            />
         </View>
     )
 }
 
 const styles = StyleSheet.create({
-    author:{
+    author: {
         flex: 1,
-        alignItems:"flex-end",
+        alignItems: "flex-end",
         flexDirection: "row"
     },
-    authorName:{
+    authorName: {
         fontSize: 10
     },
-    container:{
+    container: {
         borderBottomColor: colours.black,
     },
-    topSection :{
+    topSection: {
         alignItems: "flex-start",
         flexDirection: "row",
-        padding: 15, 
+        padding: 15,
         // backgroundColor: "grey",
     },
-    middleSection:{
+    middleSection: {
         // margin: 10,
     },
-    bottomSection:{
+    bottomSection: {
         flex: 1,
         margin: 10
     },
-    detailsContainer:{
+    detailsContainer: {
         flex: 1,
-        marginLeft: 10 ,
+        marginLeft: 10,
         justifyContent: "center"
     },
-    endorse:{
+    endorse: {
         alignItems: "flex-start",
         flexDirection: "row",
         marginTop: 5,
         marginBottom: 5
     },
-    endorseSection :{
+    endorseSection: {
         flexDirection: "row",
         alignItems: "center",
         marginRight: 20
     },
-    counts:{
+    counts: {
         fontSize: 15,
         color: colours.primaryColour
     },
-    endorseIcon:{
+    endorseIcon: {
         marginRight: 5
     },
-    commentSection:{
+    commentSection: {
         flexDirection: "row",
         alignItems: "center"
     },
-    image :{
+    image: {
         width: 60,
-        height : 60,
+        height: 60,
         borderRadius: 30
     },
-    feedImage :{
-        height : 300,
+    feedImage: {
+        height: 300,
         width: "100%",
     },
-    commentIcon:{
+    commentIcon: {
 
     },
-    title:{
+    title: {
         fontWeight: "100",
         color: colours.black,
         marginTop: 5,
         marginBottom: 5
-    }, 
-    touchableHighlight :{
+    },
+    touchableHighlight: {
         botderRadius: 30,
-    }
+    },
+    FeedImageskeleton: {
+        height: 300,
+        width: '100%',
+        backgroundColor: '#E1E9EE',
+        position: 'absolute',
+        zIndex: 1,
+    },
 })
 
 export default Feed;

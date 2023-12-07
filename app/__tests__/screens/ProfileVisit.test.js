@@ -1,6 +1,6 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
-import ProfileVisit from '../../screens/ProfileVisit';
+import ProfileVisit from '../../screens/profileVisit/ProfileVisit';
 import AuthContext from '../../../app/auth/context';
 
 jest.mock("../../../app/auth/context");
