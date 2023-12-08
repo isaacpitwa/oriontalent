@@ -42,8 +42,9 @@ const useNotifications = () => {
       if (finalStatus !== 'granted') {
         return;
       }
-      const token = await Notifications.getExpoPushTokenAsync();
-      console.log("REG:Token", token);
+      console.log("REG: Getting User Token")
+      const token = await Notifications.getExpoPushTokenAsync({projectId: '0d31eb21-2c08-4403-84d4-61b69acb25ca'});
+      console.log("REG:Token from", token);
       expoPushTokenApi.registerPushToken(token.data);
     } catch (error) {
       console.log("Error getting a push token", error);
