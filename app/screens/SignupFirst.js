@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  StyleSheet,
-  View,
-  KeyboardAvoidingView,
-} from "react-native";
+import { StyleSheet, View, KeyboardAvoidingView } from "react-native";
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import * as yup from "yup";
 import Screen from "../components/Screen";
@@ -17,6 +13,7 @@ import DropDownFormik from "../components/forms/DropDownFormik";
 import defaultStyles from "../config/styles";
 import useLocation from "../hooks/useLocation";
 import geoLocationApi from "../api/geoLocation";
+import { useFormikContext, useField } from "formik";
 
 function SignupFirst({ navigation }) {
   const [disabled, setDisabled] = useState(false);
@@ -62,6 +59,14 @@ function SignupFirst({ navigation }) {
     setDisabled(false);
   };
 
+  const checkUsername = async (username) => {
+    const result = await authApi.usernameExist(username);
+    if (!result.ok) alert("Could not validate the username");
+    if (result.ok) {
+      if (result.data.usernameExists) alert("username taken already");
+    }
+  };
+
   return (
     <Screen>
       <KeyboardAvoidingView
@@ -88,6 +93,17 @@ function SignupFirst({ navigation }) {
             name="email"
             width="90%"
             textContentType="name"
+          />
+          <AppFormField
+            autoCapitalize="words"
+            autoCorrect={false}
+            icon="account"
+            keyboardType="default"
+            placeholder="Username"
+            name="username"
+            width="90%"
+            textContentType="username"
+            userExit={(val) => checkUsername(val)}
           />
           <AppFormField
             autoCapitalize="words"
@@ -135,6 +151,7 @@ const validationSchema = yup.object().shape({
     .string()
     .email("Please enter a valid email address")
     .required("Email is required"),
+  username: yup.string().required("Username is required"),
   fullname: yup.string().required("Full Name is required"),
   location: yup.string().required("Location is required"),
   password: yup
