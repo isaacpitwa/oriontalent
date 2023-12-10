@@ -23,9 +23,14 @@ const signup = (profileData) => {
     return apiClient.post("/api/auth/signup", data, { headers });
 }
 
+const usernameExist = (username) =>{
+console.log(username)
+  return apiClient.post("/api/username/search", {username});
+}
 
 
 export default {
-    signin,
-    signup
+  signin,
+  signup,
+  usernameExist
 };
