@@ -8,7 +8,7 @@ function Post({ feed, onPress, postsCount }) {
             <TouchableOpacity  onPress={onPress}>
                 <Image
                     style={styles.image}
-                    source={{ uri: feed.image_urls[0] }}
+                    source={{ uri: feed.image_urls[0],cache: 'force-cache' }}
                     onLoadStart={() => setIsLoading(true)}
                     onLoadEnd={() => setIsLoading(false)}
                 />
