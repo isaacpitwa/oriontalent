@@ -14,6 +14,7 @@ function AppModal({
             transparent={transparent}
             visible={visibility}
             onRequestClose={handleClose}
+            testID="modal"
         >
             <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }}>
                 {children}

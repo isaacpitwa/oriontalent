@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, KeyboardAvoidingView } from 'react-native';
+import { StyleSheet, View, KeyboardAvoidingView, Platform } from 'react-native';
 
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import AppForm from '../components/forms/AppForm';
@@ -18,7 +18,7 @@ function EditProfileImage({ navigation }) {
     }
 
     return (
-        <View style={styles.container}>
+        <View  testID="edit-profile-image-container" style={styles.container}>
             <KeyboardAvoidingView 
                     behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
             <AppForm

@@ -5,7 +5,7 @@ import colours from '../config/colours';
 
 function Icon({name, size=40, backgroundColor=colours.black, iconColour=colours.white}) {
     return (
-        <View style={{
+        <View  testID="icon" style={{
             width: size,
             height: size,
             borderRadius:size/2,

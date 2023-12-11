@@ -115,7 +115,7 @@ function CreatePost() {
     };
 
   return (
-    <Screen>
+    <Screen testID='create-post-screen'>
         <AppForm
             initialValues={{
                 images: []

@@ -23,7 +23,7 @@ function RecoveryDigits ({route, navigation}) {
     }
 
     return (
-        <Screen  style={styles.container}>
+        <Screen  testID="recovery-digits-container" style={styles.container}>
             <View style={styles.logoContainer}>
                 <Image style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
             </View>

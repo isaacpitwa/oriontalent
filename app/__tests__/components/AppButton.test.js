@@ -1,0 +1,21 @@
+import React from 'react';
+import { render, fireEvent } from '@testing-library/react-native';
+import AppButton from '../../components/AppButton';
+import colours from '../../config/colours';
+
+jest.mock("../../config/colours")
+describe('AppButton', () => {
+    it('renders correctly with default props', () => {
+        const { getByText } = render(<AppButton title="Press me" />);
+        const button = getByText('Press me');
+        expect(button).toBeTruthy();
+    });
+
+    it('calls onPress function when pressed', () => {
+        const onPressMock = jest.fn();
+        const { getByText } = render(<AppButton title="Press me" onPress={onPressMock} />);
+        const button = getByText('Press me');
+        fireEvent.press(button);
+        expect(onPressMock).toHaveBeenCalled();
+    });
+});

@@ -4,9 +4,9 @@ import defaultStyles from '../config/styles'
 
 const CategoryItem = ({ item }) => {
     return (
-        <View style={styles.container}>
+        <View testID="category-item-container" style={styles.container}>
             <MaterialCommunityIcons name={'pound'} size={15} color={defaultStyles.colours.medium} style={styles.icon} />
-            <Text style={styles.title}>{item}</Text>
+            <Text testID="category-item-title" style={styles.title}>{item}</Text>
         </View>
     )
 }
