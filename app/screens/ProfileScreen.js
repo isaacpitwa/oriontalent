@@ -17,7 +17,7 @@ import FeedSkeleton from "../components/feed/FeekSkeleton";
 
 const ProfileScreen = ({ navigation }) => {
     const { user } = useAuth();
-    const { data, error, loading, request: getMyposts } = useApi(() => meApi.getMyposts(user.user));
+    const { data, error, loading, request: getMyposts , errorMessage} = useApi(() => meApi.getMyposts(user.user));
     const { isCreator, setCreatorStatus } = useContext(AuthContext);
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
     const [isSwitchOn, setIsSwitchOn] = useState(user.isCreator);
@@ -37,8 +37,10 @@ const ProfileScreen = ({ navigation }) => {
     }
 
     useEffect(() => {
-        getMyposts().catch(error => console.error('Error:', error));
-    });
+        if(isCreator && isSwitchOn){
+            getMyposts().catch(error => console.error('Error:', error));
+        }
+    },[]);
 
     const renderPostsHeader = () => (
         <View key={2} style={{ backgroundColor:colours.backgroundShade ,zIndex: 1 }} >
@@ -130,6 +132,8 @@ const ProfileScreen = ({ navigation }) => {
                     />
                 ))
             }
+            { !loading && data.length == 0 && <Text style={{textAlign: 'center', marginTop: 20}}>No posts yet</Text>}
+            { !loading && error && <Text style={{textAlign: 'center', marginTop: 20}}>{errorMessage}</Text>}
         </View>
     );
 
