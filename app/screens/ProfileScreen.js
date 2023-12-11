@@ -1,6 +1,6 @@
 import { useEffect, useCallback, useState, useContext } from "react";
 import { StyleSheet, View, Text, ScrollView, FlatList } from 'react-native'
-import { Avatar, Chip } from 'react-native-paper'
+import { ActivityIndicator, Avatar, Chip } from 'react-native-paper'
 import AppChip from '../components/AppChip';
 import CategoryItem from "../components/CategoryItem";
 import Screen from "../components/Screen";
@@ -12,6 +12,7 @@ import useApi from "../hooks/useApi";
 import meApi from '../api/me'
 import Feed from "../components/feed/Feed";
 import colours from "../config/colours";
+import authStorage from "../auth/storage";
 
 const ProfileScreen = ({ navigation }) => {
     const [isSwitchOn, setIsSwitchOn] = useState(false);
@@ -31,6 +32,7 @@ const ProfileScreen = ({ navigation }) => {
     const onToggleSwitch = async () => {
         setIsSwitchOn(!isSwitchOn);
         setCreatorStatus(!isSwitchOn);
+        await authStorage.setIsCreator(!isSwitchOn);
         if(!isSwitchOn){
             getMyposts().catch(error => console.error('Error:', error));
         }
@@ -122,6 +124,9 @@ const ProfileScreen = ({ navigation }) => {
                         clickOnAuthor={() => {return null}}
                     />
                 ))
+            }
+            {
+                loading && <ActivityIndicator animating={true} color={colours.primaryColour} />
             }
         </View>
     );
