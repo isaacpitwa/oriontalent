@@ -15,7 +15,6 @@ import colours from "../config/colours";
 import authStorage from "../auth/storage";
 
 const ProfileScreen = ({ navigation }) => {
-    const [isSwitchOn, setIsSwitchOn] = useState(false);
     const { user } = useAuth();
     const [flatListHeight, setFlatListHeight] = useState(0);
 
@@ -24,6 +23,8 @@ const ProfileScreen = ({ navigation }) => {
     const { isCreator, setCreatorStatus } = useContext(AuthContext);
 
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
+    const [isSwitchOn, setIsSwitchOn] = useState(user.isCreator);
+
 
     const goToSettings = () => {
         navigation.navigate(routes.SETTINGSSCREEN);
