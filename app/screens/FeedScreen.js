@@ -57,7 +57,7 @@ function FeedScreen({ navigation }) {
                 {
                     error && <View style={styles.errorContainer}>
                         <Text>Couldn't retrieve the feeds.</Text>
-                        <Button title="Retry" onPress={getFeeds} />
+                        <Button title="Retry" onPress={()=>getFeeds()} />
                     </View>
                 }
             </Screen>

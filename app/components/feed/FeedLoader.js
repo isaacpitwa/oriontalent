@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Dimensions, StyleSheet, FlatList } from 'react-native';
-const { width } = Dimensions.get('window');
 import colours from '../../config/colours';
+import FeekSkeleton from './FeekSkeleton';
 
 
 const FeedSkeleton = ({ count = 1 }) => {
@@ -9,20 +9,8 @@ const FeedSkeleton = ({ count = 1 }) => {
         <FlatList
             data={Array(count).fill(count)}
             keyExtractor={(item, index) => index.toString()}
-            renderItem={({ item, index }) => (
-                <View role="feed-loader" style={styles.container} >
-                    <View style={styles.topSection}>
-                        <View style={styles.profileSkeleton} />
-                        <View style={{ flex: 1 }}>
-                            <View style={styles.skeletonText} />
-                            <View style={styles.skeletonText} />
-                        </View>
-                    </View>
-                    <View style={styles.middleSection}>
-                        <View style={styles.FeedImageskeleton} />
-                    </View>
-                </View>
-            )}
+            renderItem={({ item, index }) => (<FeekSkeleton key={index}/>)
+            }
         />
     );
 };
@@ -33,9 +21,7 @@ const styles = StyleSheet.create({
         height: 60,
         borderRadius: 30,
         backgroundColor: '#E1E9EE',
-        // position: 'absolute',
-        // zIndex: 1,
-        marginLeft: 15,
+        marginLeft: 4,
     },
     container: {
         borderBottomColor: colours.black,

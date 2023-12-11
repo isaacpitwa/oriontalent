@@ -13,6 +13,7 @@ import meApi from '../api/me'
 import Feed from "../components/feed/Feed";
 import colours from "../config/colours";
 import authStorage from "../auth/storage";
+import FeedSkeleton from "../components/feed/FeekSkeleton";
 
 const ProfileScreen = ({ navigation }) => {
     const { user } = useAuth();
@@ -34,6 +35,10 @@ const ProfileScreen = ({ navigation }) => {
             getMyposts().catch(error => console.error('Error:', error));
         }
     }
+
+    useEffect(() => {
+        getMyposts().catch(error => console.error('Error:', error));
+    });
 
     const renderPostsHeader = () => (
         <View key={2} style={{ backgroundColor:colours.backgroundShade ,zIndex: 1 }} >
@@ -107,6 +112,9 @@ const ProfileScreen = ({ navigation }) => {
     const rendermyFeed = () => (
         <View key={3}>
             {
+                loading && <FeedSkeleton />
+            }
+            {
                 data.length > 0 && !loading &&
                 data.map((item, index) => (
                     <Feed 
@@ -122,9 +130,6 @@ const ProfileScreen = ({ navigation }) => {
                     />
                 ))
             }
-            {
-                loading && <ActivityIndicator animating={true} color={colours.primaryColour} />
-            }
         </View>
     );
 
@@ -136,7 +141,7 @@ const ProfileScreen = ({ navigation }) => {
                     contentContainerStyle={{ flexGrow: 1 }}
                 >
                     {renderContent()}
-                    {renderPostsHeader()}
+                    {isCreator && renderPostsHeader()}
                     {isCreator && rendermyFeed()}
                 </ScrollView>
             ) : (
