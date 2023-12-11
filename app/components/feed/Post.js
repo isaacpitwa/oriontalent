@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { View, StyleSheet, Image,TouchableOpacity } from 'react-native';
 
-function Post({ feed, onPress }) {
+function Post({ feed, onPress, postsCount }) {
     const [isLoading, setIsLoading] = useState(true);
     return (
-        <View style={{ width: '32%', margin: 2, }}>
+        <View style={{ width: postsCount > 2 ?  '32%': '60%', margin: 2,}}>
             <TouchableOpacity  onPress={onPress}>
                 <Image
                     style={styles.image}
