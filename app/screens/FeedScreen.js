@@ -9,6 +9,7 @@ import useAuth from '../auth/useAuth'
 import likesHook from '../hooks/handleLikes'
 import { ActivityIndicator} from 'react-native-paper'
 import colours from '../config/colours'
+import FeedSkeleton from '../components/feed/FeedLoader'
 
 function FeedScreen({ navigation }) {
     const { user } = useAuth();
@@ -51,9 +52,7 @@ function FeedScreen({ navigation }) {
                     refreshing={refreshing}
                 />}
                 {
-                    loading && <View style={styles.errorContainer}>
-                        <ActivityIndicator animating={true} color={colours.primaryColour} />
-                    </View>
+                    loading && <FeedSkeleton  count={2}/>
                 }
                 {
                     error && <View style={styles.errorContainer}>

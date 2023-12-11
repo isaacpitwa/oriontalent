@@ -16,12 +16,8 @@ import authStorage from "../auth/storage";
 
 const ProfileScreen = ({ navigation }) => {
     const { user } = useAuth();
-    const [flatListHeight, setFlatListHeight] = useState(0);
-
     const { data, error, loading, request: getMyposts } = useApi(() => meApi.getMyposts(user.user));
-
     const { isCreator, setCreatorStatus } = useContext(AuthContext);
-
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
     const [isSwitchOn, setIsSwitchOn] = useState(user.isCreator);
 
