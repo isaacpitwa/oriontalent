@@ -18,7 +18,6 @@ export default function App() {
     const restoreUser = async () => {
       const user = await authStorage.getUser();
       if (user) {
-        console.log('Restoring user: ', user);
         setUser(user);
         setCreatorStatus(user.isCreator);
       }
