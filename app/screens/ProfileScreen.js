@@ -1,6 +1,6 @@
 import { useEffect, useCallback, useState, useContext } from "react";
 import { StyleSheet, View, Text, ScrollView, FlatList } from 'react-native'
-import { Avatar, Chip } from 'react-native-paper'
+import { ActivityIndicator, Avatar, Chip } from 'react-native-paper'
 import AppChip from '../components/AppChip';
 import CategoryItem from "../components/CategoryItem";
 import Screen from "../components/Screen";
@@ -12,17 +12,16 @@ import useApi from "../hooks/useApi";
 import meApi from '../api/me'
 import Feed from "../components/feed/Feed";
 import colours from "../config/colours";
+import authStorage from "../auth/storage";
+import FeedSkeleton from "../components/feed/FeekSkeleton";
 
 const ProfileScreen = ({ navigation }) => {
-    const [isSwitchOn, setIsSwitchOn] = useState(false);
     const { user } = useAuth();
-    const [flatListHeight, setFlatListHeight] = useState(0);
-
-    const { data, error, loading, request: getMyposts } = useApi(() => meApi.getMyposts(user.user));
-
+    const { data, error, loading, request: getMyposts , errorMessage} = useApi(() => meApi.getMyposts(user.user));
     const { isCreator, setCreatorStatus } = useContext(AuthContext);
-
     const { lastLogin, fullname, location, skill_categories, user : email } = user;
+    const [isSwitchOn, setIsSwitchOn] = useState(user.isCreator);
+
 
     const goToSettings = () => {
         navigation.navigate(routes.SETTINGSSCREEN);
@@ -31,10 +30,17 @@ const ProfileScreen = ({ navigation }) => {
     const onToggleSwitch = async () => {
         setIsSwitchOn(!isSwitchOn);
         setCreatorStatus(!isSwitchOn);
+        await authStorage.setIsCreator(!isSwitchOn);
         if(!isSwitchOn){
             getMyposts().catch(error => console.error('Error:', error));
         }
     }
+
+    useEffect(() => {
+        if(isCreator && isSwitchOn){
+            getMyposts().catch(error => console.error('Error:', error));
+        }
+    },[]);
 
     const renderPostsHeader = () => (
         <View key={2} style={{ backgroundColor:colours.backgroundShade ,zIndex: 1 }} >
@@ -108,6 +114,9 @@ const ProfileScreen = ({ navigation }) => {
     const rendermyFeed = () => (
         <View key={3}>
             {
+                loading && <FeedSkeleton />
+            }
+            {
                 data.length > 0 && !loading &&
                 data.map((item, index) => (
                     <Feed 
@@ -123,6 +132,8 @@ const ProfileScreen = ({ navigation }) => {
                     />
                 ))
             }
+            { !loading && data.length == 0 && <Text style={{textAlign: 'center', marginTop: 20}}>No posts yet</Text>}
+            { !loading && error && <Text style={{textAlign: 'center', marginTop: 20}}>{errorMessage}</Text>}
         </View>
     );
 
@@ -134,7 +145,7 @@ const ProfileScreen = ({ navigation }) => {
                     contentContainerStyle={{ flexGrow: 1 }}
                 >
                     {renderContent()}
-                    {renderPostsHeader()}
+                    {isCreator && renderPostsHeader()}
                     {isCreator && rendermyFeed()}
                 </ScrollView>
             ) : (

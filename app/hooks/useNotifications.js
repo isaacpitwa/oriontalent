@@ -11,6 +11,7 @@ const useNotifications = () => {
   const { isCreator } = useContext(AuthContext);
 
   useEffect(() => {
+    console.log("REG:useNotifications useEffect");
     registerForPushNotifications();
 
     const notificationResponseListener = Notifications.addNotificationResponseReceivedListener(notification => {
@@ -29,9 +30,11 @@ const useNotifications = () => {
   }, []);
 
   const registerForPushNotifications = async () => {
+    console.log("REG:Registering for push notifications");
     try {
       const { status: existingStatus } = await Notifications.getPermissionsAsync();
       let finalStatus = existingStatus;
+      console.log("REG:Existing status", existingStatus);
       if (existingStatus !== 'granted') {
         const { status } = await Notifications.requestPermissionsAsync();
         finalStatus = status;
@@ -39,7 +42,9 @@ const useNotifications = () => {
       if (finalStatus !== 'granted') {
         return;
       }
-      const token = await Notifications.getExpoPushTokenAsync();
+      console.log("REG: Getting User Token")
+      const token = await Notifications.getExpoPushTokenAsync({projectId: '0d31eb21-2c08-4403-84d4-61b69acb25ca'});
+      console.log("REG:Token from", token);
       expoPushTokenApi.registerPushToken(token.data);
     } catch (error) {
       console.log("Error getting a push token", error);

@@ -10,7 +10,7 @@ const AppImage = ({ uri, isProfile}) => {
         <>
             {isImageLoading && <View style={ isProfile ? styles.profileSkeleton : styles.skeleton} />}
             <Image
-                source={{ uri: uri }}
+                source={{ uri: uri, cache: 'force-cache' }}
                 style={ isProfile ? styles.profileImage :styles.image}
                 onLoadStart={() => setIsImageLoading(true)}
                 onLoadEnd={() => setIsImageLoading(false)}

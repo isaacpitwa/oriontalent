@@ -5,6 +5,7 @@ import PaperButton from '../components/PaperComponents/Button';
 import colours from '../config/colours';
 
 import routes from '../navigation/routes';
+import { StatusBar } from 'expo-status-bar';
 
 function WelcomeSreen({ navigation }){
     return(

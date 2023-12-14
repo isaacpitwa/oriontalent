@@ -105,12 +105,13 @@ function ProfileVisit({ route, navigation }) {
                     <FlatList
                         data={posts}
                         numColumns={3}
-                        renderItem={({ item }) => <Post feed={item} onPress={()=>{clickPost(item)}} />}
+                        renderItem={({ item }) => <Post feed={item} postsCount={posts.length} onPress={()=>{clickPost(item)}} />}
                         style={styles.postsList}
+                        
                     />
                 }
                 {
-                    !error && posts && posts.length == 0 && <Text>No posts to show</Text>
+                    !loading && posts && posts.length == 0 && <Text>No posts to show</Text>
                 }
 
             </View>

@@ -15,7 +15,7 @@ const Tab = createBottomTabNavigator();
 const AppNavigator = () => {
 
     const { notificationReceived, isCreator, resetNotification } = useNotifications();
-
+    console.log("AppNavigator: notificationReceived", notificationReceived);
     return (
     <Tab.Navigator>
         <Tab.Screen
