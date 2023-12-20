@@ -13,7 +13,7 @@ import DropDownFormik from "../components/forms/DropDownFormik";
 import defaultStyles from "../config/styles";
 import useLocation from "../hooks/useLocation";
 import geoLocationApi from "../api/geoLocation";
-import { debounce } from "../util/debounce";
+import { useDebouncedCallback } from "use-debounce";
 
 function SignupFirst({ navigation }) {
   const [disabled, setDisabled] = useState(false);
@@ -63,10 +63,14 @@ function SignupFirst({ navigation }) {
     const result = await authApi.usernameExist(username);
     if (!result.ok) alert("Could not validate the username");
     if (result.ok) {
-      if (!result.data.usernameExists) alert("username taken already");
+      console.log(result.data)
+      if (result.data.usernameExists) alert("username taken already");
     }
   };
 
+  const debounced = useDebouncedCallback((value) => {
+    checkUsername(value);
+  }, 500);
 
   return (
     <Screen>
@@ -104,7 +108,7 @@ function SignupFirst({ navigation }) {
             name="username"
             width="90%"
             textContentType="username"
-            userExit={(val) => debounce(checkUsername(val), 300)}
+            userExist={(val) => {if(val){ debounced(val)}}}
           />
           <AppFormField
             autoCapitalize="words"
