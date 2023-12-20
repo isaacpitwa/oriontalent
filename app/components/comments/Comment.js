@@ -40,6 +40,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         width: '100%',
+    },
+    comment: {
+        flex: 1,
     }
 });
 
