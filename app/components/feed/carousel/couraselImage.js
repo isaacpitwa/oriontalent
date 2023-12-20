@@ -14,6 +14,7 @@ const AppImage = ({ uri, isProfile}) => {
                 style={ isProfile ? styles.profileImage :styles.image}
                 onLoadStart={() => setIsImageLoading(true)}
                 onLoadEnd={() => setIsImageLoading(false)}
+                resizeMode='cover'
             />
         </>
 

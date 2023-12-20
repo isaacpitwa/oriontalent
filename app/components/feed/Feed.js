@@ -86,7 +86,9 @@ function Feed({ feed_id, avatar, author, title, feedImages, clickOnAuthor, isPro
                     <Image style={styles.feedImage}
                         source={{ uri: feedImages[0] }}
                         onLoadStart={() => setIsImageLoading(true)}
-                        onLoadEnd={() => setIsImageLoading(false)} />
+                        onLoadEnd={() => setIsImageLoading(false)} 
+                        resizeMode='cover'
+                        />
                 }
                 {feedImages.length == 1 && isImageLoading && <View style={styles.FeedImageskeleton} />}
 

@@ -9,11 +9,11 @@ function AppFormField({name, width, ...otherProps}) {
     return (
         <>
             <AppTextInput 
-                {...otherProps}
                 onBlur={() => setFieldTouched(name)}
                 onChangeText={text => setFieldValue(name, text)}
                 value={values[name]}
                 width={width}
+                {...otherProps}
             />
             <ErrorMessage error={errors[name]} visible={touched[name]}/>
         </>
