@@ -7,12 +7,6 @@ import feedApi from '../api/feed'
 import routes from '../navigation/routes'
 import useAuth from '../auth/useAuth'
 import likesHook from '../hooks/handleLikes'
-<<<<<<< HEAD
-
-function FeedScreen({navigation}) {
-    const { user } = useAuth();
-    const {data, error, loading, request: getFeeds} = useApi(feedApi.getFeeds);
-=======
 import { ActivityIndicator } from 'react-native-paper'
 import colours from '../config/colours'
 import FeedSkeleton from '../components/feed/FeedLoader'
@@ -20,7 +14,6 @@ import FeedSkeleton from '../components/feed/FeedLoader'
 function FeedScreen({ navigation }) {
     const { user } = useAuth();
     const { data, error, loading, request: getFeeds } = useApi(feedApi.getFeeds);
->>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
     const [refreshing, setRefreshing] = useState(false);
 
     const refresh = () => {

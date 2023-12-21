@@ -1,9 +1,5 @@
 import React, { useState } from 'react';
-<<<<<<< HEAD
-import { StyleSheet, View, KeyboardAvoidingView } from 'react-native';
-=======
 import { StyleSheet, View, KeyboardAvoidingView, Platform } from 'react-native';
->>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
 
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import AppForm from '../components/forms/AppForm';

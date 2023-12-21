@@ -1,12 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-<<<<<<< HEAD
-
-import FeedScreen from "../screens/FeedScreen";
-=======
 import { TouchableOpacity } from "react-native";
->>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
 import CreatePost from "../screens/CreatePost";
 import ProfileNavigation from "./ProfileNavigation";
 import ProfileVisitNavigator from "./ProfileVisitNavigator";
@@ -16,13 +11,6 @@ import useNotifications from "../hooks/useNotifications";
 import colours from "../config/colours";
 
 const Tab = createBottomTabNavigator();
-<<<<<<< HEAD
-import AuthContext from "../auth/context";
-import ProfileNavigation from "./ProfileNavigation";
-import ProfileVisitNavigator from "./ProfileVisitNavigator";
-=======
-
->>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
 const AppNavigator = () => {
 
     const { notificationReceived, isCreator, resetNotification } = useNotifications();
