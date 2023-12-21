@@ -4,7 +4,7 @@
     "slug": "orion-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./app/assets/icon.png",
+    "icon": "./app/assets/Brandmark_positive.png",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./app/assets/splash.png",
@@ -22,12 +22,21 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./app/assets/adaptive-icon.png",
+        "foregroundImage": "./app/assets/Brandmark_positive.png",
         "backgroundColor": "#FFFFFF"
-      }
+      },
+      "package": "com.orion.ecosystem"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "notification": {
+      "iosDisplayInForeground": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "0d31eb21-2c08-4403-84d4-61b69acb25ca"
+      }
     }
   }
 }

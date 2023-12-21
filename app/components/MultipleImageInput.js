@@ -6,15 +6,15 @@ function MultipleImageInput({imageUris = [], onRemoveImage, onAddImage, style}) 
     const scrollView = useRef();
     
     return (
-        <View>
+        <View testID="multiple-image-input-container">
             <ScrollView ref={scrollView} horizontal onContentSizeChange={() => scrollView.current.scrollToEnd()}>
                 <View style={styles.container}>
                     {imageUris.map((uri) => (
                         <View key={uri} style={styles.image}>
-                            <ImageInput  imageUri={uri} onChangeImage={() => onRemoveImage(uri)} />
+                            <ImageInput  imageUri={uri} onChangeImage={() => onRemoveImage(uri)} testID='image-input' />
                         </View>
                     ))}
-                    <ImageInput onChangeImage={(uri) => onAddImage(uri)} style={style}/>
+                    <ImageInput onChangeImage={(uri) => onAddImage(uri)} style={style} testID='add-button'/>
                 </View>
             </ScrollView>
         </View>

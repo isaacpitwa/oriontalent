@@ -1,5 +1,9 @@
 import React from "react";
+<<<<<<< HEAD
 import { Image, StyleSheet , View, Text, KeyboardAvoidingView } from 'react-native'
+=======
+import { Image, StyleSheet , View, Text, KeyboardAvoidingView, Platform } from 'react-native'
+>>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
 import * as yup from 'yup';
 
 import AppForm from "../components/forms/AppForm";
@@ -25,10 +29,11 @@ function Signin ({navigation}) {
             style={styles.container}>
 
             <View
+                testID="form"
                 style={styles.form}
             >
             <View style={styles.logoContainer}>
-                <Image style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
+                <Image  testID="logo" style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
             </View>
             <AppForm 
                 initialValues={{

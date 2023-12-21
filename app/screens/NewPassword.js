@@ -25,7 +25,11 @@ function NewPassword ({route, navigation}) {
     }
 
     return (
+<<<<<<< HEAD
         <Screen  style={styles.container}>
+=======
+        <Screen  testID="new-password-container" style={styles.container}>
+>>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
             <AppForm
                 initialValues={{
                     password : "",
@@ -68,7 +72,7 @@ function NewPassword ({route, navigation}) {
                         }
                     }}
                 />
-                <View style={styles.submit}>
+                <View style={styles.submit} >
                     <SubmitButton title="Update password"/>
                 </View>
             </AppForm>   

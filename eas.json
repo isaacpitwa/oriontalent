@@ -1,0 +1,53 @@
+{
+  "cli": {
+    "version": ">= 5.9.1",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "autoIncrement": true,
+      "distribution": "internal",
+      "ios": {
+        "resourceClass": "m-medium"
+      },
+      "android": {
+        "releaseChannel": "staging"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
+        "ENVR": "development"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "autoIncrement": true,
+      "ios": {
+        "resourceClass": "m-medium"
+      },
+      "android": {
+        "releaseChannel": "staging"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
+        "ENVR": "preview"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "ios": {
+        "resourceClass": "m-medium"
+      },
+      "android": {
+        "releaseChannel": "default"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://orion-backend-service-bdea5dfa160e.herokuapp.com/",
+        "ENVR": "production"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

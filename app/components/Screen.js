@@ -3,9 +3,9 @@ import Constants from 'expo-constants';
 import { SafeAreaView, StyleSheet, View, KeyboardAvoidingView } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-function Screen({children, style}) {
+function Screen({children, style, testID=""}) {
     return (
-    <SafeAreaProvider style={[styles.screen, style]}>
+    <SafeAreaProvider style={[styles.screen, style]} testID={testID}>
             <View style={[styles.view, style]}>
                 {children}
             </View>

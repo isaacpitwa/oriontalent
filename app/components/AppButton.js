@@ -1,6 +1,5 @@
-import React from "react";
+ import React from "react";
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import colours from "../config/colours";
 

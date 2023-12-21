@@ -5,6 +5,7 @@ import PaperButton from '../components/PaperComponents/Button';
 import colours from '../config/colours';
 
 import routes from '../navigation/routes';
+import { StatusBar } from 'expo-status-bar';
 
 function WelcomeSreen({ navigation }){
     return(
@@ -14,13 +15,13 @@ function WelcomeSreen({ navigation }){
             source={require('../assets/gray_background.jpg')}
         >
         <View style={styles.logoContainer}>
-            <Image style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
-            <Text style={styles.tagline}>Let's build the world's first talent ecosystem together.</Text>
+            <Image testID="logo" style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
+            <Text testID= "tagline" style={styles.tagline}>Let's build the world's first talent ecosystem together.</Text>
 
         </View>
         <View style={styles.buttonsContainer}>
-            <PaperButton title="SignUp" style={styles.button} onPress={() => navigation.navigate(routes.SIGNUP)}/>
-            <PaperButton title="Signin" colour='tertiaryColour' style={styles.button} onPress={() => navigation.navigate(routes.SIGNIN)} />
+            <PaperButton testID='signup-button' title="SignUp" style={styles.button} onPress={() => navigation.navigate(routes.SIGNUP)}/>
+            <PaperButton testID="signin-button" title="Signin" colour='tertiaryColour' style={styles.button} onPress={() => navigation.navigate(routes.SIGNIN)} />
         </View>
         </ImageBackground>
     );

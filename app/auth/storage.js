@@ -5,7 +5,7 @@ const key = '97e1c586e3f0bb231c4ec199c84f6151ed0b8d3d09b79342b4a96a35386643d6';
 
 const storeToken = async (authToken) => {
     try {
-        SecureStorage.setItemAsync(key, authToken);
+        await SecureStorage.setItemAsync(key, authToken);
     } catch (error) {
         console.log('Error storing the auth token', error);
     }
@@ -13,7 +13,8 @@ const storeToken = async (authToken) => {
 
 const getToken = async () => {
     try {
-        return await SecureStorage.getItemAsync(key);
+        const token = await SecureStorage.getItemAsync(key);
+        return token;
     } catch (error) {
         console.log('Error getting the auth token', error);
     }
@@ -21,8 +22,27 @@ const getToken = async () => {
 
 const getUser = async () => {
     const token = await getToken();
-    return token ? jwtDecode(token) : null;
+    const isCreator = await getIsCreator();
+    return token ? { ...jwtDecode(token), isCreator: isCreator != null ? isCreator : false } : null;
 };
+
+const setIsCreator = async (value) => {
+    try {
+        const stringValue = JSON.stringify(value);
+        await SecureStorage.setItemAsync('isCreator', stringValue);
+    } catch (error) {
+        console.log('Error setting the isCreator value', error);
+    }
+}
+const getIsCreator = async (value) => {
+    try {
+        const isCreator = await SecureStorage.getItemAsync('isCreator');
+        return isCreator !== null ? JSON.parse(isCreator) : null;
+    } catch (error) {
+        console.log('Error getting the isCreator value', error);
+    }
+
+}
 
 const removeToken = async () => {
     try {
@@ -37,4 +57,5 @@ export default {
     getUser,
     removeToken,
     storeToken,
+    setIsCreator
 };

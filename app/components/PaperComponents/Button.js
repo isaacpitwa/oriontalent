@@ -3,9 +3,16 @@ import { StyleSheet } from 'react-native'
 import { Button } from "react-native-paper";
 import colours from "../../config/colours";
 
+<<<<<<< HEAD
 function PaperButton({ title, onPress, style, colour = "primaryColour", type="contained", icon = null, disabled=false}) {
   return (
     <Button
+=======
+function PaperButton({ title, onPress, style, colour = "primaryColour", type="contained", icon = null, disabled=false, testID="button"}) {
+  return (
+    <Button
+      testID={testID}
+>>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
       disabled={disabled}
       mode={type}
       icon={icon}

@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
+<<<<<<< HEAD
 import { StyleSheet, View, KeyboardAvoidingView } from 'react-native';
+=======
+import { StyleSheet, View, KeyboardAvoidingView, Platform } from 'react-native';
+>>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
 import * as yup from 'yup';
 
 import AppForm from '../components/forms/AppForm';
@@ -9,11 +13,18 @@ import SubmitButton from '../components/forms/SubmitButton';
 import useAuth from '../auth/useAuth';
 
 function EditDetails({ navigation }) {
+<<<<<<< HEAD
 
     const { user } = useAuth();
 
     const handleSubmit = async (values) => {
         console.log(values);
+=======
+    const { user } = useAuth();
+
+    const handleSubmit = async (values) => {
+        // console.log(values);
+>>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
     }
 
     return (

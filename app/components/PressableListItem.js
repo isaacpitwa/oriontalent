@@ -7,10 +7,18 @@ function PressableListItem({ title, subTitle, image, iconComponent, onPress }) {
         <TouchableHighlight
             underlayColor={colours.light}
             onPress={onPress}
+<<<<<<< HEAD
             >
             <View style={styles.container}>
                 {iconComponent}
                 {image && <Image style={styles.image} source={image} />}
+=======
+            testID="list-item-container"
+            >
+            <View style={styles.container}>
+                {iconComponent}
+                {image && <Image style={styles.image} source={image}  />}
+>>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
                 <View style={styles.detailsContainer}>
                     <AppText style={styles.title} numberOfLines={1}>{title}</AppText>
                     {subTitle && <AppText style={styles.subTitle} numberOfLines={2}>{subTitle}</AppText>}

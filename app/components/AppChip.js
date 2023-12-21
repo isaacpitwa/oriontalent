@@ -1,17 +1,16 @@
 import React from 'react';
 
 import { View, StyleSheet, Text } from 'react-native'
-import colours from '../config/colours';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import defaultStyles from '../config/styles'
 
 const AppChip = ({title, onPressClose, color, icon, size, closable}) => {
     return(
         <>
-            <View style={styles.container}>
+            <View testID="chip-container" style={styles.container}>
                 {icon && <MaterialCommunityIcons name={icon} size={20} color={defaultStyles.colours.medium} style={styles.icon} />}
                 <Text>{title}</Text>
-                {closable && <MaterialCommunityIcons name="close" size={20} color={defaultStyles.colours.medium} style={styles.icon} onPress={onPressClose}/>}
+                {closable && <MaterialCommunityIcons testID="close-button" name="close" size={20} color={defaultStyles.colours.medium} style={styles.icon} onPress={onPressClose}/>}
             </View>
         </>
     )

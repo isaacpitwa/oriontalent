@@ -6,9 +6,10 @@ import defaultStyles from '../config/styles'
 
 function AppTextInput({icon, textInputStyle, width = "100%", ...otherProps}) {
     return (
-        <View style={[styles.container, {width}]}>
-            {icon && <MaterialCommunityIcons name={icon} size={20} color={defaultStyles.colours.medium} style={styles.icon} />}
+        <View testID="app-text-input-container" style={[styles.container, {width}]}>
+            {icon && <MaterialCommunityIcons  testID="app-text-input-icon" name={icon} size={20} color={defaultStyles.colours.medium} style={styles.icon} />}
             <TextInput 
+               testID="app-text-input"
                 placeholderTextColor={defaultStyles.colours.medium}
                 style={[defaultStyles.text, styles.text, textInputStyle]} {...otherProps}/>
         </View>
