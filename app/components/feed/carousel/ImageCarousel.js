@@ -7,10 +7,7 @@ import {
   Dimensions,
   StyleSheet
 } from 'react-native';
-<<<<<<< HEAD
-=======
 import CouraselImage from './couraselImage';
->>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
 
 const { width } = Dimensions.get('window');
 
@@ -39,14 +36,8 @@ const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
         ref={flatlistRef}
         data={images}
         renderItem={({item}) => (
-<<<<<<< HEAD
-          <Image 
-            source={{uri: item}}
-            style={styles.image}
-=======
           <CouraselImage 
             uri={item}
->>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
           />  
         )}
         horizontal
@@ -61,11 +52,7 @@ const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
         style={styles.container}  
     />
 
-<<<<<<< HEAD
-      <View style={{flexDirection: 'row', justifyContent: 'center'}}>
-=======
       <View style={{flexDirection: 'row', justifyContent: 'center',marginTop: 4}}>
->>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
         {images.map((image, index) => (
           <View 
             key={index}

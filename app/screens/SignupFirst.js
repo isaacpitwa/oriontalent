@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { StyleSheet, View, KeyboardAvoidingView, Platform } from "react-native";
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import * as yup from "yup";

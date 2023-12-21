@@ -6,9 +6,6 @@ import useApi from '../hooks/useApi'
 import feedApi from '../api/feed'
 import routes from '../navigation/routes'
 import useAuth from '../auth/useAuth'
-import likesHook from '../hooks/handleLikes'
-import { ActivityIndicator } from 'react-native-paper'
-import colours from '../config/colours'
 import FeedSkeleton from '../components/feed/FeedLoader'
 
 function FeedScreen({ navigation }) {
@@ -25,37 +22,16 @@ function FeedScreen({ navigation }) {
         getFeeds();
     }, []);
 
-<<<<<<< HEAD
-    const clickAuthor = (author) =>{
-        console.log(author)
-        navigation.navigate(routes.PROFILEVISIT, {data :author})
-    }
-
-    return(
-=======
     const clickAuthor = (author) => {
         navigation.navigate(routes.PROFILEVISIT, { data: author })
     }
 
     return (
->>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
         <>
             <Screen testID='feed-screen'>
                 {!loading && <FlatList
                     data={data}
                     keyExtractor={(feed) => feed._id.toString()}
-<<<<<<< HEAD
-                    renderItem={({item}) =>  <Feed 
-                            avatar={item.author.profileImage ? {uri: item.author.profileImage} : require("../assets/icon.png")}
-                            title={item.content} 
-                            feed_id={item._id}
-                            feedImages={item.image_urls}
-                            numOfComments={12}
-                            numOfLikes={23}
-                            author={item.author}
-                            clickOnAuthor={() => clickAuthor(item.author)}
-                        />
-=======
                     renderItem={({ item }) => <Feed
                         avatar={item.author.profileImage ? { uri: item.author.profileImage } : require("../assets/icon.png")}
                         title={item.content}
@@ -66,7 +42,6 @@ function FeedScreen({ navigation }) {
                         author={item.author}
                         clickOnAuthor={() => clickAuthor(item.author)}
                     />
->>>>>>> e2b01b916a89f7daa3ca49441a09fb18f8406e09
                     }
 
                     onRefresh={refresh}
