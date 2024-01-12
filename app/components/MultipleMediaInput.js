@@ -1,20 +1,20 @@
 import React, {useRef} from 'react'
 import { View, Text, StyleSheet, ScrollView } from 'react-native'
-import ImageInput from './ImageInput';
+import MediaInput from './MediaInput';
 
-function MultipleImageInput({imageUris = [], onRemoveImage, onAddImage, style}) {
+function MultipleMediaInput({mediaCollection = [], onRemoveMedia, onAddMedia, style}) {
     const scrollView = useRef();
     
     return (
         <View testID="multiple-image-input-container">
             <ScrollView ref={scrollView} horizontal onContentSizeChange={() => scrollView.current.scrollToEnd()}>
                 <View style={styles.container}>
-                    {imageUris.map((uri) => (
-                        <View key={uri} style={styles.image}>
-                            <ImageInput  imageUri={uri} onChangeImage={() => onRemoveImage(uri)} testID='image-input' />
+                    {mediaCollection.map((media) => (
+                        <View key={media.uri ?? media.video} style={styles.image}>
+                            <MediaInput onChangeMedia={() => onRemoveMedia(media)}  media={{...media}} testID='image-input'  />
                         </View>
                     ))}
-                    <ImageInput onChangeImage={(uri) => onAddImage(uri)} style={style} testID='add-button'/>
+                    <MediaInput onChangeMedia={(media) => onAddMedia(media)} style={style} testID='add-button'/>
                 </View>
             </ScrollView>
         </View>
@@ -30,4 +30,4 @@ const styles = StyleSheet.create({
     }
 })
 
-export default MultipleImageInput;
+export default MultipleMediaInput;

@@ -2,7 +2,7 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { View, StyleSheet, TextInput, Keyboard} from 'react-native';
 import { Avatar, IconButton, Text, Snackbar, ActivityIndicator } from 'react-native-paper';
 import AppForm from '../components/forms/AppForm';
-import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker';
+import FormMultipleMediaPicker from '../components/forms/FormMultipleMediaPicker';
 import Screen from '../components/Screen';
 import useAuth from "../auth/useAuth";
 import * as yup from 'yup';
@@ -54,7 +54,7 @@ function CreatePost() {
         setCategoryModalVisible(!categoryModalVisible)
     }
 
-    const handleSubmit = async ({images}, {resetForm}) => {
+    const handleSubmit = async ({media}, {resetForm}) => {
         Keyboard.dismiss();
         // Basic form validation
         if (!text) {
@@ -72,8 +72,8 @@ function CreatePost() {
             return;
         }
 
-        if (!images || images.length === 0) {
-            alert('Please add at least one image before submitting.');
+        if (!media || media.length === 0) {
+            alert('Please add at least one image/video before submitting.');
             return;
         }
 
@@ -83,10 +83,10 @@ function CreatePost() {
             content: text,
             location: selectedLocation,
             categories: postCategories,
-            images,
+            media,
             author: user.user,
         }
-
+        console.log("Post Data: ", post)
         const result = await feedApi.createFeed(post);
         setLoading(false);
         onToggleSnackBar();
@@ -118,7 +118,7 @@ function CreatePost() {
     <Screen testID='create-post-screen'>
         <AppForm
             initialValues={{
-                images: []
+                media: []
             }}
             onSubmit={handleSubmit} 
             // validationSchema={validationSchema}
@@ -181,7 +181,7 @@ function CreatePost() {
                     <Text variant="bodySmall">{wordCount}/50</Text>
                 </View>
 
-                {cameraVisible && <FormMultipleImagePicker name={"images"} style={{ borderRadius: 10 }}/>}
+                {cameraVisible && <FormMultipleMediaPicker name={"media"} style={{ borderRadius: 10 }}/>}
 
                 <View style={styles.locationSection}>
                     {

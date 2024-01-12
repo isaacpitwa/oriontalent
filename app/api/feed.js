@@ -17,11 +17,11 @@ const createFeed = (
     data.append("location", feedData.location);
     data.append("categories", feedData.categories);
     data.append("author", feedData.author);
-    feedData.images.forEach((image, index) => {
-        data.append("images", {
+    feedData.media.forEach((mediaItem, index) => {
+        data.append("media", {
             name: `image_${index}`,
             type: 'image/jpeg',
-            uri: image
+            uri: mediaItem.video ? mediaItem.video : mediaItem.uri
         });
     }); 
     return apiClient.post("/api/feed", data, { headers });

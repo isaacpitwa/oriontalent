@@ -1,9 +1,9 @@
 const settings = {
     dev:{
-        apiUrl: "https://orion-backend-service-bdea5dfa160e.herokuapp.com/"
+        apiUrl: "http://192.168.11.54:3000/"
     },
     prod:{
-        apiUrl: "https://orion-backend-service-bdea5dfa160e.herokuapp.com/"
+        apiUrl: "http://192.168.11.54:3000/"
     },
 }
 
