@@ -27,11 +27,11 @@ const MediaImagesRender = ({ feedImages }) => {
 
 const styles = StyleSheet.create({
     feedImage: {
-        height: 300,
+        height: 400,
         width: "100%",
     },
     FeedImageskeleton: {
-        height: 300,
+        height: 400,
         width: '100%',
         backgroundColor: '#E1E9EE',
         position: 'absolute',

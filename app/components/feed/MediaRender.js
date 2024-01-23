@@ -14,7 +14,7 @@ const Tab = createMaterialTopTabNavigator();
 function MediaRender({ feedImages, feedVideos }) {
     return (<>
 
-        { feedVideos.length > 0 && feedImages.length > 0 && (
+        {feedVideos.length > 0 && feedImages.length > 0 && (
             <NavigationContainer independent={true}>
                 <Tab.Navigator
                     screenOptions={{

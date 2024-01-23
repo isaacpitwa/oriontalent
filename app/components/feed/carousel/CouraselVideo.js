@@ -1,0 +1,74 @@
+import React, { useRef, useState } from 'react';
+import { View, StyleSheet, Dimensions, TouchableOpacity } from 'react-native';
+import { Video, ResizeMode } from 'expo-av';
+import { IconButton } from 'react-native-paper';
+
+const { width, height } = Dimensions.get('window');
+
+const CouraselVideo = ({ uri }) => {
+    const [isVideoLoading, setIsVideoLoading] = useState(true);
+    const [status, setStatus] = React.useState({});
+    const video = useRef(null);
+    const [isMuted, setIsMuted] = useState(true);
+
+    const toggleMute = () => {
+        video.current.setStatusAsync({ isMuted: !isMuted });
+        setIsMuted(!isMuted);
+    };
+    return (
+        <View>
+            <View style={styles.videoContainer}>
+                <Video
+                    ref={video}
+                    style={styles.feedVideo}
+                    source={{
+                        uri,
+                    }}
+                    resizeMode={ResizeMode.COVER}
+                    isLooping={true}
+                    isMuted={isMuted}
+                    playsInSilentLockedModeIOS={true}
+                    // useNativeControls={true}
+                    shouldPlay
+                    onPlaybackStatusUpdate={(status) => setStatus(() => status)}
+                    onError={(error) => console.log('Error Loading Video', error)}
+                    onLoadStart={() =>{console.log('Loading Video'); setIsVideoLoading(true)}}
+                    onLoad={() => setIsVideoLoading(false)}
+                />
+                <TouchableOpacity style={styles.muteButton} onPress={toggleMute}>
+                    <IconButton
+                        icon={isMuted ? 'volume-off' : 'volume-high'}
+                        iconColor='#fff'
+                        size={18}
+                    />
+                </TouchableOpacity>
+            </View>
+            {isVideoLoading && (<View style={styles.videoSkeleton} />)}
+        </View>
+    );
+};
+
+const styles = StyleSheet.create({
+    videoContainer: {
+        position: 'relative',
+    },
+    feedVideo: {
+        height: 400,
+        width: width,
+    },
+    videoSkeleton: {
+        height:400,
+        width: '100%',
+        backgroundColor: '#E1E9EE',
+        position: 'absolute',
+        zIndex: 1,
+    },
+    muteButton: {
+        position: 'absolute',
+        bottom: 8,
+        right: 0,
+        zIndex: 2,
+    },
+});
+
+export default CouraselVideo;
