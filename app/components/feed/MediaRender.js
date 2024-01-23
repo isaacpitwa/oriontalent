@@ -20,17 +20,18 @@ function MediaRender({ feedImages, feedVideos }) {
                     screenOptions={{
                         tabBarActiveTintColor: colours.white,
                         tabBarStyle: {
-                            height: 42, backgroundColor: '#D896FF', borderRadius: 4, flexDirection: 'row',
+                            height: 42, backgroundColor: '#A866FF', borderRadius: 4, flexDirection: 'row',
                             justifyContent: 'space-between', alignItems: 'center', width
                         },
                         tabBarIndicatorStyle: {
                             height: 42,
-                            backgroundColor: '#BE29EC',
+                            backgroundColor: '#743FB8',
                         },
                         tabBarScrollEnabled: true,
                         tabBarItemStyle: {
                             borderRadius: 10,
-                            alignItems: 'center'
+                            alignItems: 'center',
+                            width: width/2
                         }
                     }}
                 >

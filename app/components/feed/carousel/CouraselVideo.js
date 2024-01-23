@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { View, StyleSheet, Dimensions, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, Dimensions, TouchableOpacity,Text } from 'react-native';
 import { Video, ResizeMode } from 'expo-av';
 import { IconButton } from 'react-native-paper';
 
@@ -10,7 +10,7 @@ const CouraselVideo = ({ uri }) => {
     const [status, setStatus] = React.useState({});
     const video = useRef(null);
     const [isMuted, setIsMuted] = useState(true);
-
+    const [error, setError] = useState(null);
     const toggleMute = () => {
         video.current.setStatusAsync({ isMuted: !isMuted });
         setIsMuted(!isMuted);
@@ -31,9 +31,15 @@ const CouraselVideo = ({ uri }) => {
                     // useNativeControls={true}
                     shouldPlay
                     onPlaybackStatusUpdate={(status) => setStatus(() => status)}
-                    onError={(error) => console.log('Error Loading Video', error)}
-                    onLoadStart={() =>{console.log('Loading Video'); setIsVideoLoading(true)}}
-                    onLoad={() => setIsVideoLoading(false)}
+                    onError={(error) => {
+                        console.log('Error Loading Video', error)
+                        setError(error);
+                    }}
+                    onLoadStart={() => setIsVideoLoading(true)}
+                    onLoad={() => {
+                        setIsVideoLoading(false);
+                        setError(null);
+                    }}
                 />
                 <TouchableOpacity style={styles.muteButton} onPress={toggleMute}>
                     <IconButton
@@ -43,7 +49,9 @@ const CouraselVideo = ({ uri }) => {
                     />
                 </TouchableOpacity>
             </View>
-            {isVideoLoading && (<View style={styles.videoSkeleton} />)}
+            {isVideoLoading && (<View style={styles.videoSkeleton} >
+                {error && <Text>{error}</Text>}
+            </View>)}
         </View>
     );
 };
@@ -57,11 +65,15 @@ const styles = StyleSheet.create({
         width: width,
     },
     videoSkeleton: {
-        height:400,
+        height: 400,
         width: '100%',
         backgroundColor: '#E1E9EE',
         position: 'absolute',
         zIndex: 1,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 30,
     },
     muteButton: {
         position: 'absolute',
