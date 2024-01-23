@@ -1,0 +1,42 @@
+import React from 'react';
+import { Image, View, StyleSheet, Dimensions } from 'react-native';
+import { useState } from 'react';
+import ImageCarousel from '../carousel/ImageCarousel';
+
+
+const MediaImagesRender = ({ feedImages }) => {
+    const [isImageLoading, setIsImageLoading] = useState(true);
+    return (
+        <View>
+            {feedImages.length == 1 &&
+                <Image style={styles.feedImage}
+                    source={{ uri: feedImages[0] }}
+                    onLoadStart={() => setIsImageLoading(true)}
+                    onLoadEnd={() => setIsImageLoading(false)}
+                    resizeMode='cover'
+                />
+            }
+            {feedImages.length == 1 && isImageLoading && <View style={styles.FeedImageskeleton} />}
+
+            {feedImages.length > 1 &&
+                <ImageCarousel images={feedImages} />
+            }
+        </View>
+    );
+};
+
+const styles = StyleSheet.create({
+    feedImage: {
+        height: 300,
+        width: "100%",
+    },
+    FeedImageskeleton: {
+        height: 300,
+        width: '100%',
+        backgroundColor: '#E1E9EE',
+        position: 'absolute',
+        zIndex: 1,
+    },
+})
+
+export default MediaImagesRender;

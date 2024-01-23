@@ -40,6 +40,7 @@ function FeedScreen({ navigation }) {
                         title={item.content}
                         feed_id={item._id}
                         feedImages={item.image_urls}
+                        feedVideos={item.video_urls}
                         numOfComments={12}
                         numOfLikes={23}
                         author={item.author}

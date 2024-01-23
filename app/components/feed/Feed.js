@@ -8,12 +8,12 @@ import colours from '../../config/colours';
 import ImageCarousel from './carousel/ImageCarousel'
 import CommentsSectionModal from '../comments/CommentsSection';
 import AppImage from './carousel/couraselImage';
+import MediaRender from './MediaRender';
 
 
-function Feed({ feed_id, avatar, author, title, feedImages, clickOnAuthor, isProfile=false }) {
+function Feed({ feed_id, avatar, author, title, feedImages,feedVideos, clickOnAuthor, isProfile=false }) {
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
-    const [isImageLoading, setIsImageLoading] = useState(true);
 
 
     const [commentModalVisible, setCommentModalVisible] = useState(false);
@@ -82,19 +82,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, clickOnAuthor, isPro
                 - MediaRender should decide what to render based on the type of media and how many media items there are.
             */}
             <View style={styles.middleSection}>
-                {feedImages.length == 1 &&
-                    <Image style={styles.feedImage}
-                        source={{ uri: feedImages[0] }}
-                        onLoadStart={() => setIsImageLoading(true)}
-                        onLoadEnd={() => setIsImageLoading(false)} 
-                        resizeMode='cover'
-                        />
-                }
-                {feedImages.length == 1 && isImageLoading && <View style={styles.FeedImageskeleton} />}
-
-                {feedImages.length > 1 &&
-                    <ImageCarousel images={feedImages} />
-                }
+                <MediaRender feedImages={feedImages} feedVideos={feedVideos} />
             </View>
             <View style={styles.bottomSection} >
                 <View style={styles.endorse}>
@@ -138,7 +126,7 @@ const styles = StyleSheet.create({
         // backgroundColor: "grey",
     },
     middleSection: {
-        // margin: 10,
+        height: 330,
     },
     bottomSection: {
         flex: 1,

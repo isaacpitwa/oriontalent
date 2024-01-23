@@ -37,6 +37,14 @@
       "eas": {
         "projectId": "0d31eb21-2c08-4403-84d4-61b69acb25ca"
       }
-    }
+    },
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
+        }
+      ]
+    ]
   }
 }
