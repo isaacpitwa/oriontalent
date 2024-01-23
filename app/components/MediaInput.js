@@ -38,7 +38,8 @@ function MediaInput({ onChangeMedia, style, testID = "", media }) {
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.All,
             allowsEditing: true,
-            quality: 0.5
+            quality: 0.5,
+            videoMaxDuration: 60,
         });
         try {
             if (!result.canceled) {
@@ -66,7 +67,7 @@ function MediaInput({ onChangeMedia, style, testID = "", media }) {
                 {media && media.video && (
                     <>
                         <Image source={{ uri: media.thumbnail }} style={styles.image} />
-                        <MaterialCommunityIcons name="play" size={30} color={colours.medium} style={styles.playIcon} />
+                        <MaterialCommunityIcons name="play" size={30} color={colours.light} style={styles.playIcon} />
                     </>
                 )}
                 {media && !media.video && <Image source={{ uri: media.uri }} style={styles.image} />}

@@ -1,20 +1,20 @@
-import React, {useRef} from 'react'
+import React, { useRef } from 'react'
 import { View, Text, StyleSheet, ScrollView } from 'react-native'
 import MediaInput from './MediaInput';
 
-function MultipleMediaInput({mediaCollection = [], onRemoveMedia, onAddMedia, style}) {
+function MultipleMediaInput({ mediaCollection = [], onRemoveMedia, onAddMedia, style }) {
     const scrollView = useRef();
-    
+
     return (
         <View testID="multiple-image-input-container">
-            <ScrollView ref={scrollView} horizontal onContentSizeChange={() => scrollView.current.scrollToEnd()}>
+            <ScrollView ref={scrollView} horizontal onContentSizeChange={() => scrollView.current.scrollToEnd()} showsHorizontalScrollIndicator={false}>
                 <View style={styles.container}>
                     {mediaCollection.map((media) => (
                         <View key={media.uri ?? media.video} style={styles.image}>
-                            <MediaInput onChangeMedia={() => onRemoveMedia(media)}  media={{...media}} testID='image-input'  />
+                            <MediaInput onChangeMedia={() => onRemoveMedia(media)} media={{ ...media }} testID='image-input' />
                         </View>
                     ))}
-                    <MediaInput onChangeMedia={(media) => onAddMedia(media)} style={style} testID='add-button'/>
+                    {mediaCollection.length <= 3 && (<MediaInput onChangeMedia={(media) => onAddMedia(media)} style={style} testID='add-button' />)}
                 </View>
             </ScrollView>
         </View>
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',
     },
-    image:{
+    image: {
         marginRight: 10
     }
 })
