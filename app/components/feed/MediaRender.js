@@ -20,7 +20,7 @@ const Tab = createMaterialTopTabNavigator();
  */
 function MediaRender({ feedImages, feedVideos }) {
     return (<>
-
+        {/* Render Tab view if both images and videos are available */}
         {feedVideos.length > 0 && feedImages.length > 0 && (
             <NavigationContainer independent={true}>
                 <Tab.Navigator
@@ -38,7 +38,7 @@ function MediaRender({ feedImages, feedVideos }) {
                         tabBarItemStyle: {
                             borderRadius: 10,
                             alignItems: 'center',
-                            width: width/2
+                            width: width / 2
                         }
                     }}
                 >
@@ -64,8 +64,9 @@ function MediaRender({ feedImages, feedVideos }) {
             </NavigationContainer>
         )
         }
-
+        {/* Render videos if only videos are available */}
         {feedVideos.length > 0 && feedImages.length == 0 && <MediaVideoRender feedVideos={feedVideos} />}
+        {/* Render images if only images are available */}
         {feedVideos.length == 0 && feedImages.length > 0 && <MediaImagesRender feedImages={feedImages} />}
     </>)
 
