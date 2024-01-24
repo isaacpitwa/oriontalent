@@ -3,8 +3,15 @@ import { View, StyleSheet, Dimensions, TouchableOpacity,Text } from 'react-nativ
 import { Video, ResizeMode } from 'expo-av';
 import { IconButton } from 'react-native-paper';
 
-const { width, height } = Dimensions.get('window');
+const { width } = Dimensions.get('window');
 
+/**
+ * Renders a carousel video component.
+ *
+ * @param {Object} props - The component props.
+ * @param {string} props.uri - The URI of the video source.
+ * @returns {JSX.Element} The rendered component.
+ */
 const CouraselVideo = ({ uri }) => {
     const [isVideoLoading, setIsVideoLoading] = useState(true);
     const [status, setStatus] = React.useState({});

@@ -1,6 +1,6 @@
 
 // TODO - Not important for now, but needs to be implemented to decide which way multimedia handling goes.
-import { StyleSheet, View, Text, Dimensions } from 'react-native';
+import { Dimensions } from 'react-native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import MediaImagesRender from './media/MediaImagesRender';
 import { NavigationContainer } from '@react-navigation/native';
@@ -11,6 +11,13 @@ import MediaVideoRender from './media/MediaVideoRender';
 const { width } = Dimensions.get('window');
 const Tab = createMaterialTopTabNavigator();
 
+/**
+ * Renders media content based on the provided feed images and videos.
+ * @param {Object} props - The component props.
+ * @param {Array} props.feedImages - The array of feed images.
+ * @param {Array} props.feedVideos - The array of feed videos.
+ * @returns {JSX.Element} - The rendered media content.
+ */
 function MediaRender({ feedImages, feedVideos }) {
     return (<>
 
@@ -64,8 +71,5 @@ function MediaRender({ feedImages, feedVideos }) {
 
 }
 
-const styles = StyleSheet.create({
-
-})
 
 export default MediaRender

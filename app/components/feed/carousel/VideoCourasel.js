@@ -1,17 +1,20 @@
 import { useState, useRef, useCallback } from 'react';
-
 import {
     View,
-    Image,
     FlatList,
     Dimensions,
     StyleSheet
 } from 'react-native';
-import CouraselImage from './couraselImage';
 import CouraselVideo from './CouraselVideo';
 
 const { width } = Dimensions.get('window');
 
+/**
+ * VideoCarousel component displays a carousel of videos.
+ *
+ * @param {Object[]} videos - An array of video URIs.
+ * @returns {JSX.Element} - The rendered VideoCarousel component.
+ */
 const VideoCarousel = ({ videos }) => {
 
     const [activeIndex, setActiveIndex] = useState(0);
