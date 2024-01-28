@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     },
     muteButton: {
         position: 'absolute',
-        bottom: 8,
+        bottom: 40,
         right: 0,
         zIndex: 2,
     },

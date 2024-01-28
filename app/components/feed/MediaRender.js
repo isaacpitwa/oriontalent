@@ -42,24 +42,25 @@ function MediaRender({ feedImages, feedVideos }) {
                         }
                     }}
                 >
-                    <Tab.Screen name="Images" component={() => <MediaImagesRender feedImages={feedImages} />}
+                    <Tab.Screen
+                        name="Images"
                         options={{
                             tabBarLabel: '',
-                            tabBarIcon: ({ color, size }) => (
+                            tabBarIcon: ({ color }) => (
                                 <MaterialCommunityIcons name="image" color={color} size={18} />
                             ),
                         }}
-                    />
-                    <Tab.Screen name="Videos"
-                        component={() => <MediaVideoRender feedVideos={feedVideos} />}
-                        options={{
-                            tabBarLabel: '',
-                            tabBarIcon: ({ color, size }) => (
-                                <MaterialCommunityIcons name="video" color={color} size={18} />
-                            ),
-
-                        }}
-                    />
+                    >
+                        {() => <MediaImagesRender feedImages={feedImages} />}
+                    </Tab.Screen>
+                    <Tab.Screen name="Videos" options={{
+                        tabBarLabel: '',
+                        tabBarIcon: ({ color }) => (
+                            <MaterialCommunityIcons name="video" color={color} size={18} />
+                        ),
+                    }}>
+                        {() => <MediaVideoRender feedVideos={feedVideos} />}
+                    </Tab.Screen>
                 </Tab.Navigator>
             </NavigationContainer>
         )
