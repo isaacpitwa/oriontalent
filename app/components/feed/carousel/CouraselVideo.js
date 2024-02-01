@@ -36,7 +36,7 @@ const CouraselVideo = ({ uri }) => {
                     isMuted={isMuted}
                     playsInSilentLockedModeIOS={true}
                     // useNativeControls={true}
-                    shouldPlay
+                    shouldPlay={true}
                     onPlaybackStatusUpdate={(status) => setStatus(() => status)}
                     onError={(error) => {
                         console.log('Error Loading Video', error)

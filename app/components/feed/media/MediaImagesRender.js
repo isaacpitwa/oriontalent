@@ -18,16 +18,14 @@ const MediaImagesRender = ({ feedImages }) => {
             }
             {feedImages.length == 1 && isImageLoading && <View style={styles.FeedImageskeleton} />}
 
-            {feedImages.length > 1 &&
-                <ImageCarousel images={feedImages} />
-            }
+            {feedImages.length > 1 && <ImageCarousel images={feedImages} />}
         </View>
     );
 };
 
 const styles = StyleSheet.create({
     feedImage: {
-        height: 400,
+        height: '100%',
         width: "100%",
     },
     FeedImageskeleton: {
