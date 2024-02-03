@@ -12,7 +12,7 @@ const { width } = Dimensions.get('window');
  * @param {string} props.uri - The URI of the video source.
  * @returns {JSX.Element} The rendered component.
  */
-const CouraselVideo = ({ uri }) => {
+const CouraselVideo = ({ uri ,isSingle=false}) => {
     const [isVideoLoading, setIsVideoLoading] = useState(true);
     const [status, setStatus] = React.useState({});
     const video = useRef(null);
@@ -48,7 +48,7 @@ const CouraselVideo = ({ uri }) => {
                         setError(null);
                     }}
                 />
-                <TouchableOpacity style={styles.muteButton} onPress={toggleMute}>
+                <TouchableOpacity style={isSingle ? styles.singleVideoMuteButton:styles.muteButton} onPress={toggleMute}>
                     <IconButton
                         icon={isMuted ? 'volume-off' : 'volume-high'}
                         iconColor='#fff'
@@ -88,6 +88,12 @@ const styles = StyleSheet.create({
         right: 0,
         zIndex: 2,
     },
+    singleVideoMuteButton: {
+        position: 'absolute',
+        right: 0,
+        zIndex: 2,
+        bottom: 8
+    }
 });
 
 export default CouraselVideo;
