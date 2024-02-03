@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
         // backgroundColor: "grey",
     },
     middleSection: {
-        height: 400,
+        height: 440,
     },
     bottomSection: {
         flex: 1,
