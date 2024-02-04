@@ -36,7 +36,13 @@
     "extra": {
       "eas": {
         "projectId": "0d31eb21-2c08-4403-84d4-61b69acb25ca"
+      },
+      "bugsnag": {
+        "apiKey": "8088a486f1552e396fe47fc713880d49"
       }
-    }
+    },
+    "plugins": [
+      "@bugsnag/plugin-expo-eas-sourcemaps"
+    ]
   }
 }
