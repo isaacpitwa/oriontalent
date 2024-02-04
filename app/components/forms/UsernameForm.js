@@ -9,16 +9,19 @@ import AppText from "../AppText";
 
 const UsernameForm = ({ width = "90%", ...props }) => {
   const [exist, setExist] = useState(null);
+  const [errorText, setErrorText] = useState(null);
 
   const checkUsername = async (username) => {
     const result = await authApi.usernameExist(username);
-    if (!result.ok) alert("Could not validate the username");
+    if (!result.ok) setErrorText("Could not validate the username");
     if (result.ok) {
       console.log(result.data);
       if (result.data.usernameExists) {
         setExist(true);
+        setErrorText("Username exist");
       } else {
         setExist(false);
+        setErrorText("Username doesn't exist");
       }
     }
   };
@@ -26,6 +29,8 @@ const UsernameForm = ({ width = "90%", ...props }) => {
   const debounced = useDebouncedCallback((value) => {
     checkUsername(value);
   }, 500);
+
+ 
 
   return (
     <View style={{ width }}>
@@ -39,16 +44,18 @@ const UsernameForm = ({ width = "90%", ...props }) => {
           }
         }}
       />
-      {exist != null && (
+      {errorText && (
         <View style={styles.viewStyle}>
-          <AppText style={[exist ? styles.error : styles.success]}>
-            {exist ? "Username exist" : "Username doesn't exist"}
-          </AppText>
+          {errorText && (
+            <AppText style={[!exist ? styles.error : styles.success]}>
+              {errorText}
+            </AppText>
+          )}
           <MaterialCommunityIcons
-            name={exist ? "close-circle" : "check-circle"}
+            name={!exist ? "close-circle" : "check-circle"}
             size={20}
             color={defaultStyles.colours.medium}
-            style={[styles.icon, exist ? styles.error : styles.success]}
+            style={[styles.icon, !exist ? styles.error : styles.success]}
           />
         </View>
       )}
