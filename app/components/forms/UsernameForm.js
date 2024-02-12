@@ -46,16 +46,12 @@ const UsernameForm = ({ width = "90%", ...props }) => {
       />
       {errorText && (
         <View style={styles.viewStyle}>
-          {errorText && (
-            <AppText style={[!exist ? styles.error : styles.success]}>
-              {errorText}
-            </AppText>
-          )}
+
           <MaterialCommunityIcons
-            name={!exist ? "close-circle" : "check-circle"}
+            name={!exist ?  "check-circle": "close-circle" }
             size={20}
             color={defaultStyles.colours.medium}
-            style={[styles.icon, !exist ? styles.error : styles.success]}
+            style={[styles.icon, !exist ? styles.success : styles.error]}
           />
         </View>
       )}
