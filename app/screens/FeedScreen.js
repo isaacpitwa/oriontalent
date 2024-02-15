@@ -6,9 +6,6 @@ import useApi from '../hooks/useApi'
 import feedApi from '../api/feed'
 import routes from '../navigation/routes'
 import useAuth from '../auth/useAuth'
-import likesHook from '../hooks/handleLikes'
-import { ActivityIndicator } from 'react-native-paper'
-import colours from '../config/colours'
 import FeedSkeleton from '../components/feed/FeedLoader'
 
 function FeedScreen({ navigation }) {
