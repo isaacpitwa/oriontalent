@@ -1,5 +1,5 @@
+import Bugsnag from '@bugsnag/expo';
 import { useState, useEffect } from 'react'
-import { StyleSheet, Text, View } from 'react-native';
 
 import { NavigationContainer } from '@react-navigation/native'
 import AuthNavigator from './app/navigation/authNavigation';
@@ -10,6 +10,7 @@ import { navigationRef } from './app/navigation/rootnavigation';
 import { StatusBar } from 'expo-status-bar';
 import authStorage from './app/auth/storage';
 
+Bugsnag.start();
 export default function App() {
   const [user, setUser] = useState();
   const [isCreator, setCreatorStatus] = useState(false);
