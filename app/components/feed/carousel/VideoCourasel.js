@@ -70,7 +70,7 @@ const VideoCarousel = ({ videos }) => {
 
 const styles = StyleSheet.create({
     container: {
-        height: 340,
+        height: 400,
         overflow: 'hidden',
     },
 });

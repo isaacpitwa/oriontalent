@@ -6,6 +6,7 @@ import colours from "../config/colours";
 import * as ImagePicker from 'expo-image-picker'
 import { Video } from 'expo-av';
 import * as VideoThumbnails from 'expo-video-thumbnails';
+import { compressVideo,compressImage } from "../util/media";
 
 
 function MediaInput({ onChangeMedia, style, testID = "", media }) {
@@ -24,6 +25,8 @@ function MediaInput({ onChangeMedia, style, testID = "", media }) {
 
     const extractMedia = async (assets) => {
         const mediaAsset = assets[0];
+        const compressedMedia = mediaAsset.type === 'video' ? await compressVideo(mediaAsset.uri) : await compressImage(mediaAsset.uri);
+        console.log('Compressed Media: ', compressedMedia)
         return mediaAsset;
     }
 
@@ -38,7 +41,7 @@ function MediaInput({ onChangeMedia, style, testID = "", media }) {
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.All,
             allowsEditing: true,
-            quality: 0.5,
+            quality: 0.8,
             videoMaxDuration: 60,
         });
         try {

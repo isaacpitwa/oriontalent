@@ -1,7 +1,9 @@
-import React, { useRef, useState } from 'react';
-import { View, StyleSheet, Dimensions, TouchableOpacity,Text } from 'react-native';
-import { Video, ResizeMode } from 'expo-av';
+import React, { useRef, useState,useEffect } from 'react';
+import { View, StyleSheet, Dimensions, TouchableOpacity,Text, } from 'react-native';
+import { Video, ResizeMode , } from 'expo-av';
 import { IconButton } from 'react-native-paper';
+import { useIsFocused } from '@react-navigation/native';
+
 
 const { width } = Dimensions.get('window');
 
@@ -18,10 +20,20 @@ const CouraselVideo = ({ uri}) => {
     const video = useRef(null);
     const [isMuted, setIsMuted] = useState(true);
     const [error, setError] = useState(null);
+    const isFocused = useIsFocused();
     const toggleMute = () => {
         video.current.setStatusAsync({ isMuted: !isMuted });
         setIsMuted(!isMuted);
     };
+
+    useEffect(() => {
+        // Mute the video when the component is not in focus
+        if(!isFocused) {
+            video.current.setStatusAsync({ isMuted: true });
+            setIsMuted(true);
+        }
+        console.log(`uri:${uri}  is focused:${isFocused}`)
+    }, [isFocused]);
     return (
         <View>
             <View style={styles.videoContainer}>
