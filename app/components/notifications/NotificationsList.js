@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import NotificationItem from "./NotificationItem";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import useNotifications from "../../hooks/useNotifications";
+import NotificationSkeleton from "./NotificationSkeleton";
 
 function NotificationsList({ user }) {
     const { fetchAllNotifications } = useNotifications();
@@ -23,7 +24,7 @@ function NotificationsList({ user }) {
             {!isLoading && <FlatList
                 data={notifications}
                 keyExtractor={(notification) => notification._id.toString()}
-                ListHeaderComponent={<Text style={styles.header}>Notifications</Text>}
+                // ListHeaderComponent={}
                 renderItem={({ item }) => (
                     <NotificationItem
                         notification_text={item.notification_text}
@@ -35,9 +36,7 @@ function NotificationsList({ user }) {
                 ListEmptyComponent={<Text style={{ textAlign: 'center' }}>No notifications available</Text>}
                 style={styles.container}
             />}
-            {isLoading && <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <Text>Loading...</Text>
-            </View>}
+            {isLoading && <NotificationSkeleton number={4} />}
         </>
     );
 }

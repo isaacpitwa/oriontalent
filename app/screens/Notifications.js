@@ -10,6 +10,7 @@ function Notifications() {
 
     return (
         <Screen style={styles.container}>
+            <Text style={styles.header}>Notifications</Text>
             <NotificationsList user={user} />
         </Screen>
     );
@@ -20,6 +21,12 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#fff',
     },
+    header: {
+        fontSize: 20,
+        fontWeight: 'bold',
+        padding: 10,
+        backgroundColor: '#f8f8f8', // Or any other color
+    }
 });
 
 export default Notifications;
