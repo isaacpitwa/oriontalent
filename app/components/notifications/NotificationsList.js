@@ -6,32 +6,39 @@ import useNotifications from "../../hooks/useNotifications";
 function NotificationsList({ user }) {
     const { fetchAllNotifications } = useNotifications();
     const [notifications, setNotifications] = useState([]);
+    const [isLoading, setLoading] = useState(false);
 
     useEffect(() => {
+        setLoading(true);
         const fetchStuff = async () => {
             let notificationData = await fetchAllNotifications(user);
             setNotifications(notificationData.notifications || []);
-            console.log("NotificationsList: notifications:", notificationData.notifications || "No notifications available")
+            setLoading(false);
         };
         fetchStuff();
     }, [user]);
 
     return (
-        <FlatList
-            data={notifications}
-            keyExtractor={(notification) => notification._id.toString()}
-            ListHeaderComponent={<Text style={styles.header}>Notifications</Text>}
-            renderItem={({ item }) => (
-                <NotificationItem
-                    notification_text={item.notification_text}
-                    notification_type={item.notification_type}
-                    notification_date={item.createdAt}
-                    isRead={item.isRead}
-                />
-            )}
-            ListEmptyComponent={<Text>No notifications available</Text>}
-            style={styles.container}
-        />
+        <>
+            {!isLoading && <FlatList
+                data={notifications}
+                keyExtractor={(notification) => notification._id.toString()}
+                ListHeaderComponent={<Text style={styles.header}>Notifications</Text>}
+                renderItem={({ item }) => (
+                    <NotificationItem
+                        notification_text={item.notification_text}
+                        notification_type={item.notification_type}
+                        notification_date={item.createdAt}
+                        isRead={item.isRead}
+                    />
+                )}
+                ListEmptyComponent={<Text style={{ textAlign: 'center' }}>No notifications available</Text>}
+                style={styles.container}
+            />}
+            {isLoading && <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <Text>Loading...</Text>
+            </View>}
+        </>
     );
 }
 

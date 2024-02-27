@@ -4,6 +4,13 @@ import { useState } from 'react';
 import ImageCarousel from '../carousel/ImageCarousel';
 
 
+/**
+ * Renders the media images for the feed.
+ *
+ * @param {Object} props - The component props.
+ * @param {Array} props.feedImages - The array of feed images.
+ * @returns {JSX.Element} The rendered component.
+ */
 const MediaImagesRender = ({ feedImages }) => {
     const [isImageLoading, setIsImageLoading] = useState(true);
     return (

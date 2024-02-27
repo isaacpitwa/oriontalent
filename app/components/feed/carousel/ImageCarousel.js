@@ -7,7 +7,7 @@ import {
   Dimensions,
   StyleSheet
 } from 'react-native';
-import CouraselImage from './couraselImage';
+import CouraselImage from './CarouselImage';
 
 const { width } = Dimensions.get('window');
 

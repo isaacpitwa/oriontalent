@@ -6,7 +6,7 @@ import likeApi from '../../api/likes'
 import AppText from '../AppText'
 import colours from '../../config/colours';
 import CommentsSectionModal from '../comments/CommentsSection';
-import AppImage from './carousel/couraselImage';
+import AppImage from './carousel/CarouselImage';
 import MediaRender from './MediaRender';
 
 

@@ -5,7 +5,7 @@ import {
     Dimensions,
     StyleSheet
 } from 'react-native';
-import CouraselVideo from './CouraselVideo';
+import CouraselVideo from './CarouselVideo';
 
 const { width } = Dimensions.get('window');
 

@@ -15,7 +15,7 @@ const { width } = Dimensions.get('window');
  * @param {string} props.uri - The URI of the video source.
  * @returns {JSX.Element} The rendered component.
  */
-const CouraselVideo = ({ uri, isViewable, isMute=true, setCouraselMute = null}) => {
+const CarouselVideo = ({ uri, isViewable, isMute=true, setCouraselMute = null}) => {
     const [isVideoLoading, setIsVideoLoading] = useState(true);
     const [status, setStatus] = React.useState({});
     const video = useRef(null);
@@ -111,4 +111,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default memo(CouraselVideo, (prevProps, nextProps) => prevProps.isViewable === nextProps.isViewable && prevProps.isMute===nextProps.isMute);
+export default memo(CarouselVideo, (prevProps, nextProps) => prevProps.isViewable === nextProps.isViewable && prevProps.isMute===nextProps.isMute);
