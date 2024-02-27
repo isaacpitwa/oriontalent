@@ -18,7 +18,7 @@ const Tab = createMaterialTopTabNavigator();
  * @param {Array} props.feedVideos - The array of feed videos.
  * @returns {JSX.Element} - The rendered media content.
  */
-function MediaRender({ feedImages, feedVideos, isViewable,title }) {
+function MediaRender({ feedImages, feedVideos, isViewable }) {
     return (<>
         {/* Render Tab view if both images and videos are available */}
         {feedVideos.length > 0 && feedImages.length > 0 && (
@@ -59,14 +59,14 @@ function MediaRender({ feedImages, feedVideos, isViewable,title }) {
                             <MaterialCommunityIcons name="video" color={color} size={18} />
                         ),
                     }}>
-                        {() => <MediaVideoRender feedVideos={feedVideos} isViewable={isViewable} title={title} />}
+                        {() => <MediaVideoRender feedVideos={feedVideos} isViewable={isViewable} />}
                     </Tab.Screen>
                 </Tab.Navigator>
             </NavigationContainer>
         )
         }
         {/* Render videos if only videos are available */}
-        {feedVideos.length > 0 && feedImages.length == 0 && <MediaVideoRender feedVideos={feedVideos} isViewable={isViewable} title={title} />}
+        {feedVideos.length > 0 && feedImages.length == 0 && <MediaVideoRender feedVideos={feedVideos} isViewable={isViewable} />}
         {/* Render images if only images are available */}
         {feedVideos.length == 0 && feedImages.length > 0 && <MediaImagesRender feedImages={feedImages} />}
     </>)

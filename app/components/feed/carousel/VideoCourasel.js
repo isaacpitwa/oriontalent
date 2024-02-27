@@ -15,7 +15,7 @@ const { width } = Dimensions.get('window');
  * @param {Object[]} videos - An array of video URIs.
  * @returns {JSX.Element} - The rendered VideoCarousel component.
  */
-const VideoCarousel = ({ videos, title, isViewable }) => {
+const VideoCarousel = ({ videos, isViewable }) => {
 
     const [activeIndex, setActiveIndex] = useState(0);
     const [muteCourasel, setCouraselMute] = useState(true);
@@ -38,7 +38,6 @@ const VideoCarousel = ({ videos, title, isViewable }) => {
         { onViewableItemsChanged: handleOnViewableItemsChanged, },
     ]);
     const handleOnVideoMute = (mute) => {
-        console.log("Muting Courasel with Value", mute)
         setCouraselMute(mute);
     }
     return (
@@ -46,7 +45,7 @@ const VideoCarousel = ({ videos, title, isViewable }) => {
             <FlatList
                 ref={flatlistRef}
                 data={videos}
-                renderItem={({ item, index }) => (<CouraselVideo uri={item} isViewable={isViewable && activeIndex == index} title={title} setCouraselMute={handleOnVideoMute} isMute={muteCourasel} />)}
+                renderItem={({ item, index }) => (<CouraselVideo uri={item} isViewable={isViewable && activeIndex == index} setCouraselMute={handleOnVideoMute} isMute={muteCourasel} />)}
                 horizontal
                 pagingEnabled
                 onScroll={handleOnScroll}
