@@ -34,10 +34,7 @@ const AppNavigator = () => {
                             }}
                         />
                     ),
-                    tabBarLabelStyle:{
-                            fontSize:14,
-                            fontWeight:'500'
-                        }
+                
                 }}
             />
             {
@@ -59,10 +56,7 @@ const AppNavigator = () => {
                                 }}
                             />
                         ),
-                        tabBarLabelStyle:{
-                            fontSize:14,
-                            fontWeight:'500'
-                        }
+                    
                     }}
                 />
             }
@@ -82,10 +76,7 @@ const AppNavigator = () => {
                             }}
                         />
                     ),
-                    tabBarLabelStyle:{
-                            fontSize:14,
-                            fontWeight:'500'
-                        }
+                
                 }}
             />
             <Tab.Screen
@@ -111,10 +102,7 @@ const AppNavigator = () => {
                             }}
                         />
                     ),
-                    tabBarLabelStyle:{
-                            fontSize:14,
-                            fontWeight:'500'
-                        }
+                
                 }}
             />
 

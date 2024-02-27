@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import {
     View,
     FlatList,
@@ -15,9 +15,10 @@ const { width } = Dimensions.get('window');
  * @param {Object[]} videos - An array of video URIs.
  * @returns {JSX.Element} - The rendered VideoCarousel component.
  */
-const VideoCarousel = ({ videos }) => {
+const VideoCarousel = ({ videos, title, isViewable }) => {
 
     const [activeIndex, setActiveIndex] = useState(0);
+    const [muteCourasel, setCouraselMute] = useState(true);
 
     const flatlistRef = useRef();
 
@@ -27,28 +28,38 @@ const VideoCarousel = ({ videos }) => {
         setActiveIndex(currentIndex);
     }, []);
 
-    const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
+    const handleOnViewableItemsChanged = ({ viewableItems }) => {
         if (viewableItems.length > 0) {
             setActiveIndex(viewableItems[0].index);
         }
-    }, []);
+    };
 
+    const viewabilityConfigCallbackPairs = useRef([
+        { onViewableItemsChanged: handleOnViewableItemsChanged, },
+    ]);
+    const handleOnVideoMute = (mute) => {
+        console.log("Muting Courasel with Value", mute)
+        setCouraselMute(mute);
+    }
     return (
         <View>
             <FlatList
                 ref={flatlistRef}
                 data={videos}
-                renderItem={({ item }) => (<CouraselVideo uri={item} />)}
+                renderItem={({ item, index }) => (<CouraselVideo uri={item} isViewable={isViewable && activeIndex == index} title={title} setCouraselMute={handleOnVideoMute} isMute={muteCourasel} />)}
                 horizontal
                 pagingEnabled
                 onScroll={handleOnScroll}
-                onViewableItemsChanged={handleOnViewableItemsChanged}
-                viewabilityConfig={{
-                    itemVisiblePercentThreshold: 50  // adjust as needed
-                }}
+                // onViewableItemsChanged={handleOnViewableItemsChanged}
+                // viewabilityConfig={{
+                //     itemVisiblePercentThreshold: 50  // adjust as needed
+                // }}
                 showsHorizontalScrollIndicator={false}
                 snapToAlignment="center"
                 style={styles.container}
+                viewabilityConfigCallbackPairs={
+                    viewabilityConfigCallbackPairs.current
+                }
             />
             <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 4 }}>
                 {videos.map((_videos, index) => (

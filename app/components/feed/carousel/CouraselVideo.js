@@ -1,4 +1,4 @@
-import React, { useRef, useState,useEffect } from 'react';
+import React, { useRef, useState,useEffect,memo } from 'react';
 import { View, StyleSheet, Dimensions, TouchableOpacity,Text, } from 'react-native';
 import { Video, ResizeMode , } from 'expo-av';
 import { IconButton } from 'react-native-paper';
@@ -14,26 +14,30 @@ const { width } = Dimensions.get('window');
  * @param {string} props.uri - The URI of the video source.
  * @returns {JSX.Element} The rendered component.
  */
-const CouraselVideo = ({ uri}) => {
+const CouraselVideo = ({ uri, isViewable, isMute=true, setCouraselMute = null}) => {
     const [isVideoLoading, setIsVideoLoading] = useState(true);
     const [status, setStatus] = React.useState({});
     const video = useRef(null);
-    const [isMuted, setIsMuted] = useState(true);
+    const [isMuted, setIsMuted] = useState(isMute);
     const [error, setError] = useState(null);
-    const isFocused = useIsFocused();
     const toggleMute = () => {
         video.current.setStatusAsync({ isMuted: !isMuted });
         setIsMuted(!isMuted);
+        if(setCouraselMute){
+            setCouraselMute(!isMuted);
+        }
     };
 
-    useEffect(() => {
-        // Mute the video when the component is not in focus
-        if(!isFocused) {
-            video.current.setStatusAsync({ isMuted: true });
-            setIsMuted(true);
-        }
-        console.log(`uri:${uri}  is focused:${isFocused}`)
-    }, [isFocused]);
+    if(!isMuted && !isViewable) {
+        video.current.setStatusAsync({ isMuted: true });
+        setIsMuted(true);
+    }
+
+    // if(setCouraselMute && isMute && isViewable) {
+    //     video.current.setStatusAsync({ isMuted: false });
+    //     setIsMuted(false);
+    // }
+
     return (
         <View>
             <View style={styles.videoContainer}>
@@ -102,4 +106,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default CouraselVideo;
+export default memo(CouraselVideo, (prevProps, nextProps) => prevProps.isViewable === nextProps.isViewable && prevProps.isMute===nextProps.isMute);

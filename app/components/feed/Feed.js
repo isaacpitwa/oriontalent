@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect,memo } from 'react'
 import { Image, View, StyleSheet, TouchableHighlight } from 'react-native'
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import useAuth from '../../auth/useAuth'
@@ -11,13 +11,13 @@ import AppImage from './carousel/couraselImage';
 import MediaRender from './MediaRender';
 
 
-function Feed({ feed_id, avatar, author, title, feedImages,feedVideos, clickOnAuthor, isProfile=false }) {
+function Feed({ feed_id, avatar, author, title, feedImages,feedVideos, clickOnAuthor, isProfile=false,isViewable }) {
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
 
 
     const [commentModalVisible, setCommentModalVisible] = useState(false);
-
+    console.log(`IsVisible for : ${title} : ${isViewable}`)
     useEffect(() => {
         const getLike = async () => {
             try {
@@ -82,7 +82,7 @@ function Feed({ feed_id, avatar, author, title, feedImages,feedVideos, clickOnAu
                 - MediaRender should decide what to render based on the type of media and how many media items there are.
             */}
             <View style={styles.middleSection}>
-                <MediaRender feedImages={feedImages} feedVideos={feedVideos} />
+                <MediaRender feedImages={feedImages} feedVideos={feedVideos} isViewable={isViewable}  title={title} />
             </View>
             <View style={styles.bottomSection} >
                 <View style={styles.endorse}>
@@ -189,4 +189,4 @@ const styles = StyleSheet.create({
     },
 })
 
-export default Feed;
+export default memo(Feed, (prevProps, nextProps) =>  prevProps.isViewable === nextProps.isViewable);
