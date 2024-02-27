@@ -13,6 +13,7 @@ import AppChip from '../components/AppChip';
 import colours from '../config/colours';
 import CategorySelectorModal from '../components/feed/CategorySelector';
 import LocationPickModal from '../components/feed/LocationPickModal';
+import UserAvatar from '../components/user/UserAvatar';
 
 function CreatePost() {
 
@@ -127,9 +128,7 @@ function CreatePost() {
                     <View style={styles.topSection}>
                         <View style={styles.profileImage}>
                             {!loading && user &&
-                                <Avatar.Image size={55} source={{
-                                    uri: user.profileImage
-                                }} />
+                                <UserAvatar size={55}/>
                             }
                         </View>
                         <View style={styles.feedButtons}>

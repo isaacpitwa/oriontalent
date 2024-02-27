@@ -1,9 +1,8 @@
 import { Video, Image } from 'react-native-compressor';
 
-const compressVideo = (uri)=>{
+const compressVideo = async (uri)=>{
     try {
-        const compressVideo = async (uri) => {
-            try {
+
                 const compressed = await Video.compress(uri, {
                     compressionMethod: 'auto',
                     quality: 0.8,
@@ -12,10 +11,7 @@ const compressVideo = (uri)=>{
                     height: 400,
                 });
                 return compressed;
-            } catch (error) {
-                return null;
-            }
-        };
+            
     } catch (error) {
         return null;
     }

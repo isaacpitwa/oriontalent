@@ -8,6 +8,7 @@ import useAuth from '../../auth/useAuth';
 
 import useApi from '../../hooks/useApi';
 import commentsApi from '../../api/comments';
+import UserAvatar from '../user/UserAvatar';
 
 function CreateComment({ onCommentSubmit , selectedPostId}) {
     const { user } = useAuth();
@@ -44,12 +45,7 @@ function CreateComment({ onCommentSubmit , selectedPostId}) {
                 <View style={styles.mainSection}>
                     {!isFocused && (
                         <View style={styles.avatar}>
-                            <Avatar.Image
-                                size={40}
-                                source={{
-                                    uri: user.profileImage,
-                                }}
-                            />
+                            <UserAvatar size={40}/>
                         </View>
                     )}
                     <AppFormField

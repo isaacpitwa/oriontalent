@@ -14,6 +14,7 @@ import Feed from "../components/feed/Feed";
 import colours from "../config/colours";
 import authStorage from "../auth/storage";
 import FeedSkeleton from "../components/feed/FeekSkeleton";
+import UserAvatar from "../components/user/UserAvatar";
 
 const ProfileScreen = ({ navigation }) => {
     const { user } = useAuth();
@@ -21,7 +22,6 @@ const ProfileScreen = ({ navigation }) => {
     const { isCreator, setCreatorStatus } = useContext(AuthContext);
     const { lastLogin, fullname, location, skill_categories, user: email } = user;
     const [isSwitchOn, setIsSwitchOn] = useState(user.isCreator);
-
 
     const goToSettings = () => {
         navigation.navigate(routes.SETTINGSSCREEN);
@@ -65,7 +65,7 @@ const ProfileScreen = ({ navigation }) => {
                 justifyContent: "center",
                 alignItems: "center",
             }}>
-                <Avatar.Image size={90} source={{ uri: user.profileImage }} />
+            <UserAvatar size={90}/>
                 <View style={{
                     flexDirection: "column",
                     justifyContent: "center",
