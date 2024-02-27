@@ -40,13 +40,14 @@ function MediaInput({ onChangeMedia, style, testID = "", media }) {
     const selectMedia = async () => {
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.All,
-            allowsEditing: true,
+            allowsEditing: false,
             quality: 0.8,
             videoMaxDuration: 60,
         });
         try {
             if (!result.canceled) {
                 const mediaExtract = await extractMedia(result.assets);
+                console.log("Media selections: ", result.assets)
                 if (mediaExtract.type === 'video') {
                     // Generate and set the video thumbnail
                     const thumbnail = await VideoThumbnails.getThumbnailAsync(mediaExtract.uri, {

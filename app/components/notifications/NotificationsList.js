@@ -11,6 +11,7 @@ function NotificationsList({ user }) {
         const fetchStuff = async () => {
             let notificationData = await fetchAllNotifications(user);
             setNotifications(notificationData.notifications || []);
+            console.log("NotificationsList: notifications:", notificationData.notifications || "No notifications available")
         };
         fetchStuff();
     }, [user]);
@@ -24,7 +25,7 @@ function NotificationsList({ user }) {
                 <NotificationItem
                     notification_text={item.notification_text}
                     notification_type={item.notification_type}
-                    notification_data={item.notification_data}
+                    notification_date={item.createdAt}
                     isRead={item.isRead}
                 />
             )}

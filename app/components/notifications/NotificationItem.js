@@ -13,12 +13,11 @@ const notification_iconTypes = {
 function NotificationItem({
     notification_text, 
     notification_type,
-    notification_data,
+    notification_date,
     isRead,
 }){
     const iconName = notification_iconTypes[notification_type] || "alert";  // Default icon
-    const formattedDate = moment(notification_data).format('MMMM Do YYYY, h:mm:ss a');
-
+    const formattedDate = moment(notification_date).format('MMMM Do YYYY, h:mm:ss a');
     return (
         <View style={styles.container}>
             <View style={styles.iconAndText}>

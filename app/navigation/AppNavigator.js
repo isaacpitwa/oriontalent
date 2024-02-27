@@ -17,34 +17,14 @@ const AppNavigator = () => {
     const { notificationReceived, isCreator, resetNotification } = useNotifications();
     console.log("AppNavigator: notificationReceived", notificationReceived);
     return (
-    <Tab.Navigator>
-        <Tab.Screen
-            name="Feed"
-            component={ProfileVisitNavigator}
-            options={{
-                headerShown: false,
-                tabBarIcon: ({ size, color }) => (
-                    <MaterialCommunityIcons name="rss" size={size} color={color} />
-                ),
-                tabBarButton: (props) => (
-                    <TouchableOpacity
-                        {...props}
-                        onPress={() => {
-                            props.onPress();
-                        }}
-                    />
-                )
-            }}
-        />
-        {
-            isCreator &&
+        <Tab.Navigator>
             <Tab.Screen
-                name="Post"
-                component={CreatePost}
+                name="Feed"
+                component={ProfileVisitNavigator}
                 options={{
                     headerShown: false,
                     tabBarIcon: ({ size, color }) => (
-                        <MaterialCommunityIcons name="loupe" size={size} color={color} />
+                        <MaterialCommunityIcons name="rss" size={size} color={color} />
                     ),
                     tabBarButton: (props) => (
                         <TouchableOpacity
@@ -53,54 +33,93 @@ const AppNavigator = () => {
                                 props.onPress();
                             }}
                         />
-                    )
+                    ),
+                    tabBarLabelStyle:{
+                            fontSize:14,
+                            fontWeight:'500'
+                        }
                 }}
             />
-        }
-        <Tab.Screen
-            name="Account"
-            component={ProfileNavigation} // instead of Profile screen this should be a stack navigator
-            options={{
-                headerShown: false,
-                tabBarIcon: ({ size, color }) => (
-                    <MaterialCommunityIcons name="account" size={size} color={color} />
-                ),
-                tabBarButton: (props) => (
-                    <TouchableOpacity
-                        {...props}
-                        onPress={() => {
-                            props.onPress();
-                        }}
-                    />
-                )
-            }}
-        />
-        <Tab.Screen 
-            name="Notifications"
-            component={NotificationsScreen}
-            options={{
-                headerShown: false,
-                tabBarIcon: ({ size, color }) => {
-                    let iconColor = notificationReceived ? colours.purpleShade : color;
-                    return (
-                    <MaterialCommunityIcons 
-                        name="bell" 
-                        size={size} 
-                        color={iconColor}  />
-                )},
-                tabBarButton: (props) => (
-                    <TouchableOpacity
-                        {...props}
-                        onPress={() => {
-                            resetNotification();
-                            props.onPress();
-                        }}
-                    />
-                )
-            }}
-        />
+            {
+                isCreator &&
+                <Tab.Screen
+                    name="Post"
+                    component={CreatePost}
+            
+                    options={{
+                        headerShown: false,
+                        tabBarIcon: ({ size, color, focused }) => (
+                            <MaterialCommunityIcons name="loupe" size={size} color={color} />
+                        ),
+                        tabBarButton: (props) => (
+                            <TouchableOpacity
+                                {...props}
+                                onPress={() => {
+                                    props.onPress();
+                                }}
+                            />
+                        ),
+                        tabBarLabelStyle:{
+                            fontSize:14,
+                            fontWeight:'500'
+                        }
+                    }}
+                />
+            }
+            <Tab.Screen
+                name="Account"
+                component={ProfileNavigation} // instead of Profile screen this should be a stack navigator
+                options={{
+                    headerShown: false,
+                    tabBarIcon: ({ size, color, focused }) => (
+                        <MaterialCommunityIcons name={focused? "account": 'account-outline'} size={size} color={color} />
+                    ),
+                    tabBarButton: (props) => (
+                        <TouchableOpacity
+                            {...props}
+                            onPress={() => {
+                                props.onPress();
+                            }}
+                        />
+                    ),
+                    tabBarLabelStyle:{
+                            fontSize:14,
+                            fontWeight:'500'
+                        }
+                }}
+            />
+            <Tab.Screen
+                name="Notifications"
+                component={NotificationsScreen}
+                options={{
+                    headerShown: false,
+                    tabBarIcon: ({ size, color, focused }) => {
+                        let iconColor = notificationReceived ? colours.purpleShade : color;
+                        return (
+                            <MaterialCommunityIcons
+                                name={focused ? "bell" : "bell-outline"}
+                                size={size}
+                                color={iconColor} />
+                        )
+                    },
+                    tabBarButton: (props) => (
+                        <TouchableOpacity
+                            {...props}
+                            onPress={() => {
+                                resetNotification();
+                                props.onPress();
+                            }}
+                        />
+                    ),
+                    tabBarLabelStyle:{
+                            fontSize:14,
+                            fontWeight:'500'
+                        }
+                }}
+            />
 
-    </Tab.Navigator>
-)};
+        </Tab.Navigator>
+    )
+};
 
 export default AppNavigator;
