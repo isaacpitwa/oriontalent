@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, View, KeyboardAvoidingView, Platform } from 'react-native';
 
-import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import AppForm from '../components/forms/AppForm';
-import AppText from '../components/AppText';
-import AppFormField from '../components/forms/AppFormField';
 import SubmitButton from '../components/forms/SubmitButton';
 import ProfileImageEdit from '../components/ProfileImageEdit';
 import useAuth from '../auth/useAuth';

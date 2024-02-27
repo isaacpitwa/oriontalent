@@ -11,7 +11,6 @@ import useNotifications from "../hooks/useNotifications";
 import colours from "../config/colours";
 
 const Tab = createBottomTabNavigator();
-
 const AppNavigator = () => {
 
     const { notificationReceived, isCreator, resetNotification } = useNotifications();
