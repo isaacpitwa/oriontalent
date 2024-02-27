@@ -17,7 +17,6 @@ function Feed({ feed_id, avatar, author, title, feedImages,feedVideos, clickOnAu
 
 
     const [commentModalVisible, setCommentModalVisible] = useState(false);
-    console.log(`IsVisible for : ${title} : ${isViewable}`)
     useEffect(() => {
         const getLike = async () => {
             try {
