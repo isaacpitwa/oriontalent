@@ -3,6 +3,7 @@ import { View, StyleSheet, Dimensions, TouchableOpacity,Text, } from 'react-nati
 import { Video, ResizeMode , } from 'expo-av';
 import { IconButton } from 'react-native-paper';
 import { useIsFocused } from '@react-navigation/native';
+import convertToProxyURL from 'react-native-video-cache';
 
 
 const { width } = Dimensions.get('window');
@@ -49,7 +50,7 @@ const CouraselVideo = ({ uri, isViewable, isMute=true, setCouraselMute = null}) 
                     ref={video}
                     style={styles.feedVideo}
                     source={{
-                        uri,
+                        uri:convertToProxyURL(uri),
                     }}
                     resizeMode={ResizeMode.COVER}
                     isLooping={true}
