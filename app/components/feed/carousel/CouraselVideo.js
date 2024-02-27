@@ -18,6 +18,7 @@ const CouraselVideo = ({ uri, isViewable, isMute=true, setCouraselMute = null}) 
     const [isVideoLoading, setIsVideoLoading] = useState(true);
     const [status, setStatus] = React.useState({});
     const video = useRef(null);
+    const focused = useIsFocused();
     const [isMuted, setIsMuted] = useState(isMute);
     const [error, setError] = useState(null);
     const toggleMute = () => {
@@ -32,7 +33,10 @@ const CouraselVideo = ({ uri, isViewable, isMute=true, setCouraselMute = null}) 
         video.current.setStatusAsync({ isMuted: true });
         setIsMuted(true);
     }
-
+    if(!isMuted && !focused) {
+        video.current.setStatusAsync({ isMuted: true });
+        setIsMuted(true);
+    }
     // if(setCouraselMute && isMute && isViewable) {
     //     video.current.setStatusAsync({ isMuted: false });
     //     setIsMuted(false);
