@@ -82,7 +82,7 @@ function Feed({ feed_id, avatar, author, title, feedImages,feedVideos, clickOnAu
                 - MediaRender should decide what to render based on the type of media and how many media items there are.
             */}
             <View style={styles.middleSection}>
-                <MediaRender feedImages={feedImages} feedVideos={feedVideos} isViewable={isViewable}  title={title} />
+                <MediaRender feedImages={feedImages} feedVideos={feedVideos} isViewable={isViewable} />
             </View>
             <View style={styles.bottomSection} >
                 <View style={styles.endorse}>
