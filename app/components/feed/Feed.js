@@ -1,4 +1,4 @@
-import { useState, useEffect,memo } from 'react'
+import { useState, useEffect, memo } from 'react'
 import { Image, View, StyleSheet, TouchableHighlight } from 'react-native'
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import useAuth from '../../auth/useAuth'
@@ -10,7 +10,7 @@ import AppImage from './carousel/CarouselImage';
 import MediaRender from './MediaRender';
 
 
-function Feed({ feed_id, avatar, author, title, feedImages,feedVideos, clickOnAuthor, isProfile=false,isViewable }) {
+function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable }) {
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
 
@@ -31,38 +31,38 @@ function Feed({ feed_id, avatar, author, title, feedImages,feedVideos, clickOnAu
             getLike();
         }
 
-    }, [author._id, feed_id, user._id]); 
+    }, [author._id, feed_id, user._id]);
 
 
     const likePressed = async () => {
 
-        if(!liked){
+        if (!liked) {
             setLiked(true);
         }
 
-        if(liked){
+        if (liked) {
             setLiked(false);
         }
 
         let res = await likeApi.likeAction(author._id, feed_id, user._id);
 
-        if(!res.ok){
+        if (!res.ok) {
             setLiked(false);
         }
-        
+
     }
-    
-    return(
+
+    return (
         <View role="feed-item" style={styles.container} >
             <View style={styles.topSection}>
-                { !isProfile && avatar &&
+                {!isProfile && avatar &&
                     <TouchableHighlight
                         style={styles.touchableHighlight}
                         onPress={clickOnAuthor}
                         activeOpacity={0.6}
                         underlayColor="transparent"
                     >
-                    <AppImage 
+                        <AppImage
                             isProfile={true}
                             uri={avatar.uri}
                         />
@@ -90,16 +90,11 @@ function Feed({ feed_id, avatar, author, title, feedImages,feedVideos, clickOnAu
                     <View style={styles.endorseSection}>
                         <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)} />
                     </View>
-                <View style={styles.endorseSection}>
-                    <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)}/>
-                </View>
                 </View>
                 <View style={styles.author}>
                     <AppText style={styles.authorName}>posted by @{author.fullname}</AppText>
                 </View>
-                <View style={styles.author}>
-                    <AppText style={styles.authorName}>posted by @{author.fullname}</AppText>
-                </View>
+
             </View>
             <CommentsSectionModal
                 visible={commentModalVisible}
@@ -193,4 +188,4 @@ const styles = StyleSheet.create({
     },
 })
 
-export default memo(Feed, (prevProps, nextProps) =>  prevProps.isViewable === nextProps.isViewable);
+export default memo(Feed, (prevProps, nextProps) => prevProps.isViewable === nextProps.isViewable);
