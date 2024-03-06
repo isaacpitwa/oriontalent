@@ -1,8 +1,8 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { View, StyleSheet, TextInput, Keyboard} from 'react-native';
+import { View, StyleSheet, TextInput, Keyboard } from 'react-native';
 import { Avatar, IconButton, Text, Snackbar, ActivityIndicator } from 'react-native-paper';
 import AppForm from '../components/forms/AppForm';
-import FormMultipleImagePicker from '../components/forms/FormMultipleImagePicker';
+import FormMultipleMediaPicker from '../components/forms/FormMultipleMediaPicker';
 import Screen from '../components/Screen';
 import useAuth from "../auth/useAuth";
 import * as yup from 'yup';
@@ -13,16 +13,17 @@ import AppChip from '../components/AppChip';
 import colours from '../config/colours';
 import CategorySelectorModal from '../components/feed/CategorySelector';
 import LocationPickModal from '../components/feed/LocationPickModal';
+import UserAvatar from '../components/user/UserAvatar';
 
 function CreatePost() {
-    
+
     const { user } = useAuth();
     const [locationmodalVisible, setLocationModalVisible] = useState(false);
     const [categoryModalVisible, setCategoryModalVisible] = useState(false)
     const [text, setText] = useState('');
-    const [wordCount, setWordCount] = useState(0); 
+    const [wordCount, setWordCount] = useState(0);
     const [selectedLocation, setSelectedLocation] = useState();
-    const [postCategories, setPostCategories ] = useState([]);
+    const [postCategories, setPostCategories] = useState([]);
     const [loading, setLoading] = useState(false);
     const [snackbarVisible, setSnackbarVisible] = useState(false);
     const [cameraVisible, setCameraVisible] = useState(false);
@@ -54,7 +55,7 @@ function CreatePost() {
         setCategoryModalVisible(!categoryModalVisible)
     }
 
-    const handleSubmit = async ({images}, {resetForm}) => {
+    const handleSubmit = async ({ media }, { resetForm }) => {
         Keyboard.dismiss();
         // Basic form validation
         if (!text) {
@@ -72,21 +73,21 @@ function CreatePost() {
             return;
         }
 
-        if (!images || images.length === 0) {
-            alert('Please add at least one image before submitting.');
+        if (!media || media.length === 0) {
+            alert('Please add at least one image/video before submitting.');
             return;
         }
 
         setLoading(true);
-        
+
         const post = {
             content: text,
             location: selectedLocation,
             categories: postCategories,
-            images,
+            media,
             author: user.user,
         }
-
+        console.log("Post Data: ", post)
         const result = await feedApi.createFeed(post);
         setLoading(false);
         onToggleSnackBar();
@@ -114,136 +115,134 @@ function CreatePost() {
         );
     };
 
-  return (
-    <Screen testID='create-post-screen'>
-        <AppForm
-            initialValues={{
-                images: []
-            }}
-            onSubmit={handleSubmit} 
+    return (
+        <Screen testID='create-post-screen'>
+            <AppForm
+                initialValues={{
+                    media: []
+                }}
+                onSubmit={handleSubmit}
             // validationSchema={validationSchema}
-        >
-        <View style={styles.main}>
-            <View style={styles.topSection}>
-                    <View style={styles.profileImage}>
-                        {!loading && user && 
-                            <Avatar.Image size={55} source={{
-                                uri: user.profileImage
-                            }} />
-                        }
-                    </View>
-                    <View style={styles.feedButtons}>
-                        <View style={styles.buttonBox}>
-                            <IconButton
-                                icon="camera"
-                                size={25}
-                                onPress={cameraClicked}
-                            />
-                            <IconButton
-                                icon="map-marker"
-                                size={25}
-                                onPress={handleLocationSelect}
-                            />
-                            <IconButton
-                                icon="table-of-contents"
-                                size={25}
-                                onPress={handleCategorySelect}
-                            />
+            >
+                <View style={styles.main}>
+                    <View style={styles.topSection}>
+                        <View style={styles.profileImage}>
+                            {!loading && user &&
+                                <UserAvatar size={55}/>
+                            }
                         </View>
-                        <View style={styles.postBox}>
+                        <View style={styles.feedButtons}>
+                            <View style={styles.buttonBox}>
+                                <IconButton
+                                    icon="camera"
+                                    size={25}
+                                    onPress={cameraClicked}
+                                />
+                                <IconButton
+                                    icon="map-marker"
+                                    size={25}
+                                    onPress={handleLocationSelect}
+                                />
+                                <IconButton
+                                    icon="table-of-contents"
+                                    size={25}
+                                    onPress={handleCategorySelect}
+                                />
+                            </View>
+                            <View style={styles.postBox}>
+                                {
+                                    loading ? <ActivityIndicator size={33} animating={true} color={colours.primary} /> :
+                                        <SubmitButtonIcon
+                                            icon="rocket-launch"
+                                            size={33}
+                                        />
+                                }
+                            </View>
+                        </View>
+                    </View>
+
+                    <View style={styles.bottomSection}>
+                        <TextInput
+                            style={[styles.textArea, {
+                                height: Math.max(35, height),
+                                maxHeight: 200
+                            }]}
+                            onChangeText={handleTextChange}
+                            value={text}
+                            multiline={true}
+                            onContentSizeChange={(event) => {
+                                setHeight(event.nativeEvent.contentSize.height + 10);
+                            }}
+                            placeholder="Type here..."
+                        />
+
+                        <View style={styles.wordCount}>
+                            <Text variant="bodySmall">{wordCount}/50</Text>
+                        </View>
+
+                        {cameraVisible && <FormMultipleMediaPicker name={"media"} style={{ borderRadius: 10 }} />}
+
+                        <View style={styles.locationSection}>
                             {
-                                loading ? <ActivityIndicator size={33} animating={true} color={colours.primary} /> :
-                                <SubmitButtonIcon
-                                    icon="rocket-launch"
-                                    size={33}
+                                selectedLocation &&
+                                <AppChip
+                                    icon="map-marker"
+                                    title={selectedLocation}
+                                    closable={true}
+                                    onPressClose={removeLocationChip}
                                 />
                             }
                         </View>
+                        <View style={styles.categoriesSection}>
+                            {
+                                postCategories &&
+                                postCategories.map((category, index) => (
+                                    <AppChip
+                                        icon={'pound'}
+                                        key={index}
+                                        title={category}
+                                        closable={true}
+                                        onPressClose={() => handleRemoveCategories(category)}
+                                    />
+                                ))
+                            }
+                        </View>
+
+                        <LocationPickModal
+                            visible={locationmodalVisible}
+                            onRequestClose={() => setLocationModalVisible(!locationmodalVisible)}
+                            modalClose={closeLocationModal}
+                            selectedLocationCallback={selectedLocationCallback}
+                        />
+                        {
+                            user &&
+                            <CategorySelectorModal
+                                title={'Choose feed category'}
+                                visible={categoryModalVisible}
+                                categories={user.skill_categories}
+                                onRequestClose={() => setCategoryModalVisible(!categoryModalVisible)}
+                                modalClose={closeCategoryModal}
+                                getSeletedCategories={selectedCategories}
+                            />
+                        }
                     </View>
-            </View>
-
-            <View style={styles.bottomSection}>
-                <TextInput
-                    style={[styles.textArea, {
-                        height: Math.max(35, height),
-                        maxHeight: 200
-                    }]} 
-                    onChangeText={handleTextChange}
-                    value={text}
-                    multiline={true} 
-                    onContentSizeChange={(event) => {
-                        setHeight(event.nativeEvent.contentSize.height + 10);
-                    }}
-                    placeholder="Type here..."
-                />
-                
-                <View style={styles.wordCount}>
-                    <Text variant="bodySmall">{wordCount}/50</Text>
                 </View>
-
-                {cameraVisible && <FormMultipleImagePicker name={"images"} style={{ borderRadius: 10 }}/>}
-
-                <View style={styles.locationSection}>
-                    {
-                        selectedLocation &&
-                        <AppChip 
-                                icon="map-marker"
-                                title={selectedLocation}
-                                closable={true}
-                                onPressClose={removeLocationChip}
-                            />
-                    }
-                </View>
-                <View style={styles.categoriesSection}>
-                    {
-                        postCategories &&
-                        postCategories.map((category, index) => (
-                            <AppChip
-                                icon={'pound'}
-                                key={index}
-                                title={category}
-                                closable={true}
-                                onPressClose={() => handleRemoveCategories(category)}
-                            />
-                        ))
-                    }
-                </View>
-                
-                <LocationPickModal 
-                    visible={locationmodalVisible}
-                    onRequestClose={() => setLocationModalVisible(!locationmodalVisible)}
-                    modalClose={closeLocationModal}
-                    selectedLocationCallback={selectedLocationCallback}
-                />
-                {
-                    user &&
-                    <CategorySelectorModal 
-                        title={'Choose feed category'}
-                        visible={categoryModalVisible}
-                        categories={user.skill_categories}
-                        onRequestClose={() => setCategoryModalVisible(!categoryModalVisible)}
-                        modalClose={closeCategoryModal}
-                        getSeletedCategories={selectedCategories}
-                    />
-                }
-            </View>
-        </View>
-        </AppForm>
-        <Snackbar
-            visible={snackbarVisible}
-            onDismiss={onDismissSnackBar}
-            duration={3000}
-            action={{
-                label: 'Dismiss',
-                onPress: () => {
-                    onDismissSnackBar();
-                },
-            }}
-        >
-            Yay! Your post has been created!
-        </Snackbar>
-    </Screen>   
-  );
+            </AppForm>
+            <Snackbar
+                visible={snackbarVisible}
+                onDismiss={onDismissSnackBar}
+                duration={3000}
+                action={{
+                    label: 'Dismiss',
+                    onPress: () => {
+                        onDismissSnackBar();
+                    },
+                }}
+            >
+                Yay! Your post has been created!
+            </Snackbar>
+        </Screen>
+    );
 }
 
 const validationSchema = yup.object().shape({
@@ -254,7 +253,7 @@ const validationSchema = yup.object().shape({
 });
 
 const styles = StyleSheet.create({
-    main:{
+    main: {
         flex: 1,
         flexDirection: "column",
     },
@@ -265,29 +264,29 @@ const styles = StyleSheet.create({
         margin: 0,
         fontSize: 5,
     },
-    topSection:{
+    topSection: {
         height: "8%",
         flexDirection: "row",
     },
-    bottomSection:{
+    bottomSection: {
         height: "85%",
         padding: 10,
     },
-    profileImage:{
+    profileImage: {
         width: "30%",
         justifyContent: "center",
         alignItems: "center",
-    },    
-    feedButtons:{
+    },
+    feedButtons: {
         width: "70%",
         flexDirection: "row",
-        justifyContent: 'space-between', 
+        justifyContent: 'space-between',
         alignItems: "center",
         paddingLeft: "5%",
     },
     buttonBox: {
         flexDirection: 'row',
-        flex: 1, 
+        flex: 1,
         width: "100%",
     },
     postBox: {
@@ -296,7 +295,7 @@ const styles = StyleSheet.create({
         paddingRight: "5%",
     },
     textArea: {
-        height: 180, 
+        height: 180,
         padding: 10,
         textAlignVertical: 'top'
     },
@@ -305,13 +304,13 @@ const styles = StyleSheet.create({
         justifyContent: "flex-end",
         paddingRight: 10,
     },
-    locationSection:{
+    locationSection: {
         paddingTop: 20,
         flexDirection: "row",
         justifyContent: "flex-start",
         paddingRight: 10,
     },
-    categoriesSection:{
+    categoriesSection: {
         paddingTop: 20,
         flexDirection: "row",
         justifyContent: "flex-start",

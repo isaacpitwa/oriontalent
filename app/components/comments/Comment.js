@@ -5,19 +5,19 @@ import { Avatar } from 'react-native-paper';
 import useApi from '../../hooks/useApi';
 import commentsApi from '../../api/comments';
 
-function CommentItem({comment_text, authorId, ...otherProps}) {
-    
-    const { data, error, loading, request : getAuthorImage } = useApi(() => commentsApi.getAuthorImage(authorId));
+function CommentItem({ comment_text, authorId, ...otherProps }) {
+
+    const { data, error, loading, request: getAuthorImage } = useApi(() => commentsApi.getAuthorImage(authorId));
 
     useEffect(() => {
         getAuthorImage(authorId);
     }, []);
 
-    return(
+    return (
         <>
             <View style={styles.container}>
                 <View style={styles.author_image} >
-                    <Avatar.Image testID="avatar-image" size={40} source={data.profileImage ? {uri: data.profileImage} : require("../../assets/icon.png")}   />
+                    <Avatar.Image testID="avatar-image" size={40} source={data.profileImage ? { uri: data.profileImage } : require("../../assets/appIcon.png")} />
                 </View>
                 <View style={styles.comment}>
                     <AppText>{comment_text}</AppText>
@@ -40,6 +40,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         width: '100%',
+    },
+    comment: {
+        flex: 1,
     }
 });
 

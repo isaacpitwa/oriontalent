@@ -14,14 +14,14 @@ import Feed from "../components/feed/Feed";
 import colours from "../config/colours";
 import authStorage from "../auth/storage";
 import FeedSkeleton from "../components/feed/FeekSkeleton";
+import UserAvatar from "../components/user/UserAvatar";
 
 const ProfileScreen = ({ navigation }) => {
     const { user } = useAuth();
-    const { data, error, loading, request: getMyposts , errorMessage} = useApi(() => meApi.getMyposts(user.user));
+    const { data, error, loading, request: getMyposts, errorMessage } = useApi(() => meApi.getMyposts(user.user));
     const { isCreator, setCreatorStatus } = useContext(AuthContext);
-    const { lastLogin, fullname, location, skill_categories, user : email } = user;
+    const { lastLogin, fullname, location, skill_categories, user: email } = user;
     const [isSwitchOn, setIsSwitchOn] = useState(user.isCreator);
-
 
     const goToSettings = () => {
         navigation.navigate(routes.SETTINGSSCREEN);
@@ -31,41 +31,41 @@ const ProfileScreen = ({ navigation }) => {
         setIsSwitchOn(!isSwitchOn);
         setCreatorStatus(!isSwitchOn);
         await authStorage.setIsCreator(!isSwitchOn);
-        if(!isSwitchOn){
+        if (!isSwitchOn) {
             getMyposts().catch(error => console.error('Error:', error));
         }
     }
 
     useEffect(() => {
-        if(isCreator && isSwitchOn){
+        if (isCreator && isSwitchOn) {
             getMyposts().catch(error => console.error('Error:', error));
         }
-    },[]);
+    }, []);
 
     const renderPostsHeader = () => (
-        <View key={2} style={{ backgroundColor:colours.backgroundShade ,zIndex: 1 }} >
+        <View key={2} style={{ backgroundColor: colours.backgroundShade, zIndex: 1 }} >
             <Text style={{ fontSize: 20, fontWeight: 'bold', padding: 10 }}>Posts</Text>
         </View>
     );
 
     const renderContent = () => (
-        <View  key={1}>
+        <View key={1}>
             <View style={styles.topRow}>
                 <View style={styles.settings}>
-                    <IconButton 
+                    <IconButton
                         icon="cog-outline"
                         size={20}
                         onPress={goToSettings}
                     />
                 </View>
             </View>
-            
+
             <View style={{
                 flexDirection: "column",
                 justifyContent: "center",
-                alignItems: "center",  
+                alignItems: "center",
             }}>
-                <Avatar.Image size={90} source={{ uri: user.profileImage }} />
+            <UserAvatar size={90}/>
                 <View style={{
                     flexDirection: "column",
                     justifyContent: "center",
@@ -77,12 +77,12 @@ const ProfileScreen = ({ navigation }) => {
                         <Chip mode="outlined"
                             style={{
                                 borderRadius: 30
-                            }} 
+                            }}
                             icon="map-marker">
                             {location}
                         </Chip>
                     </View>
-                    <View style={{ flexDirection : "row", margin: 10}}>
+                    <View style={{ flexDirection: "row", margin: 10 }}>
                         {
                             skill_categories.map((item, index) => (
                                 <View key={item} style={styles.locationChip}>
@@ -99,12 +99,12 @@ const ProfileScreen = ({ navigation }) => {
                     </View>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
                         <Chip mode="filled"
-                                style={{
-                                    borderRadius: 30
-                                }} 
-                                icon="flash">
-                                Orion Streak : 0
-                            </Chip>
+                            style={{
+                                borderRadius: 30
+                            }}
+                            icon="flash">
+                            Orion Streak : 0
+                        </Chip>
                     </View>
                 </View>
             </View>
@@ -117,36 +117,37 @@ const ProfileScreen = ({ navigation }) => {
                 loading && <FeedSkeleton />
             }
             {
-                data.length > 0 && !loading &&
+                !loading && data.length > 0 &&
                 data.map((item, index) => (
-                    <Feed 
+                    <Feed
                         key={item._id}
-                        avatar={item.author.profileImage ? {uri: item.author.profileImage} : require("../assets/icon.png")}
-                        title={item.content} 
+                        avatar={item.author.profileImage ? { uri: item.author.profileImage } : require("../assets/icon.png")}
+                        title={item.content}
                         feed_id={item._id}
                         feedImages={item.image_urls}
+                        feedVideos={item.video_urls}
                         numOfComments={12}
                         numOfLikes={23}
                         author={item.author}
-                        clickOnAuthor={() => {return null}}
+                        clickOnAuthor={() => { return null }}
                     />
                 ))
             }
-            { !loading && data.length == 0 && <Text style={{textAlign: 'center', marginTop: 20}}>No posts yet</Text>}
-            { !loading && error && <Text style={{textAlign: 'center', marginTop: 20}}>{errorMessage}</Text>}
+            {!loading && data.length == 0 && <Text style={{ textAlign: 'center', marginTop: 20 }}>No posts yet</Text>}
+            {!loading && error && <Text style={{ textAlign: 'center', marginTop: 20 }}>{errorMessage}</Text>}
         </View>
     );
 
     return (
         <Screen testID="profile-screen-container" style={styles.container}>
             {isCreator ? (
-                <ScrollView 
+                <ScrollView
                     stickyHeaderIndices={[1]}
                     contentContainerStyle={{ flexGrow: 1 }}
                 >
                     {renderContent()}
-                    {isCreator && renderPostsHeader()}
-                    {isCreator && rendermyFeed()}
+                    {renderPostsHeader()}
+                    {rendermyFeed()}
                 </ScrollView>
             ) : (
                 renderContent()
@@ -159,27 +160,27 @@ const styles = StyleSheet.create({
     container: {
 
     },
-    topRow:{
-        height: "5%",
-        flexDirection:"row-reverse",
+    topRow: {
+        // height: "5%",
+        flexDirection: "row-reverse",
         justifyContent: "space-between",
         alignItems: "center",
     },
-    toggleSwitch:{
-        flexDirection:"row",
-        flexDirection:"row-reverse",
+    toggleSwitch: {
+        flexDirection: "row",
+        flexDirection: "row-reverse",
         alignItems: "center",
     },
     infoSection: {
-        marginTop:10,
+        marginTop: 10,
         flexDirection: "column",
     },
     profileSection: {
         flexDirection: "row",
-        height:"20%",
+        height: "20%",
     },
-    name:{
-        margin : 4,
+    name: {
+        margin: 4,
     },
     leftSection: {
         flex: 1,
@@ -187,7 +188,7 @@ const styles = StyleSheet.create({
         padding: 10,
     },
     label: {
-        borderRadius:30,
+        borderRadius: 30,
         marginLeft: 10,
         marginRight: 10,
     },
@@ -195,14 +196,14 @@ const styles = StyleSheet.create({
         flexDirection: "row"
     },
     settings: {
-        flexDirection:"row",
+        flexDirection: "row",
     },
-    mediaSection:{
+    mediaSection: {
         flex: 1,
-        flexDirection:"column"
+        flexDirection: "column"
 
     },
-    locationChip:{
+    locationChip: {
         margin: 2,
     },
     content: {

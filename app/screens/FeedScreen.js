@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { FlatList, Dimensions, StyleSheet, Button, Text, View } from 'react-native'
 import Screen from '../components/Screen'
 import Feed from '../components/feed/Feed'
@@ -12,6 +12,7 @@ function FeedScreen({ navigation }) {
     const { user } = useAuth();
     const { data, error, loading, request: getFeeds } = useApi(feedApi.getFeeds);
     const [refreshing, setRefreshing] = useState(false);
+    const [viewableFeed, setViewableFeed] = useState([]);
 
     const refresh = () => {
         setRefreshing(true);
@@ -25,7 +26,12 @@ function FeedScreen({ navigation }) {
     const clickAuthor = (author) => {
         navigation.navigate(routes.PROFILEVISIT, { data: author })
     }
-
+    const onViewableItemsChanged = ({ viewableItems, changed }) => {
+        setViewableFeed(viewableItems.map(({ item }) => item._id));
+    }
+    const viewabilityConfigCallbackPairs = useRef([
+        { onViewableItemsChanged },
+    ]);
     return (
         <>
             <Screen testID='feed-screen'>
@@ -37,15 +43,21 @@ function FeedScreen({ navigation }) {
                         title={item.content}
                         feed_id={item._id}
                         feedImages={item.image_urls}
+                        feedVideos={item.video_urls}
                         numOfComments={12}
                         numOfLikes={23}
                         author={item.author}
                         clickOnAuthor={() => clickAuthor(item.author)}
+                        isViewable={viewableFeed.includes(item._id)}
                     />
                     }
 
                     onRefresh={refresh}
                     refreshing={refreshing}
+                    viewabilityConfigCallbackPairs={
+                        viewabilityConfigCallbackPairs.current
+                    }
+
                 />}
                 {
                     loading && <FeedSkeleton count={2} />

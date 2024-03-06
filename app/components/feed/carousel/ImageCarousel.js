@@ -1,18 +1,18 @@
 import { useState, useRef, useCallback } from 'react';
 
-import { 
-  View, 
+import {
+  View,
   Image,
   FlatList,
   Dimensions,
   StyleSheet
 } from 'react-native';
-import CouraselImage from './couraselImage';
+import CouraselImage from './CarouselImage';
 
 const { width } = Dimensions.get('window');
 
 const ImageCarousel = ({ images }) => {
- 
+
   const [activeIndex, setActiveIndex] = useState(0);
 
   const flatlistRef = useRef();
@@ -21,24 +21,24 @@ const ImageCarousel = ({ images }) => {
     const contentOffset = event.nativeEvent.contentOffset;
     const currentIndex = Math.round(contentOffset.x / width);
     setActiveIndex(currentIndex);
-}, []);
+  }, []);
 
-const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
+  const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
     if (viewableItems.length > 0) {
       setActiveIndex(viewableItems[0].index);
     }
-}, []);
+  }, []);
 
   return (
     <View>
-      
+
       <FlatList
         ref={flatlistRef}
         data={images}
-        renderItem={({item}) => (
-          <CouraselImage 
+        renderItem={({ item }) => (
+          <CouraselImage
             uri={item}
-          />  
+          />
         )}
         horizontal
         pagingEnabled
@@ -46,22 +46,22 @@ const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
         onViewableItemsChanged={handleOnViewableItemsChanged}
         viewabilityConfig={{
           itemVisiblePercentThreshold: 50  // adjust as needed
-        }}    
+        }}
         showsHorizontalScrollIndicator={false}
         snapToAlignment="center"
-        style={styles.container}  
-    />
+        style={styles.container}
+      />
 
-      <View style={{flexDirection: 'row', justifyContent: 'center',marginTop: 4}}>
+      <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 4 }}>
         {images.map((image, index) => (
-          <View 
+          <View
             key={index}
             style={{
               width: 10,
               height: 10,
               borderRadius: 5,
               margin: 1,
-              backgroundColor: activeIndex === index ? '#aaa' : '#ccc' 
+              backgroundColor: activeIndex === index ? '#aaa' : '#ccc'
             }}
           />
         ))}
@@ -72,14 +72,14 @@ const handleOnViewableItemsChanged = useCallback(({ viewableItems }) => {
 }
 
 const styles = StyleSheet.create({
-    container: {
-        height: 400,
-        overflow: 'hidden',
-    },
-    image: {
-        width,
-        height: 400,
-    }
+  container: {
+    height: 400,
+    overflow: 'hidden',
+  },
+  image: {
+    width,
+    height: 400,
+  }
 
 });
 
