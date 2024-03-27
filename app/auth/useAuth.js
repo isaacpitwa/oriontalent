@@ -20,10 +20,9 @@ const useAuth = () => {
 
     const updateUser = (user) => {
         setUser(user);
-        authStorage.storeToken(user.token);
     }
 
-    return { user, setUser, logIn, logOut  };
+    return { user, setUser, logIn, logOut, updateUser };
 };
 
 export default useAuth;
