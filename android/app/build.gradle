@@ -81,7 +81,7 @@ android {
 
     compileSdkVersion rootProject.ext.compileSdkVersion
 
-    namespace "com.oriondev"
+    namespace 'com.orion.ecosystem'
     defaultConfig {
         applicationId 'com.orion.ecosystem'
         minSdkVersion rootProject.ext.minSdkVersion
