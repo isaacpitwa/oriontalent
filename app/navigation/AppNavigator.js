@@ -9,6 +9,7 @@ import NotificationsScreen from "../screens/Notifications";
 
 import useNotifications from "../hooks/useNotifications";
 import colours from "../config/colours";
+import LeaderBoard from "../screens/LeaderBoard";
 
 const Tab = createBottomTabNavigator();
 const AppNavigator = () => {
@@ -24,6 +25,25 @@ const AppNavigator = () => {
                     headerShown: false,
                     tabBarIcon: ({ size, color }) => (
                         <MaterialCommunityIcons name="rss" size={size} color={color} />
+                    ),
+                    tabBarButton: (props) => (
+                        <TouchableOpacity
+                            {...props}
+                            onPress={() => {
+                                props.onPress();
+                            }}
+                        />
+                    ),
+                
+                }}
+            />
+            <Tab.Screen
+                name="Leaderboard"
+                component={LeaderBoard}
+                options={{
+                    headerShown: false,
+                    tabBarIcon: ({ size, color }) => (
+                        <MaterialCommunityIcons name="lightning-bolt" size={size} color={color} />
                     ),
                     tabBarButton: (props) => (
                         <TouchableOpacity
