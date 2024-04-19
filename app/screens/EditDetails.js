@@ -19,7 +19,7 @@ function EditDetails({ navigation }) {
         if (!result.ok) return alert("Could not update user ");
         user.fullname = values.fullname;
         user.location = values.location;
-        updateUser(user);
+        updateUser(user,result.data.token);
         if (result.ok) return alert("Update successful ");
 
     }

@@ -22,12 +22,17 @@ const updateProfile = (user) => {
 };
 const updateProfileImage = (user) => {
   const token = authStorage.getToken();
+  const data = new FormData();
+  data.append("image", {
+    name: `profile_image_${user.email}`,
+    type: 'image/jpeg',
+    uri: user.image
+  });
   const headers = {
+    'Content-Type': 'multipart/form-data',
     "x-auth-token": token,
-  };
-  const data = {
-    user: user,
-  };
+  }
+
   return apiClient.put("/api/me/updateProfile", data, { headers });
 };
 

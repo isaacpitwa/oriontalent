@@ -18,8 +18,9 @@ const useAuth = () => {
         authStorage.removeToken();
     };
 
-    const updateUser = (user) => {
+    const updateUser = (user,token="") => {
         setUser(user);
+        authStorage.storeToken(token);
     }
 
     return { user, setUser, logIn, logOut, updateUser };

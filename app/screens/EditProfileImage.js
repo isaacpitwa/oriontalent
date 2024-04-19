@@ -18,7 +18,7 @@ function EditProfileImage({ navigation }) {
         if (!result.ok) return alert("Could not update user ");
         console.log(result)
         user.profileImage = result.data.data.profileImage;
-        updateUser(user);
+        updateUser(user,result.data.token); 
         if (result.ok) return alert("Update successful ");
     }
 
