@@ -95,7 +95,6 @@ const AppNavigator = () => {
                             }}
                         />
                     ),
-                    unmountOnBlur: true
                 }}
                 
             />
