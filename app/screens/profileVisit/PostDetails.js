@@ -12,6 +12,7 @@ function PostDetails({route }) {
                     title={post.content}
                     feed_id={post._id}
                     feedImages={post.image_urls}
+                    feedVideos={post.video_urls}
                     numOfComments={12}
                     numOfLikes={23}
                     author={author}
