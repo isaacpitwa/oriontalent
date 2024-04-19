@@ -58,7 +58,7 @@ function ImageInput({imageUri, onChangeImage, style}){
 const styles = StyleSheet.create({
     container: {
         alignItems: 'center',
-        backgroundColor:colours.light,
+        backgroundColor:'#E1E9EE',
         borderRadius: 10,
         justifyContent: 'center',
         overflow: 'hidden',

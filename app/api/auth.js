@@ -4,11 +4,13 @@ import apiClient from "./client";
 const signin = ({email, password}) => apiClient.post("/api/auth/signin", { email, password });
 
 const signup = (profileData) => {
+  console.log("Values Gotten: ", profileData)
     const data = new FormData();
     data.append("email", profileData.email);
     data.append("password", profileData.password);
     data.append("location", profileData.location);
     data.append("fullname", profileData.fullname);
+    data.append("username", profileData.username);
     data.append("image", {
         name: `profile_image_${profileData.email}`,
         type: 'image/jpeg',

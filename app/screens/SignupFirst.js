@@ -51,7 +51,10 @@ function SignupFirst({ navigation }) {
     let { email } = values;
     const result = await authApi.signup(values);
     console.log(result);
-    if (!result.ok) alert("Could not register the user");
+    if (!result.ok) {
+      const message = result.data.details ? result.data.details[0].message : result.data.error ? result.data.error : 'Registration unsuccessful. Please try again.'
+      alert(message);
+    };
 
     if (result.ok) {
       navigation.navigate(routes.SIGNUPSECOND, { data: email });
@@ -59,7 +62,7 @@ function SignupFirst({ navigation }) {
     setDisabled(false);
   };
 
-  
+
 
   return (
     <Screen>

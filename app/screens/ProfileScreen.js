@@ -22,6 +22,7 @@ const ProfileScreen = ({ navigation }) => {
     const { isCreator, setCreatorStatus } = useContext(AuthContext);
     const { lastLogin, fullname, location, skill_categories, user: email } = user;
     const [isSwitchOn, setIsSwitchOn] = useState(user.isCreator);
+    
 
     const goToSettings = () => {
         navigation.navigate(routes.SETTINGSSCREEN);

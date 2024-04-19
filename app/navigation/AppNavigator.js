@@ -37,7 +37,7 @@ const AppNavigator = () => {
                 
                 }}
             />
-            <Tab.Screen
+            {/* <Tab.Screen
                 name="Leaderboard"
                 component={LeaderBoard}
                 options={{
@@ -55,7 +55,7 @@ const AppNavigator = () => {
                     ),
                 
                 }}
-            />
+            /> */}
             {
                 isCreator &&
                 <Tab.Screen
@@ -95,8 +95,9 @@ const AppNavigator = () => {
                             }}
                         />
                     ),
-                
+                    unmountOnBlur: true
                 }}
+                
             />
             <Tab.Screen
                 name="Notifications"
