@@ -19,7 +19,7 @@ const AppNavigator = () => {
     return (
         <Tab.Navigator
         screenOptions={({ route }) => ({
-          tabBarInactiveTintColor: "#494F55",
+          tabBarInactiveTintColor: "#484d6c",
           tabBarActiveTintColor: "#1492FC"
         })}>
             <Tab.Screen
@@ -41,7 +41,7 @@ const AppNavigator = () => {
                 
                 }}
             />
-            {/* <Tab.Screen
+            <Tab.Screen
                 name="Leaderboard"
                 component={LeaderBoard}
                 options={{
@@ -57,9 +57,9 @@ const AppNavigator = () => {
                             }}
                         />
                     ),
-                
+                    unmountOnBlur: true
                 }}
-            /> */}
+            />
             {
                 isCreator &&
                 <Tab.Screen

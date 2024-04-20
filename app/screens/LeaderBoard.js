@@ -5,6 +5,7 @@ import useAuth from '../auth/useAuth';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { Entypo } from '@expo/vector-icons';
 import { Divider } from 'react-native-paper';
+import AppText from '../components/AppText';
 
 const LeaderBoard = () => {
     const { user } = useAuth();
@@ -28,18 +29,14 @@ const LeaderBoard = () => {
                     }}>
                         <Entypo name="star" size={16} color="#7338D4" style={{
                             position: 'absolute',
-                            top: 16,
-                            left: -26
+                            top: 8,
+                            left: -20
                         }} />
+                     
                         <Entypo name="star" size={16} color="#7338D4" style={{
                             marginBottom: 5,
-                            top: 2,
-                            left: 5
-                        }} />
-                        <Entypo name="star" size={16} color="#7338D4" style={{
-                            marginBottom: 5,
-                            top: 16,
-                            left: 24
+                            top: 8,
+                            left: 20
                         }} />
 
                     </View>
@@ -48,8 +45,8 @@ const LeaderBoard = () => {
                         uri={`https://randomuser.me/api/portraits/men/2.jpg`}
                         size={50}
                     />
-                    <Text style={styles.leaderText}>Thomas Duw</Text>
-                    <Text style={styles.leaderPoints}>3350 Points</Text>
+                    <AppText style={styles.leaderText}>Thomas Duw</AppText>
+                    <AppText style={styles.leaderPoints}>3350 Points</AppText>
                 </View>
                 <View style={styles.leaderContainer}>
                     <FontAwesome5 name="crown" size={24} color="#D8AC69" style={{
@@ -60,8 +57,8 @@ const LeaderBoard = () => {
                         uri={`https://randomuser.me/api/portraits/men/1.jpg`}
                         size={90}
                     />
-                    <Text style={styles.leaderText}>Mike Grah</Text>
-                    <Text style={styles.leaderPoints}>3450 Points</Text>
+                    <AppText style={styles.leaderText}>Mike Grah</AppText>
+                    <AppText style={styles.leaderPoints}>3450 Points</AppText>
                 </View>
                 <View style={styles.leaderContainer}>
                     <View style={{
@@ -89,8 +86,8 @@ const LeaderBoard = () => {
                         uri={`https://randomuser.me/api/portraits/women/3.jpg`}
                         size={50}
                     />
-                    <Text style={styles.leaderText}>Julia Walkers</Text>
-                    <Text style={styles.leaderPoints}>2920 Points</Text>
+                    <AppText style={styles.leaderText}>Julia Walkers</AppText>
+                    <AppText style={styles.leaderPoints}>2920 Points</AppText>
                 </View>
             </View>
             <FlatList
@@ -125,11 +122,11 @@ const LeaderBoard = () => {
                             <View style={{
                                 marginLeft: 8
                             }}>
-                                <Text style={styles.leaderText}>{item.name}</Text>
-                                <Text style={styles.usernameText}>@{item.username}</Text>
+                                <AppText style={styles.leaderText}>{item.name}</AppText>
+                                <AppText style={styles.usernameText}>@{item.username}</AppText>
                             </View>
                         </View>
-                        <Text style={styles.leaderPoints}>{item.points} Points</Text>
+                        <AppText style={styles.leaderPoints}>{item.points} Points</AppText>
                     </View>
                 )}
                 ItemSeparatorComponent={() => (<Divider
@@ -185,7 +182,6 @@ const styles = StyleSheet.create({
     usernameText: {
         fontSize: 14,
         color: '#A9A9A9',
-        marginTop: 4,
     }
 });
 
