@@ -94,7 +94,7 @@ function SignupFirst({ navigation }) {
             textContentType="name"
           />
           <UsernameForm
-            autoCapitalize="words"
+            autoCapitalize="none"
             autoCorrect={false}
             icon="account"
             keyboardType="default"

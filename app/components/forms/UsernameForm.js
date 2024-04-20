@@ -69,6 +69,9 @@ const styles = StyleSheet.create({
   viewStyle: {
     marginHorizontal: 10,
     flexDirection: "row",
+    position:"absolute",
+    right:0,
+    top:18
   },
   icon: {
     margin: 5,
