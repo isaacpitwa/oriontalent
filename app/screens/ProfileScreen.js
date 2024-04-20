@@ -33,6 +33,8 @@ const ProfileScreen = ({ navigation }) => {
         setIsSwitchOn(!isSwitchOn);
         setCreatorStatus(!isSwitchOn);
         await authStorage.setIsCreator(!isSwitchOn);
+        // Update User to become Creator on Backend
+        await meApi.toogleIsCreator();
         if (!isSwitchOn) {
             getMyposts().catch(error => console.error('Error:', error));
         }

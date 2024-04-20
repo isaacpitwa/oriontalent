@@ -17,7 +17,7 @@ function SubmitButton({ title, disabled }) {
 
     return (
         <>
-            {loading ? (
+            {isSubmitting ? (
                 <ActivityIndicator   size={33} animating={true} color={colours.primary}/>
             ) : (
                 <Button testID="submit-button" title={title} onPress={handlePress} disabled={disabled || isSubmitting} />

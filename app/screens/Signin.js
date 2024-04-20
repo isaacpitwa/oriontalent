@@ -15,7 +15,10 @@ function Signin({ navigation }) {
     const auth = useAuth();
     const handleSubmit = async (values) => {
         const result = await authApi.signin(values);
-        if (!result.ok) return alert("Could not log in the user");
+        if (!result.ok) {
+            const message = result.data.details ? result.data.details[0].message : result.data.error ? result.data.error : 'Login unsuccessful. Please try again.'
+            return alert(message)
+        };
         auth.logIn(result.data);
     }
 
