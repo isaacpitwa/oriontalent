@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { StyleSheet, View, KeyboardAvoidingView, Platform } from "react-native";
+import { StyleSheet, View, KeyboardAvoidingView, Platform, Pressable } from "react-native";
 import FormSingleImagePicker from "../components/forms/FormSingleImagePicker";
 import * as yup from "yup";
 import Screen from "../components/Screen";
@@ -62,7 +62,9 @@ function SignupFirst({ navigation }) {
     setDisabled(false);
   };
 
-
+  const onSignInPressed = () => {
+    navigation.navigate(routes.SIGNIN);
+  }
 
   return (
     <Screen>
@@ -137,6 +139,12 @@ function SignupFirst({ navigation }) {
             <SubmitButton title="Next" disabled={disabled} />
           </View>
         </AppForm>
+        <View style={styles.bottomSection}>
+          <AppText style={styles.bottomText}>Already have an account?</AppText>
+          <Pressable onPress={onSignInPressed}>
+            <AppText style={styles.bottomAction}>Log in</AppText>
+          </Pressable>
+        </View>
       </KeyboardAvoidingView>
     </Screen>
   );
@@ -195,6 +203,25 @@ const styles = StyleSheet.create({
     backgroundColor: defaultStyles.colours.light,
     borderWidth: 0,
   },
+  bottomSection: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    width: "100%",
+    position: "absolute",
+    bottom: 24
+  },
+  bottomText:
+  {
+    paddingRight: 5,
+    fontSize: 16,
+    color: 'gray'
+  },
+  bottomAction: {
+    paddingRight: 5,
+    fontSize: 16,
+    fontWeight: "600",
+  }
 });
 
 export default SignupFirst;

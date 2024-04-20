@@ -8,6 +8,7 @@ import SubmitButton from "../components/forms/SubmitButton";
 
 import recovery from "../api/passwordRecovery"
 import routes from "../navigation/routes";
+import { Button } from "react-native-paper";
 
 function RequestRecoveryDigits ({navigation}) {
     
@@ -49,8 +50,17 @@ function RequestRecoveryDigits ({navigation}) {
                 />
                 <View style={styles.submit}>
                     <SubmitButton title="Request recovery digits"/>
+                    <Button
+                     icon={"arrow-left"}
+                     onPress={() => navigation.navigate(routes.SIGNIN)}
+                     textColor="black"
+                     style={{
+                            backgroundColor: "transparent",
+                            marginTop: 10
+                     }}>Back to sign in</Button>
                 </View>
-            </AppForm>   
+                
+            </AppForm>
         </Screen>
     )
 }
