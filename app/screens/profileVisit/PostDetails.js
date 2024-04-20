@@ -3,7 +3,7 @@ import { View, ScrollView } from 'react-native';
 import Screen from '../../components/Screen';
 import Feed from '../../components/feed/Feed';
 
-function PostDetails({route }) {
+function PostDetails({ route }) {
     const { post, author } = route.params.data;
     return (
         <Screen testID="Post-details-screen">
@@ -17,6 +17,9 @@ function PostDetails({route }) {
                     numOfLikes={23}
                     author={author}
                     isProfile={true}
+                    location={post.location}
+                    likes={post.likes}
+                    createdAt={post.createdAt}
                 />
             </ScrollView>
         </Screen>

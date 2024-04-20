@@ -78,7 +78,9 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                     fontSize: 14,
                     color: 'gray',
                     fontWeight: '400'
-                }}>{moment(createdAt).fromNow()}</AppText>
+                }}>{moment().diff(moment(createdAt), 'days') > 7
+                    ? moment(createdAt).format('DD/MMM/YYYY')
+                    : moment(createdAt).fromNow()}</AppText>
             </View>
 
             {/* 
@@ -121,7 +123,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                             gap: 4,
                         }}>
                             <AppText style={styles.counts}>{likes.length}</AppText>
-                            <AppText style={{ fontSize: 14, color: 'gray',fontWeight:'400' }}>Stars</AppText>
+                            <AppText style={{ fontSize: 14, color: 'gray', fontWeight: '400' }}>Stars</AppText>
                         </View>
                         <View style={{
                             display: 'flex',
@@ -130,7 +132,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                             gap: 4
                         }}>
                             <AppText style={styles.counts}>{likes.length}</AppText>
-                            <AppText style={{ fontSize: 14, color: 'gray',fontWeight:'400'  }}>Comments</AppText>
+                            <AppText style={{ fontSize: 14, color: 'gray', fontWeight: '400' }}>Comments</AppText>
                         </View>
 
                     </View>

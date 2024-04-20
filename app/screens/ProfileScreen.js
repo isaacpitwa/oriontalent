@@ -134,6 +134,9 @@ const ProfileScreen = ({ navigation }) => {
                         numOfLikes={23}
                         author={item.author}
                         clickOnAuthor={() => { return null }}
+                        location={item.location}
+                        likes={item.likes}
+                        createdAt={item.createdAt}
                     />
                 ))
             }
