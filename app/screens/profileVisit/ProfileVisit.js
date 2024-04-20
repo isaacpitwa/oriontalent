@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, FlatList } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Dimensions, ScrollView } from 'react-native';
 import { Avatar, Chip, Button, ActivityIndicator } from 'react-native-paper'
 import CategoryItem from "../../components/CategoryItem";
 import followLabel from '../../util/follows';
@@ -15,6 +15,8 @@ import routes from '../../navigation/routes';
 
 import colours from '../../config/colours';
 
+const { width } = Dimensions.get('window');
+
 function ProfileVisit({ route, navigation }) {
     const { data } = route.params; //Following
     const { user } = useAuth(); //Follower
@@ -22,7 +24,7 @@ function ProfileVisit({ route, navigation }) {
     const { isFollowing } = followStatus;
 
     const [isFollowed, setIsFollowed] = useState(isFollowing);
-    const { data: posts, error, loading,errorMessage, request: getUserPosts } = useApi(() => feedsApi.getUserPosts(data.email));
+    const { data: posts, error, loading, errorMessage, request: getUserPosts } = useApi(() => feedsApi.getUserPosts(data.email));
 
 
     const handleFollowPress = async () => {
@@ -43,14 +45,16 @@ function ProfileVisit({ route, navigation }) {
         getUserPosts(data.email);
     }, [isFollowing]);
 
-    const clickPost = (post) =>{
-        navigation.navigate(routes.POSTDETAILS_PROFILEVISIT, {data :{author:data,post}})
+    const clickPost = (post) => {
+        navigation.navigate(routes.POSTDETAILS_PROFILEVISIT, { data: { author: data, post } })
     }
 
     return (
         <Screen testID="profile-visit-container" style={styles.container}>
-            <View style={styles.firstSection} >
-                <Avatar.Image testID="profile-visit-avatar"  size={90} source={{ uri: data.profileImage }} />
+            <ScrollView
+                stickyHeaderIndices={[7]}
+                contentContainerStyle={{ flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }} >
+                <Avatar.Image testID="profile-visit-avatar" size={90} source={{ uri: data.profileImage }} />
                 <View style={styles.details}>
                     <Text style={styles.name}>{data.fullname}</Text>
                 </View>
@@ -95,7 +99,18 @@ function ProfileVisit({ route, navigation }) {
                 }
 
                 {
-                    loading && <ActivityIndicator animating={true} color={colours.primaryColour} />
+                    loading && <View
+                        style={{
+                            display: 'flex',
+                            flexDirection: 'row',
+                            flexWrap: 'wrap',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            marginTop: 10,
+                            marginBottom: 10,
+                        }}>
+                        {[1, 2, 3, 4, 5, 6].map(() => <View style={styles.skeleton} />)}
+                    </View>
                 }
                 {
                     error && <Text style={styles.error}>{errorMessage}</Text>
@@ -105,16 +120,16 @@ function ProfileVisit({ route, navigation }) {
                     <FlatList
                         data={posts}
                         numColumns={3}
-                        renderItem={({ item }) => <Post feed={item} postsCount={posts.length} onPress={()=>{clickPost(item)}} />}
+                        renderItem={({ item }) => <Post feed={item} postsCount={posts.length} onPress={() => { clickPost(item) }} />}
                         style={styles.postsList}
-                        
+                        keyExtractor={(item) => item._id}
                     />
                 }
                 {
                     !loading && posts && posts.length == 0 && <Text>No posts to show</Text>
                 }
 
-            </View>
+            </ScrollView>
         </Screen>
     )
 }
@@ -149,18 +164,24 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         margin: 8,
-        marginBottom:4,
-        marginTop:4
+        marginBottom: 4,
+        marginTop: 4
     },
     postsList: {
         marginTop: 10,
         marginBottom: 10,
     },
-    error:{
+    error: {
         color: colours.danger,
         fontSize: 15,
         textAlign: "center",
-    }
+    },
+    skeleton: {
+        height: 140,
+        width: '32%',
+        backgroundColor: '#E1E9EE',
+        margin: 2,
+    },
 })
 
 
