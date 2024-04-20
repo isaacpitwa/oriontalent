@@ -30,14 +30,14 @@ const LeaderBoard = () => {
                     }}>
                         <Entypo name="star" size={16} color="#7338D4" style={{
                             position: 'absolute',
-                            top: 8,
-                            left: -20
+                            top: 5,
+                            left: -16
                         }} />
                      
                         <Entypo name="star" size={16} color="#7338D4" style={{
                             marginBottom: 5,
-                            top: 8,
-                            left: 20
+                            top: 5,
+                            left: 16
                         }} />
 
                     </View>
