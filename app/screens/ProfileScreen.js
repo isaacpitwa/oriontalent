@@ -22,7 +22,7 @@ const ProfileScreen = ({ navigation }) => {
     const { data, error, loading, request: getMyposts, errorMessage } = useApi(() => meApi.getMyposts(user.user));
     const { isCreator, setCreatorStatus } = useContext(AuthContext);
     const { lastLogin, fullname, location, skill_categories, user: email } = user;
-    const [isSwitchOn, setIsSwitchOn] = useState(user.isCreator);
+    const [isSwitchOn, setIsSwitchOn] = useState(isCreator);
     const isfocused = useIsFocused()
 
     const goToSettings = () => {
