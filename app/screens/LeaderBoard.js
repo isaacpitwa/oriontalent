@@ -6,6 +6,7 @@ import { FontAwesome5 } from '@expo/vector-icons';
 import { Entypo } from '@expo/vector-icons';
 import { Divider } from 'react-native-paper';
 import AppText from '../components/AppText';
+import TruncatedText from '../components/TruncatedText';
 
 const LeaderBoard = () => {
     const { user } = useAuth();
@@ -45,7 +46,7 @@ const LeaderBoard = () => {
                         uri={`https://randomuser.me/api/portraits/men/2.jpg`}
                         size={50}
                     />
-                    <AppText style={styles.leaderText}>Thomas Duw</AppText>
+                    <TruncatedText style={styles.leaderText} text={'Thomas Duw'}/>
                     <AppText style={styles.leaderPoints}>3350 Points</AppText>
                 </View>
                 <View style={styles.leaderContainer}>
@@ -57,7 +58,7 @@ const LeaderBoard = () => {
                         uri={`https://randomuser.me/api/portraits/men/1.jpg`}
                         size={90}
                     />
-                    <AppText style={styles.leaderText}>Mike Grah</AppText>
+                    <TruncatedText style={styles.leaderText} text={'Mike Grah'}/>
                     <AppText style={styles.leaderPoints}>3450 Points</AppText>
                 </View>
                 <View style={styles.leaderContainer}>
@@ -86,7 +87,7 @@ const LeaderBoard = () => {
                         uri={`https://randomuser.me/api/portraits/women/3.jpg`}
                         size={50}
                     />
-                    <AppText style={styles.leaderText}>Julia Walkers</AppText>
+                    <TruncatedText style={styles.leaderText} text={'Julia Walkers'}/>
                     <AppText style={styles.leaderPoints}>2920 Points</AppText>
                 </View>
             </View>
@@ -103,11 +104,11 @@ const LeaderBoard = () => {
                     { name: 'Olivia Martinez', username: 'oliviamartinez', points: 1400, uri: `https://randomuser.me/api/portraits/women/${Math.floor(Math.random() * 100)}.jpg` },
                     { name: 'James Anderson', username: 'jamesanderson', points: 1200, uri: `https://randomuser.me/api/portraits/men/${Math.floor(Math.random() * 100)}.jpg` },
                     { name: 'Sophia Taylor', username: 'sophiataylor', points: 1000, uri: `https://randomuser.me/api/portraits/women/${Math.floor(Math.random() * 100)}.jpg` },
-                ]}
+                ].slice(3)}
                 keyExtractor={(item) => item.username}
                 renderItem={({ item, index }) => (
                     <View style={styles.userContainer}>
-                        <Text>{index + 1}</Text>
+                        <Text>{index + 4}</Text>
                         <View style={{
                             flexDirection: 'row',
                             alignItems: 'center',
