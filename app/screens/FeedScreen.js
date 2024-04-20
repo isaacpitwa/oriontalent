@@ -32,6 +32,7 @@ function FeedScreen({ navigation }) {
     const viewabilityConfigCallbackPairs = useRef([
         { onViewableItemsChanged },
     ]);
+
     return (
         <>
             <Screen testID='feed-screen'>
@@ -49,6 +50,9 @@ function FeedScreen({ navigation }) {
                         author={item.author}
                         clickOnAuthor={() => clickAuthor(item.author)}
                         isViewable={viewableFeed.includes(item._id)}
+                        location={item.location}
+                        likes={item.likes}
+                        createdAt={item.createdAt}
                     />
                     }
 

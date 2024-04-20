@@ -17,7 +17,11 @@ const AppNavigator = () => {
     const { notificationReceived, isCreator, resetNotification } = useNotifications();
     console.log("AppNavigator: notificationReceived", notificationReceived);
     return (
-        <Tab.Navigator>
+        <Tab.Navigator
+        screenOptions={({ route }) => ({
+          tabBarInactiveTintColor: "#494F55",
+          tabBarActiveTintColor: "#1492FC"
+        })}>
             <Tab.Screen
                 name="Feed"
                 component={ProfileVisitNavigator}

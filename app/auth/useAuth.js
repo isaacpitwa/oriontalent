@@ -10,6 +10,7 @@ const useAuth = () => {
     const logIn = (authToken) => {
         const user = jwtDecode(authToken);
         setUser(user);
+        console.log("User decoded on Login: ", user);
         authStorage.storeToken(authToken);
     };
 

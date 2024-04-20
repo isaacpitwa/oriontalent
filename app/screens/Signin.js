@@ -1,5 +1,5 @@
 import React from "react";
-import { Image, StyleSheet , View, Text, KeyboardAvoidingView, Platform } from 'react-native'
+import { Image, StyleSheet, View, Text, KeyboardAvoidingView, Platform, Pressable } from 'react-native'
 import * as yup from 'yup';
 
 import AppForm from "../components/forms/AppForm";
@@ -11,16 +11,22 @@ import routes from "../navigation/routes";
 import useAuth from "../auth/useAuth";
 import authApi from "../api/auth";
 
-function Signin ({navigation}) {
+function Signin({ navigation }) {
     const auth = useAuth();
     const handleSubmit = async (values) => {
         const result = await authApi.signin(values);
-        if(!result.ok) return alert("Could not log in the user");
+        if (!result.ok) {
+            const message = result.data.details ? result.data.details[0].message : result.data.error ? result.data.error : 'Login unsuccessful. Please try again.'
+            return alert(message)
+        };
         auth.logIn(result.data);
     }
 
+    const onSignUpPressed = () => {
+        navigation.navigate(routes.SIGNUP)
+    }
     return (
-        <KeyboardAvoidingView 
+        <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             style={styles.container}>
 
@@ -28,49 +34,55 @@ function Signin ({navigation}) {
                 testID="form"
                 style={styles.form}
             >
-            <View style={styles.logoContainer}>
-                <Image  testID="logo" style={styles.logo} source={require('../assets/orion_emptybg.png')}/>
+                <View style={styles.logoContainer}>
+                    <Image testID="logo" style={styles.logo} source={require('../assets/orion_emptybg.png')} />
+                </View>
+                <AppForm
+                    initialValues={{
+                        email: "",
+                        password: ""
+                    }}
+                    onSubmit={handleSubmit}
+                    validationSchema={validationSchema}
+                >
+                    <View style={styles.banner}>
+                        <AppText>Sign in to Orion.</AppText>
+                    </View>
+                    <AppFormField
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        icon="at"
+                        keyboardType="email-address"
+                        placeholder="Email address"
+                        name="email"
+                        width="90%"
+                        textContentType="name"
+                    />
+                    <AppFormField
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        icon="lock"
+                        placeholder="Password"
+                        textContentType="password"
+                        secureTextEntry
+                        width="90%"
+                        name="password"
+                    />
+                    <View style={styles.submit}>
+                        <SubmitButton title="Sign in" />
+                    </View>
+                    <View style={styles.passRec}>
+                        <Text style={styles.passRecText} onPress={() => navigation.navigate(routes.REQUESTRECOVERYDIGITS)}>Forgot password?</Text>
+                    </View>
+                </AppForm>
+
             </View>
-            <AppForm 
-                initialValues={{
-                    email: "",
-                    password: ""
-                }}
-                onSubmit={handleSubmit}
-                validationSchema={validationSchema}
-            >
-                <View style={styles.banner}>
-                    <AppText>Sign in to Orion.</AppText>
-                </View>
-                <AppFormField 
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    icon="at"
-                    keyboardType="email-address"
-                    placeholder="Email address"
-                    name="email"
-                    width="90%"
-                    textContentType="name"
-                />
-                <AppFormField
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    icon="lock"
-                    placeholder="Password"
-                    textContentType="password"
-                    secureTextEntry
-                    width="90%"
-                    name="password"
-                />
-                <View style={styles.submit}>
-                    <SubmitButton title="Sign in" />
-                </View>
-                <View style={styles.passRec}>
-                    <Text style={styles.passRecText} onPress={() => navigation.navigate(routes.REQUESTRECOVERYDIGITS)}>Forgot password?</Text>
-                </View>
-            </AppForm>
+            <View style={styles.bottomSection}>
+                <AppText style={styles.bottomText}>Don't have account?</AppText>
+                <Pressable onPress={onSignUpPressed}>
+                    <AppText style={styles.bottomAction}>Sign up</AppText>
+                </Pressable>
             </View>
-            
         </KeyboardAvoidingView>
     )
 }
@@ -86,7 +98,7 @@ const validationSchema = yup.object().shape({
 });
 
 const styles = StyleSheet.create({
-    container : {
+    container: {
         flex: 1,
         flexDirection: "column",
         justifyContent: "flex-start",
@@ -114,7 +126,27 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         width: "100%",
         padding: 20,
+    },
+    bottomSection: {
+        flexDirection: "row",
+        justifyContent: "center",
+        alignItems: "center",
+        width: "100%",
+        position: "absolute",
+        bottom: 24
+    },
+    bottomText:
+    {
+        paddingRight: 5,
+        fontSize: 16,
+        color: 'gray'
+    },
+    bottomAction: {
+        paddingRight: 5,
+        fontSize: 16,
+        fontWeight: "600",
     }
+
 })
 
 export default Signin;

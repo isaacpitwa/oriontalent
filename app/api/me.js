@@ -47,9 +47,18 @@ const getMyposts = (user) => {
 
   return apiClient.get("/api/feed/userposts", data, { headers });
 };
+
+const toogleIsCreator = () => {
+  const token = authStorage.getToken();
+  const headers = {
+    "x-auth-token": token,
+  };
+  return apiClient.put("/api/me/toogleCreator", {}, { headers });
+};
 export default {
   getuser,
   getMyposts,
   updateProfile,
   updateProfileImage,
+  toogleIsCreator
 };

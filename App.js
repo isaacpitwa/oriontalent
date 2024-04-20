@@ -18,6 +18,7 @@ export default function App() {
   useEffect(() => {
     const restoreUser = async () => {
       const user = await authStorage.getUser();
+      console.log("User FRomes restored", user)
       if (user) {
         setUser(user);
         setCreatorStatus(user.isCreator);
