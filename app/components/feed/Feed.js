@@ -1,6 +1,6 @@
 import { useState, useEffect, memo } from 'react'
-import { Image, View, StyleSheet, TouchableHighlight } from 'react-native'
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { Image, View, StyleSheet, TouchableHighlight, Pressable } from 'react-native'
+import { MaterialCommunityIcons, Octicons, FontAwesome, AntDesign } from '@expo/vector-icons';
 import useAuth from '../../auth/useAuth'
 import likeApi from '../../api/likes'
 import AppText from '../AppText'
@@ -8,9 +8,11 @@ import colours from '../../config/colours';
 import CommentsSectionModal from '../comments/CommentsSection';
 import AppImage from './carousel/CarouselImage';
 import MediaRender from './MediaRender';
+import moment from 'moment';
+import OrionStar from '../../assets/svg/OrionStar'
 
 
-function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable }) {
+function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable, location, likes = [1, 2, 3], createdAt }) {
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
 
@@ -51,7 +53,6 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
         }
 
     }
-
     return (
         <View role="feed-item" style={styles.container} >
             <View style={styles.topSection}>
@@ -70,8 +71,14 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
 
                 }
                 <View style={styles.detailsContainer}>
-                    <AppText style={styles.title}>{title}</AppText>
+                    <AppText style={styles.authorName}>{author.fullname}</AppText>
+                    <AppText style={styles.authorLocation}>{location}</AppText>
                 </View>
+                <AppText style={{
+                    fontSize: 14,
+                    color: 'gray',
+                    fontWeight: '400'
+                }}>{moment(createdAt).fromNow()}</AppText>
             </View>
 
             {/* 
@@ -82,19 +89,55 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
             <View style={styles.middleSection}>
                 <MediaRender feedImages={feedImages} feedVideos={feedVideos} isViewable={isViewable} />
             </View>
+            <AppText style={styles.title}>{title}</AppText>
             <View style={styles.bottomSection} >
                 <View style={styles.endorse}>
-                    <View style={styles.endorseSection}>
-                        <MaterialCommunityIcons name={liked ? "hexagram" : "hexagram-outline"} size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={likePressed} />
-                    </View>
-                    <View style={styles.endorseSection}>
-                        <MaterialCommunityIcons name="chat-outline" size={25} color={colours.primaryColour} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)} />
-                    </View>
-                </View>
-                <View style={styles.author}>
-                    <AppText style={styles.authorName}>posted by @{author.fullname}</AppText>
-                </View>
+                    <View style={{
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                    }}>
+                        <View style={styles.endorseSection}>
+                            <AntDesign name={liked ? "star" : "staro"} size={25} color={'#1492FC'} style={styles.endorseIcon} onPress={likePressed} />
+                            {/* <Pressable onPress={likePressed}>
+                                <OrionStar />
+                            </Pressable> */}
+                        </View>
+                        <View style={styles.endorseSection}>
+                            <MaterialCommunityIcons name="comment-processing-outline" size={25} color={'#1492FC'} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)} />
 
+                        </View>
+                    </View>
+                    <View style={{
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 16
+                    }}>
+                        <View style={{
+                            display: 'flex',
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            gap: 4,
+                        }}>
+                            <AppText style={styles.counts}>{likes.length}</AppText>
+                            <AppText style={{ fontSize: 14, color: 'gray',fontWeight:'400' }}>Stars</AppText>
+                        </View>
+                        <View style={{
+                            display: 'flex',
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            gap: 4
+                        }}>
+                            <AppText style={styles.counts}>{likes.length}</AppText>
+                            <AppText style={{ fontSize: 14, color: 'gray',fontWeight:'400'  }}>Comments</AppText>
+                        </View>
+
+                    </View>
+                </View>
+                {/* <View style={styles.author}>
+                    <AppText style={styles.authorName}>posted by @{author.fullname}</AppText>
+                </View> */}
             </View>
             <CommentsSectionModal
                 visible={commentModalVisible}
@@ -113,7 +156,11 @@ const styles = StyleSheet.create({
         flexDirection: "row"
     },
     authorName: {
-        fontSize: 10
+        fontSize: 16,
+        fontWeight: '600'
+    },
+    authorLocation: {
+        fontSize: 14
     },
     container: {
         borderBottomColor: colours.black,
@@ -129,7 +176,8 @@ const styles = StyleSheet.create({
     },
     bottomSection: {
         flex: 1,
-        margin: 10
+        margin: 10,
+        marginTop: 0,
     },
     detailsContainer: {
         flex: 1,
@@ -139,17 +187,21 @@ const styles = StyleSheet.create({
     endorse: {
         alignItems: "flex-start",
         flexDirection: "row",
-        marginTop: 5,
-        marginBottom: 5
+        marginTop: 10,
+        marginBottom: 10,
+        width: '100%',
+        justifyContent: 'space-between'
     },
     endorseSection: {
         flexDirection: "row",
         alignItems: "center",
-        marginRight: 20
+        marginRight: 16,
+        gap: 4
     },
     counts: {
         fontSize: 15,
-        color: colours.primaryColour
+        color: colours.black,
+        fontWeight: '600'
     },
     endorseIcon: {
         marginRight: 5
@@ -173,8 +225,10 @@ const styles = StyleSheet.create({
     title: {
         fontWeight: "100",
         color: colours.black,
-        marginTop: 5,
-        marginBottom: 5
+        margin: 5,
+        marginBottom: 0,
+        fontSize: 16,
+        margin: 10,
     },
     touchableHighlight: {
         botderRadius: 30,
