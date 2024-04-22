@@ -14,6 +14,7 @@ import colours from '../config/colours';
 import CategorySelectorModal from '../components/feed/CategorySelector';
 import LocationPickModal from '../components/feed/LocationPickModal';
 import UserAvatar from '../components/user/UserAvatar';
+import { getRandomLocationData } from '../util/util';
 
 function CreatePost() {
 
@@ -57,6 +58,7 @@ function CreatePost() {
 
     const handleSubmit = async ({ media }, { resetForm }) => {
         Keyboard.dismiss();
+        const randomLocation = getRandomLocationData()
         // Basic form validation
         if (!text) {
             alert('Please enter some text before submitting.');
@@ -64,8 +66,9 @@ function CreatePost() {
         }
 
         if (!selectedLocation) {
-            alert('Please select a location before submitting.');
-            return;
+            // alert('Please select a location before submitting.');
+            // return;
+            setSelectedLocation(randomLocation)
         }
 
         if (postCategories.length === 0) {
@@ -82,7 +85,7 @@ function CreatePost() {
 
         const post = {
             content: text,
-            location: selectedLocation,
+            location: selectedLocation ?? randomLocation,
             categories: postCategories,
             media,
             author: user.user,
