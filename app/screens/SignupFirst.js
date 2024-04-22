@@ -113,7 +113,7 @@ function SignupFirst({ navigation }) {
             width="90%"
             textContentType="name"
           />
-          <DropDownFormik
+          {/* <DropDownFormik
             name="location"
             placeholder="Your location"
             icon="map-marker"
@@ -124,7 +124,17 @@ function SignupFirst({ navigation }) {
             dropDownContainerStyle={styles.dropDownContainerStyle}
             searchContainerStyle={styles.searchContainerStyle}
             searchTextInputProps={styles.searchTextInputStyle}
-          />
+          /> */}
+          <AppFormField
+            autoCapitalize="words"
+            autoCorrect={false}
+            icon="map-marker"
+            keyboardType="default"
+            placeholder="Your location"
+            name="location"
+            width="90%"
+            textContentType="name" />
+
           <AppFormField
             autoCapitalize="none"
             autoCorrect={false}
