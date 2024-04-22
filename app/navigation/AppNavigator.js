@@ -41,7 +41,7 @@ const AppNavigator = () => {
                 
                 }}
             />
-            <Tab.Screen
+            {/* <Tab.Screen
                 name="Leaderboard"
                 component={LeaderBoard}
                 options={{
@@ -59,7 +59,7 @@ const AppNavigator = () => {
                     ),
                     unmountOnBlur: true
                 }}
-            />
+            /> */}
             {
                 isCreator &&
                 <Tab.Screen
@@ -126,7 +126,7 @@ const AppNavigator = () => {
                             }}
                         />
                     ),
-                
+                    unmountOnBlur: true //Enable this to unmount the screen when it is not in focus
                 }}
             />
 
