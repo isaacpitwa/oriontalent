@@ -108,7 +108,6 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                         </View>
                         <View style={styles.endorseSection}>
                             <MaterialCommunityIcons name="comment-processing-outline" size={25} color={'#1492FC'} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)} />
-
                         </View>
                     </View>
                     <View style={{
