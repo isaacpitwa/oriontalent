@@ -10,6 +10,7 @@ import AppImage from './carousel/CarouselImage';
 import MediaRender from './MediaRender';
 import moment from 'moment';
 import OrionStar from '../../assets/svg/OrionStar'
+import OrionStarFilled from '../../assets/svg/OrionStarFilled'
 
 
 function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable, location, likes = [1, 2, 3], createdAt }) {
@@ -100,10 +101,10 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                         alignItems: 'center',
                     }}>
                         <View style={styles.endorseSection}>
-                            <AntDesign name={liked ? "star" : "staro"} size={25} color={'#1492FC'} style={styles.endorseIcon} onPress={likePressed} />
-                            {/* <Pressable onPress={likePressed}>
-                                <OrionStar />
-                            </Pressable> */}
+                            {/* <AntDesign name={liked ? "star" : "staro"} size={25} color={'#1492FC'} style={styles.endorseIcon} onPress={likePressed} /> */}
+                            <Pressable onPress={likePressed}>
+                                {liked ? <OrionStarFilled color='#1492FC' size={24} /> : <OrionStar color='#1492FC' size={24} />}
+                            </Pressable>
                         </View>
                         <View style={styles.endorseSection}>
                             <MaterialCommunityIcons name="comment-processing-outline" size={25} color={'#1492FC'} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)} />
