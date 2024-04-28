@@ -1,11 +1,11 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { useFormikContext } from 'formik';
 
 import SingleImageInput from "../SingleImageInput";
 import ErrorMessage from "./ErrorMessage";
 
-function FormSingleImagePicker({name, style, defaultImageUri = null}){
-    const {errors, setFieldValue, touched, values} = useFormikContext();
+function FormSingleImagePicker({ name, style, defaultImageUri = null }) {
+    const { errors, setFieldValue, touched, values } = useFormikContext();
     // const imageURI = values[name] || defaultImageUri;
     const [uri, setUri] = useState(defaultImageUri);
 
@@ -16,13 +16,13 @@ function FormSingleImagePicker({name, style, defaultImageUri = null}){
 
     const handleRemove = () => {
         setFieldValue(name, null);
-                setUri(null);
+        setUri(null);
 
     }
 
-    return(
+    return (
         <>
-            <SingleImageInput 
+            <SingleImageInput
                 onAddImage={handleAdd}
                 onRemoveImage={handleRemove}
                 imageUri={uri}

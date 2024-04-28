@@ -33,6 +33,11 @@
         "ENVR": "preview"
       }
     },
+    "preview2": {
+      "android": {
+        "buildType": "apk"
+      }
+    },
     "production": {
       "autoIncrement": true,
       "ios": {

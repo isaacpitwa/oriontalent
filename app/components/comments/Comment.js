@@ -33,7 +33,6 @@ const styles = StyleSheet.create({
         margin: 5,
     },
     container: {
-        flex: 1,
         flexGrow: 1,
         margin: 10,
         borderRadius: 10,
@@ -43,6 +42,7 @@ const styles = StyleSheet.create({
     },
     comment: {
         flex: 1,
+        marginRight:2,
     }
 });
 

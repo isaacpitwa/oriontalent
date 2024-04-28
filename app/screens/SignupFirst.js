@@ -9,42 +9,42 @@ import AppFormField from "../components/forms/AppFormField";
 import SubmitButton from "../components/forms/SubmitButton";
 import routes from "../navigation/routes";
 import authApi from "../api/auth";
-import DropDownFormik from "../components/forms/DropDownFormik";
+// import DropDownFormik from "../components/forms/DropDownFormik";
 import defaultStyles from "../config/styles";
-import useLocation from "../hooks/useLocation";
+// import useLocation from "../hooks/useLocation";
 import geoLocationApi from "../api/geoLocation";
 import UsernameForm from "../components/forms/UsernameForm";
 
 function SignupFirst({ navigation }) {
   const [disabled, setDisabled] = useState(false);
-  const location = useLocation();
-  const [items, setItems] = useState([]);
+  // const location = useLocation();
+  // const [items, setItems] = useState([]);
 
-  useEffect(() => {
-    const fetchGeoLocationData = async () => {
-      if (location) {
-        console.log("selecting location: ", location);
-        try {
-          let res = await geoLocationApi.getGeoLocations(
-            location.latitude,
-            location.longitude
-          );
+  // useEffect(() => {
+  //   const fetchGeoLocationData = async () => {
+  //     if (location) {
+  //       console.log("selecting location: ", location);
+  //       try {
+  //         let res = await geoLocationApi.getGeoLocations(
+  //           location.latitude,
+  //           location.longitude
+  //         );
 
-          const locationData = res.data.map((place) => {
-            return {
-              label: place.name,
-              value: place.name,
-              id: place.geonameid,
-            };
-          });
-          setItems(locationData);
-        } catch (error) {
-          console.log(error);
-        }
-      }
-    };
-    fetchGeoLocationData();
-  }, [location]);
+  //         const locationData = res.data.map((place) => {
+  //           return {
+  //             label: place.name,
+  //             value: place.name,
+  //             id: place.geonameid,
+  //           };
+  //         });
+  //         setItems([...locationData]);
+  //       } catch (error) {
+  //         console.log(error);
+  //       }
+  //     }
+  //   };
+  //   // fetchGeoLocationData();
+  // }, [location]);
 
   const handleSubmit = async (values) => {
     setDisabled(true);

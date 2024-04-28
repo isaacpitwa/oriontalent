@@ -90,7 +90,6 @@ function CreatePost() {
             media,
             author: user.user,
         }
-        console.log("Post Data: ", post)
         const result = await feedApi.createFeed(post);
         setLoading(false);
         onToggleSnackBar();

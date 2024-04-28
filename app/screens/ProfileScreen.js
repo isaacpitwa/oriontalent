@@ -124,7 +124,7 @@ const ProfileScreen = ({ navigation }) => {
             }
             {
                 !loading && data.length > 0 &&
-                data.map((item, index) => ( 
+                data.map((item, index) => (
                     <Feed
                         key={item._id}
                         avatar={item.author.profileImage ? { uri: item.author.profileImage } : require("../assets/icon.png")}
@@ -138,6 +138,7 @@ const ProfileScreen = ({ navigation }) => {
                         clickOnAuthor={() => { return null }}
                         location={item.location}
                         likes={item.likes}
+                        comments={item.comments}
                         createdAt={item.createdAt}
                     />
                 ))

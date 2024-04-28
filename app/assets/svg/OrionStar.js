@@ -8,7 +8,7 @@ const OrionStar = ({ color = '#000000', size = 25 }) => {
             xmlns="http://www.w3.org/2000/svg"
             width={size}
             height={size}
-            viewBox="0 0 838.000000 839.000000"
+            viewBox="0 0 838.000000 900.000000"
             preserveAspectRatio="xMidYMid meet"
         >
             <Path

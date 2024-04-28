@@ -52,6 +52,7 @@ function FeedScreen({ navigation }) {
                         isViewable={viewableFeed.includes(item._id)}
                         location={item.location}
                         likes={item.likes}
+                        comments={item.comments}
                         createdAt={item.createdAt}
                     />
                     }
@@ -61,7 +62,7 @@ function FeedScreen({ navigation }) {
                     viewabilityConfigCallbackPairs={
                         viewabilityConfigCallbackPairs.current
                     }
-
+                    showsVerticalScrollIndicator={false}
                 />}
                 {
                     loading && <FeedSkeleton count={2} />

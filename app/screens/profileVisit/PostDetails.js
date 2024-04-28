@@ -19,6 +19,7 @@ function PostDetails({ route }) {
                     isProfile={true}
                     location={post.location}
                     likes={post.likes}
+                    comments={post.comments}
                     createdAt={post.createdAt}
                 />
             </ScrollView>

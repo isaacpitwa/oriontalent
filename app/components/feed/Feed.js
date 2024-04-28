@@ -13,11 +13,9 @@ import OrionStar from '../../assets/svg/OrionStar'
 import OrionStarFilled from '../../assets/svg/OrionStarFilled'
 
 
-function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable, location, likes = [1, 2, 3], createdAt }) {
+function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable, location, likes,comments=[], createdAt }) {
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
-
-
     const [commentModalVisible, setCommentModalVisible] = useState(false);
     useEffect(() => {
         const getLike = async () => {
@@ -131,7 +129,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                             alignItems: 'center',
                             gap: 4
                         }}>
-                            <AppText style={styles.counts}>{likes.length}</AppText>
+                            <AppText style={styles.counts}>{comments.length}</AppText>
                             <AppText style={{ fontSize: 14, color: 'gray', fontWeight: '400' }}>Comments</AppText>
                         </View>
 
