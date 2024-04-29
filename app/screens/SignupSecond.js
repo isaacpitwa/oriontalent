@@ -144,7 +144,7 @@ function SignupSecond({route, navigation}){
                 </View>
                 <View style={styles.bottomContainer}>
                     <View style={styles.bottomRight} testID="create-profile-btn">
-                        <Button   title="Create Profile" style={styles.CreateButton} type="contained" onPress={() => createProfile(data)}/>
+                        <Button   title="Create Profile" style={styles.CreateButton} type="contained" onPress={() => createProfile(data)} disabled={selectedTypes.length === 0}/>
                     </View>
                 </View>
             </Screen>
