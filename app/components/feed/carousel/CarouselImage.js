@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
-import { Image,StyleSheet,View,Dimensions } from 'react-native';
+import { Image, StyleSheet, View, Dimensions } from 'react-native';
 
 const { width } = Dimensions.get('window');
 
-const AppImage = ({ uri, isProfile,size=60}) => {
-    
+const AppImage = ({ uri, isProfile, size = 60 }) => {
+
     const [isImageLoading, setIsImageLoading] = useState(true);
     return (
         <>
-            {isImageLoading && 
-            <View style={ isProfile ? {...styles.profileSkeleton,height:size, width:size, borderRadius:size/2} : styles.skeleton} />}
+            {/* {isImageLoading &&
+                <View style={isProfile ? { ...styles.profileSkeleton, height: size, width: size, borderRadius: size / 2 } : styles.skeleton} />} */}
             <Image
                 source={{ uri: uri, cache: 'force-cache' }}
-                style={ isProfile ? {...styles.profileImage, height:size,width:size,borderRadius:size/2} :styles.image}
+                style={isProfile ? { ...styles.profileImage, height: size, width: size, borderRadius: size / 2 } : styles.image}
                 onLoadStart={() => setIsImageLoading(true)}
                 onLoadEnd={() => setIsImageLoading(false)}
                 resizeMode='cover'
@@ -25,12 +25,12 @@ const AppImage = ({ uri, isProfile,size=60}) => {
 const styles = StyleSheet.create({
     image: {
         width,
-        height:400,
+        height: 400,
         backgroundColor: '#E1E9EE',
     },
     skeleton: {
         width,
-        height:400,
+        height: 400,
         backgroundColor: '#E1E9EE',
         position: 'absolute',
         zIndex: 1,
