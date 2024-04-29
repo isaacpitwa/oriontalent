@@ -37,7 +37,8 @@ const styles = StyleSheet.create({
     profileImage: {
         width: 60,
         height: 60,
-        borderRadius: 30
+        borderRadius: 30,
+        backgroundColor: '#E1E9EE',
     },
     profileSkeleton: {
         width: 60,

@@ -41,7 +41,7 @@ const AppNavigator = () => {
                 
                 }}
             />
-            {/* <Tab.Screen
+          <Tab.Screen
                 name="Leaderboard"
                 component={LeaderBoard}
                 options={{
@@ -59,7 +59,7 @@ const AppNavigator = () => {
                     ),
                     unmountOnBlur: true
                 }}
-            /> */}
+            /> 
             {
                 isCreator &&
                 <Tab.Screen

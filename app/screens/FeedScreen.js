@@ -62,7 +62,6 @@ function FeedScreen({ navigation }) {
                     viewabilityConfigCallbackPairs={
                         viewabilityConfigCallbackPairs.current
                     }
-                    showsVerticalScrollIndicator={false}
                 />}
                 {
                     loading && <FeedSkeleton count={2} />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { SafeAreaView, Text, View, StyleSheet, FlatList } from 'react-native';
 import AppImage from '../components/feed/carousel/CarouselImage';
 import useAuth from '../auth/useAuth';
@@ -7,91 +7,21 @@ import { Entypo } from '@expo/vector-icons';
 import { Divider } from 'react-native-paper';
 import AppText from '../components/AppText';
 import TruncatedText from '../components/TruncatedText';
+import LeaderboardApi from '../api/leaderboard';
+import useApi from '../hooks/useApi';
+import Podium from '../components/leaderboard/podium';
+import UserSkeleton from '../components/leaderboard/userSkeleton';
 
 const LeaderBoard = () => {
     const { user } = useAuth();
-
+    const { data, error, loading, request: fetchLeaderboard } = useApi(LeaderboardApi.getLeaderboard);
+    useEffect(() => {
+        fetchLeaderboard();
+    }, []);
     return (
         <SafeAreaView>
-            {/* <View style={styles.header}>
-                <Text style={styles.headerText}>Leader board</Text>
-            </View> */}
-            <View style={{
-                display: 'flex',
-                flexDirection: 'row',
-                justifyContent: 'space-around',
-                alignItems: 'flex-end',
-                paddingVertical: 16,
-                paddingHorizontal: 16,
-            }}>
-                <View style={styles.leaderContainer}>
-                    <View style={{
-                        flexDirection: 'row'
-                    }}>
-                        <Entypo name="star" size={16} color="#7338D4" style={{
-                            position: 'absolute',
-                            top: 5,
-                            left: -16
-                        }} />
-                     
-                        <Entypo name="star" size={16} color="#7338D4" style={{
-                            marginBottom: 5,
-                            top: 5,
-                            left: 16
-                        }} />
-
-                    </View>
-                    <AppImage
-                        isProfile={true}
-                        uri={`https://randomuser.me/api/portraits/men/2.jpg`}
-                        size={50}
-                    />
-                    <TruncatedText style={styles.leaderText} text={'Thomas Duw'}/>
-                    <AppText style={styles.leaderPoints}>3350 Points</AppText>
-                </View>
-                <View style={styles.leaderContainer}>
-                    <FontAwesome5 name="crown" size={24} color="#D8AC69" style={{
-                        marginBottom: 5,
-                    }} />
-                    <AppImage
-                        isProfile={true}
-                        uri={`https://randomuser.me/api/portraits/men/1.jpg`}
-                        size={90}
-                    />
-                    <TruncatedText style={styles.leaderText} text={'Mike Grah'}/>
-                    <AppText style={styles.leaderPoints}>3450 Points</AppText>
-                </View>
-                <View style={styles.leaderContainer}>
-                    <View style={{
-                        flexDirection: 'row'
-                    }}>
-                        <Entypo name="star" size={16} color="#7338D4" style={{
-                            position: 'absolute',
-                            top: 16,
-                            left: -26
-                        }} />
-                        <Entypo name="star" size={16} color="#7338D4" style={{
-                            marginBottom: 5,
-                            top: 2,
-                            left: 5
-                        }} />
-                        <Entypo name="star" size={16} color="#7338D4" style={{
-                            marginBottom: 5,
-                            top: 16,
-                            left: 24
-                        }} />
-
-                    </View>
-                    <AppImage
-                        isProfile={true}
-                        uri={`https://randomuser.me/api/portraits/women/3.jpg`}
-                        size={50}
-                    />
-                    <TruncatedText style={styles.leaderText} text={'Julia Walkers'}/>
-                    <AppText style={styles.leaderPoints}>2920 Points</AppText>
-                </View>
-            </View>
-            <FlatList
+            <Podium loading={loading} data={data} />
+            {!loading && <FlatList
                 data={[
                     { name: 'Mike Grah', username: 'mikegrah', points: 3450, uri: `https://randomuser.me/api/portraits/men/1.jpg` },
                     { name: 'Thomas Duw', username: 'thomas57', points: 3350, uri: `https://randomuser.me/api/portraits/men/2.jpg` },
@@ -113,7 +43,7 @@ const LeaderBoard = () => {
                             flexDirection: 'row',
                             alignItems: 'center',
                             flex: 1,
-                            marginLeft:8,
+                            marginLeft: 8,
                         }}>
                             <AppImage
                                 isProfile={true}
@@ -136,7 +66,21 @@ const LeaderBoard = () => {
                         marginHorizontal: 20
                     }}
                 />)}
-            />
+            />}
+
+            {loading && <FlatList
+                data={Array(7).fill(1)}
+                keyExtractor={(item, index) => index.toString()}
+                renderItem={({ item, index }) => (<UserSkeleton key={index}
+                    ItemSeparatorComponent={() => (<Divider
+                    style={{
+                        backgroundColor: '#D3D3D3',
+                        marginHorizontal: 20
+                    }}
+                />)} />)
+                
+                }
+            />}
         </SafeAreaView>
     );
 };
