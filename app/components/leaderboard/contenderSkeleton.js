@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
-const UserSkeleton = () => {
+const ContenderSkeleton = () => {
     return (
         <View style={{
             flexDirection: 'row',
@@ -47,4 +47,4 @@ const styles = StyleSheet.create({
     },
 })
 
-export default UserSkeleton;
+export default ContenderSkeleton;
