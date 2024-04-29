@@ -26,6 +26,7 @@ const styles = StyleSheet.create({
     image: {
         width,
         height:400,
+        backgroundColor: '#E1E9EE',
     },
     skeleton: {
         width,

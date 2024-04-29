@@ -5,8 +5,8 @@ import { FontAwesome5 } from '@expo/vector-icons';
 import { Entypo } from '@expo/vector-icons';
 import AppText from '../AppText';
 import TruncatedText from '../TruncatedText';
+import PodiumSkeleton, { RunnerUpSkeleton } from './podiumSkeleton';
 const Podium = ({ data = [], loading }) => {
-    console.log('Data Gotten :', data)
     return (
         <>
             {!loading && data.length >= 1 && (<View style={{
@@ -43,13 +43,7 @@ const Podium = ({ data = [], loading }) => {
                     <AppText style={styles.leaderPoints}>{data[1].count} Points</AppText>
                 </View>
                 }
-                {
-                    data.length <= 1 && (<View style={styles.loadingcontainer}>
-                        <View style={styles.loadingAvatar}></View>
-                        <View style={styles.skeletonText}></View>
-                        <View style={styles.skeletonText}></View>
-                    </View>)
-                }
+                {data.length <= 1 && (<RunnerUpSkeleton />)}
                 <View style={styles.leaderContainer}>
                     <FontAwesome5 name="crown" size={24} color="#D8AC69" style={{
                         marginBottom: 5,
@@ -62,13 +56,7 @@ const Podium = ({ data = [], loading }) => {
                     <TruncatedText style={styles.leaderText} text={data[0].user_id.fullname} />
                     <AppText style={styles.leaderPoints}>{data[0].count} Points</AppText>
                 </View>
-                {
-                    data.length <= 2 && (<View style={styles.loadingcontainer}>
-                        <View style={styles.loadingAvatar}></View>
-                        <View style={styles.skeletonText}></View>
-                        <View style={styles.skeletonText}></View>
-                    </View>)
-                }
+                { data.length <= 2 && <RunnerUpSkeleton/>}
                 {data.length >= 3 && <View style={styles.leaderContainer}>
                     <View style={{
                         flexDirection: 'row'
@@ -99,34 +87,7 @@ const Podium = ({ data = [], loading }) => {
                     <AppText style={styles.leaderPoints}>{data[2].count} Points</AppText>
                 </View>}
             </View>)}
-
-            {(loading || data.length < 1) && <View style={{
-                display: 'flex',
-                flexDirection: 'row',
-                justifyContent: 'space-around',
-                alignItems: 'flex-end',
-                paddingVertical: 16,
-                paddingHorizontal: 16,
-            }}>
-                <View style={styles.loadingcontainer}>
-                    <View style={styles.loadingAvatar}></View>
-                    <View style={styles.skeletonText}></View>
-                    <View style={styles.skeletonText}></View>
-                </View>
-                <View style={styles.loadingcontainer}>
-                    <FontAwesome5 name="crown" size={24} color="#E1E9EE" style={{
-                        marginBottom: 5,
-                    }} />
-                    <View style={styles.loadingAvatar}></View>
-                    <View style={styles.skeletonText}></View>
-                    <View style={styles.skeletonText}></View>
-                </View>
-                <View style={styles.loadingcontainer}>
-                    <View style={styles.loadingAvatar}></View>
-                    <View style={styles.skeletonText}></View>
-                    <View style={styles.skeletonText}></View>
-                </View>
-            </View>}
+            {(loading || data.length < 1) && <PodiumSkeleton />}
         </>
     );
 };
