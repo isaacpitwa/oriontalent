@@ -1,8 +1,10 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
+import AppImage from '../feed/carousel/CarouselImage';
+import AppText from '../AppText';
 
-const Contender = ({ contender }) => {
-    const { points, username, name, uri } = contender
+const Contender = ({ contender, index }) => {
+    const { count, user_id: {username, fullname, profileImage} } = contender
     return (
         <View style={styles.userContainer}>
             <Text>{index + 4}</Text>
@@ -14,17 +16,17 @@ const Contender = ({ contender }) => {
             }}>
                 <AppImage
                     isProfile={true}
-                    uri={uri}
+                    uri={profileImage}
                     size={36}
                 />
                 <View style={{
                     marginLeft: 8
                 }}>
-                    <AppText style={styles.leaderText}>{name}</AppText>
+                    <AppText style={styles.leaderText}>{fullname}</AppText>
                     <AppText style={styles.usernameText}>@{username}</AppText>
                 </View>
             </View>
-            <AppText style={styles.leaderPoints}>{points} Points</AppText>
+            <AppText style={styles.leaderPoints}>{count} Points</AppText>
         </View>
     );
 };

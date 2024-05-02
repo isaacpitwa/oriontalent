@@ -20,7 +20,7 @@ const LeaderBoard = () => {
             {!loading && data && <FlatList
                 data={data.slice(3)}
                 keyExtractor={(item) => item.username}
-                renderItem={({ item, index }) => <Contender contender={item} key={item._id} />}
+                renderItem={({ item, index }) => <Contender contender={item} key={item._id}  index={index}/>}
                 ItemSeparatorComponent={() => (<Divider style={styles.divider}/>)}
                 ListEmptyComponent={<Text style={{ textAlign: 'center' }}>No users available</Text>}
             />}
