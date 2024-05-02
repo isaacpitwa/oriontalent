@@ -6,6 +6,7 @@ import { Entypo } from '@expo/vector-icons';
 import AppText from '../AppText';
 import TruncatedText from '../TruncatedText';
 import PodiumSkeleton, { RunnerUpSkeleton } from './podiumSkeleton';
+
 const Podium = ({ data = [], loading }) => {
     return (
         <>

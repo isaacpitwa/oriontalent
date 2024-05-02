@@ -7,10 +7,12 @@ import useApi from '../hooks/useApi';
 import Podium from '../components/leaderboard/podium';
 import ContenderSkeleton from '../components/leaderboard/contenderSkeleton';
 import Contender from '../components/leaderboard/contender';
+import ConfettiCannon from 'react-native-confetti-cannon';
 
 const LeaderBoard = () => {
     const { user } = useAuth();
     const { data, error, loading, request: fetchLeaderboard } = useApi(LeaderboardApi.getLeaderboard);
+    let explosion = null;
     useEffect(() => {
         fetchLeaderboard();
     }, []);
@@ -31,6 +33,16 @@ const LeaderBoard = () => {
                 renderItem={({ item, index }) => (<ContenderSkeleton key={index}/>)}
                 ItemSeparatorComponent={() => (<Divider style={styles.divider}/>)}
             />}
+            {/* If User is Leading the board show Cannon */}
+            { !loading && data && data.length > 0 && data[0].user_id._id === user._id && 
+                <ConfettiCannon
+                 count={200} 
+                 origin={{x: -10, y: 0}} 
+                 autoStartDelay={10}
+                 fallSpeed={5000}
+                 explosionSpeed={1000}
+                 />
+            }
         </SafeAreaView>
     );
 };
