@@ -36,7 +36,7 @@ function FeedScreen({ navigation }) {
     return (
         <>
             <Screen testID='feed-screen'>
-                {!loading && <FlatList
+                {data  && <FlatList
                     data={data}
                     keyExtractor={(feed) => feed._id.toString()}
                     renderItem={({ item }) => <Feed
@@ -64,7 +64,7 @@ function FeedScreen({ navigation }) {
                     }
                 />}
                 {
-                    loading && <FeedSkeleton count={2} />
+                    loading && !refreshing &&<FeedSkeleton count={2} />
                 }
                 {
                     error && <View style={styles.errorContainer}>
