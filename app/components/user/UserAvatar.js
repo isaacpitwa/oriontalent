@@ -12,7 +12,8 @@ const UserAvatar = ({size}) => {
         <Avatar.Image 
         size={size} 
         source={user.profileImage && !imageError?{ uri: user.profileImage }:defaultImage}
-        onError={()=>setImageError(true)} />
+        onError={()=>setImageError(true)} 
+        />
     );
 };
 

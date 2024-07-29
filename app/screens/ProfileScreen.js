@@ -1,6 +1,6 @@
 import { useEffect, useCallback, useState, useContext } from "react";
-import { StyleSheet, View, Text, ScrollView, FlatList } from 'react-native'
-import { ActivityIndicator, Avatar, Chip } from 'react-native-paper'
+import { StyleSheet, View, Text, ScrollView, FlatList, Dimensions } from 'react-native'
+import { ActivityIndicator, Avatar, Button, Chip } from 'react-native-paper'
 import AppChip from '../components/AppChip';
 import CategoryItem from "../components/CategoryItem";
 import Screen from "../components/Screen";
@@ -16,12 +16,16 @@ import authStorage from "../auth/storage";
 import FeedSkeleton from "../components/feed/FeekSkeleton";
 import UserAvatar from "../components/user/UserAvatar";
 import { useIsFocused } from "@react-navigation/native";
+import { Ionicons } from '@expo/vector-icons';
+import { Entypo } from '@expo/vector-icons';
+import { formatProfileNumbers } from "../util/util";
 
+const {width} = Dimensions.get('screen')
 const ProfileScreen = ({ navigation }) => {
     const { user } = useAuth();
     const { data, error, loading, request: getMyposts, errorMessage } = useApi(() => meApi.getMyposts(user.user));
     const { isCreator, setCreatorStatus } = useContext(AuthContext);
-    const { lastLogin, fullname, location, skill_categories, user: email } = user;
+    const { lastLogin, fullname, location, username, skill_categories, user: email } = user;
     const [isSwitchOn, setIsSwitchOn] = useState(isCreator);
     const isfocused = useIsFocused()
 
@@ -46,7 +50,7 @@ const ProfileScreen = ({ navigation }) => {
         }
     }, []);
 
-    useEffect(() => {}, [isfocused]);
+    useEffect(() => { }, [isfocused]);
 
     const renderPostsHeader = () => (
         <View key={2} style={{ backgroundColor: colours.backgroundShade, zIndex: 1 }} >
@@ -69,48 +73,97 @@ const ProfileScreen = ({ navigation }) => {
             <View style={{
                 flexDirection: "column",
                 justifyContent: "center",
-                alignItems: "center",
+                alignItems: "flex-start",
             }}>
-            <UserAvatar size={90}/>
                 <View style={{
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    margin: 20
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    paddingHorizontal: 10,
                 }}>
-                    <Text style={styles.name}>{fullname}</Text>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', margin: 10 }}>
-                        <Chip mode="outlined"
+                    <View style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        flex: 1,
+                    }}>
+                        <View style={{
+                            borderWidth: 1,
+                            borderRadius: 50,
+                            borderColor: colours.primaryColour
+                        }}><UserAvatar size={70} /></View>
+                        <View style={{
+                            marginLeft: 8
+                        }} >
+                            <Text style={styles.name}>{fullname}</Text>
+                            <Text style={styles.username}>@{username ?? 'username'}</Text>
+                        </View>
+                    </View>
+
+                    <View style={{
+                        flexDirection: 'row',
+                        alignItems: 'center'
+                    }}>
+                        <IconButton
+                            icon={() => <Ionicons name="notifications-outline" size={21} color="black" />}
+                            size={16}
+                            onPress={() => navigation.navigate(routes.EDITPROFILE)}
                             style={{
-                                borderRadius: 30
+                                borderWidth: 1,
+                                borderColor: 'gray',
                             }}
-                            icon="map-marker">
-                            {location}
-                        </Chip>
-                    </View>
-                    <View style={{ flexDirection: "row", margin: 10 }}>
-                        {
-                            skill_categories.map((item, index) => (
-                                <View key={item} style={styles.locationChip}>
-                                    <CategoryItem item={item} />
-                                </View>
-                            ))
-                        }
-                    </View>
-                    <View style={styles.toggleSwitch}>
-                        <Switch value={isSwitchOn} onValueChange={onToggleSwitch} />
-                        {
-                            isSwitchOn ? <Chip style={styles.label}>Creator</Chip> : <Chip style={styles.label}>Follower</Chip>
-                        }
-                    </View>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
-                        <Chip mode="filled"
-                            style={{
-                                borderRadius: 30
+                        />
+                        <Button
+                            buttonColor={colours.primaryColour}
+                            icon={() => <Ionicons name="add" size={18} color="white" />}
+                            contentStyle={{
+                                paddingVertical: 0,
+                                paddingHorizontal: 4,
                             }}
-                            icon="flash">
-                            Orion Streak : 0
-                        </Chip>
+                            textColor="white"
+                        >Follow</Button>
+                    </View>
+                </View>
+                <View style={{ flexDirection: "row", marginHorizontal: 10, marginVertical: 2, }}>
+                    {
+                        skill_categories.map((item, index) => (
+                            <View key={item} style={styles.locationChip}>
+                                <CategoryItem item={item} />
+                            </View>
+                        ))
+                    }
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10, marginVertical: 2, }}>
+                    <Entypo name="location-pin" size={24} color="black" />
+                    <Text>{location}</Text>
+                </View>
+
+                {/* <View style={styles.toggleSwitch}>
+                    <Switch value={isSwitchOn} onValueChange={onToggleSwitch} />
+                    {
+                        isSwitchOn ? <Chip style={styles.label}>Creator</Chip> : <Chip style={styles.label}>Follower</Chip>
+                    }
+                </View> */}
+                <View style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-around',
+                    width: width-30,
+                    margin: 10
+                }}>
+                    <View>
+                        <Text style={styles.numberCount}>{formatProfileNumbers(270)}</Text>
+                        <Text style={styles.numberLabel}>Posts</Text>
+                    </View>
+                    <View>
+                        <Text style={styles.numberCount}>{formatProfileNumbers(123456)}</Text>
+                        <Text style={styles.numberLabel}>Followers</Text>
+
+                    </View>
+                    <View>
+                        <Text style={styles.numberCount}>{formatProfileNumbers(670)}</Text>
+                        <Text style={styles.numberLabel}>Following</Text>
+                    </View>
+                    <View>
+                        <Text style={styles.numberCount}>{formatProfileNumbers(3765686)}</Text>
+                        <Text style={styles.numberLabel}>Likes</Text>
                     </View>
                 </View>
             </View>
@@ -190,7 +243,17 @@ const styles = StyleSheet.create({
         height: "20%",
     },
     name: {
-        margin: 4,
+        marginLeft: 4,
+        fontWeight: '600',
+        fontSize: 16,
+
+    },
+    username: {
+        marginLeft: 4,
+        fontWeight: '400',
+        fontSize: 14,
+        color: "gray",
+        marginTop: 2,
     },
     leftSection: {
         flex: 1,
@@ -218,6 +281,15 @@ const styles = StyleSheet.create({
     },
     content: {
         flex: 1,
+    },
+    numberLabel: {
+        fontSize: 14,
+        color: 'gray',
+    },
+    numberCount: {
+        textAlign: 'center',
+        fontSize: 16,
+        fontWeight: 'bold'
     }
 });
 
