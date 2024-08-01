@@ -11,9 +11,12 @@ import MediaRender from './MediaRender';
 import moment from 'moment';
 import OrionStar from '../../assets/svg/OrionStar'
 import OrionStarFilled from '../../assets/svg/OrionStarFilled'
+import { useNavigation } from '@react-navigation/native';
+import routes from '../../navigation/routes';
+import { navigationRef } from '../../navigation/rootnavigation';
 
 
-function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable, location, likes,comments=[], createdAt }) {
+function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable, location, likes,comments=[], createdAt,raw }) {
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
     const [commentModalVisible, setCommentModalVisible] = useState(false);
@@ -52,9 +55,13 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
         }
 
     }
+    const handleFeedPress = ()=>{
+        navigationRef.current.navigate(routes.POSTDETAILS_PROFILEVISIT, { data: { author: author, post:raw } })
+    }
     return (
         <View role="feed-item" style={styles.container} >
-            <View style={styles.topSection}>
+            <Pressable style={styles.topSection}
+            onPress={handleFeedPress}>
                 {!isProfile && avatar &&
                     <TouchableHighlight
                         style={styles.touchableHighlight}
@@ -80,7 +87,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                 }}>{moment().diff(moment(createdAt), 'days') > 7
                     ? moment(createdAt).format('DD/MMM/YYYY')
                     : moment(createdAt).fromNow()}</AppText>
-            </View>
+            </Pressable>
 
             {/* 
                 TODO:

@@ -134,7 +134,7 @@ function ProfileVisit({ route, navigation }) {
                 {
                     loading && <View
                         style={styles.loader}>
-                        {Array(12).fill().map(() => <View style={styles.skeleton} />)}
+                        {Array(9).fill().map(() => <View style={styles.skeleton} />)}
                     </View>
                 }
                 {

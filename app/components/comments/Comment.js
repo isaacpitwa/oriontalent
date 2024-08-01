@@ -2,27 +2,29 @@ import React, { useEffect } from "react";
 import { View, StyleSheet } from 'react-native'
 import AppText from "../AppText";
 import { Avatar } from 'react-native-paper';
-import useApi from '../../hooks/useApi';
 import commentsApi from '../../api/comments';
+import { useQuery } from "@tanstack/react-query";
 
 function CommentItem({ comment_text, authorId, ...otherProps }) {
-
-    const { data, error, loading, request: getAuthorImage } = useApi(() => commentsApi.getAuthorImage(authorId));
-
-    useEffect(() => {
-        getAuthorImage(authorId);
-    }, []);
+    const { isLoading, isError, data, error, refetch } = useQuery({
+        queryKey: [`AuthorImage-${authorId}`],
+        queryFn: async () => {
+            const response = await commentsApi.getAuthorImage(authorId);
+            console.log("Author Image", response.data)
+            return response.data;
+        }
+    })
 
     return (
         <>
-            <View style={styles.container}>
+           { !isLoading && data && <View style={styles.container}>
                 <View style={styles.author_image} >
                     <Avatar.Image testID="avatar-image" size={40} source={data.profileImage ? { uri: data.profileImage } : require("../../assets/appIcon.png")} />
                 </View>
                 <View style={styles.comment}>
-                    <AppText>{comment_text}</AppText>
+                    <AppText style={{fontSize:16}}>{comment_text}</AppText>
                 </View>
-            </View>
+            </View>}
         </>
     )
 }

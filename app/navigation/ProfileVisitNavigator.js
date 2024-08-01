@@ -25,8 +25,8 @@ const ProfileNavigation = () => {
                     ({ route }) => (
                         {
                             headerTitleAlign: 'left',
-                            title:'',
-                            headerRight:()=> <FollowButon profile={route.params.data.author} isRound={false} />
+                            title: '',
+                            headerRight: () => <FollowButon profile={route.params.data.author} isRound={false} />
                         })} />
         </Stack.Navigator>
     );

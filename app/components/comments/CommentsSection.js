@@ -9,6 +9,7 @@ import commentsApi from '../../api/comments';
 import useApi from '../../hooks/useApi';
 import Comment from './Comment';
 import { get } from 'react-native/Libraries/Utilities/PixelRatio';
+import AppText from '../AppText';
 
 function CommentsSectionModal({onRequestClose, visible, modalClose, selectedPostId}) {
 
@@ -53,7 +54,10 @@ function CommentsSectionModal({onRequestClose, visible, modalClose, selectedPost
                                     scrollEnabled={true}
                                     ItemSeparatorComponent={ListItemSeparator}
                                     keyExtractor={(comment) => comment._id.toString()}
-                                    renderItem={({item}) => <Comment comment_text={item.comment_text} authorId={item.author_id} /> }
+                                    renderItem={({item}) => <Comment comment_text={item.comment_text} authorId={item.author_id} 
+                                    ListEmptyComponent = {()=><AppText>No comments yet</AppText>}
+                                    /> }
+
                                 />
                             </View>
                         </View>

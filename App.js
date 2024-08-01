@@ -9,6 +9,7 @@ import AuthContext from './app/auth/context';
 import { navigationRef } from './app/navigation/rootnavigation';
 import { StatusBar } from 'expo-status-bar';
 import authStorage from './app/auth/storage';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 Bugsnag.start();
 export default function App() {
@@ -27,13 +28,17 @@ export default function App() {
     restoreUser();
   }, []);
 
+  const client = new QueryClient();
+
   return (
+    <QueryClientProvider client={client}>
     <AuthContext.Provider value={{ user, setUser, setCreatorStatus, isCreator }}>
       <StatusBar style="dark" />
       <NavigationContainer ref={navigationRef} >
         {user ? <AppNavigator /> : <AuthNavigator />}
       </NavigationContainer>
     </AuthContext.Provider>
+    </QueryClientProvider>
 
   );
 }
