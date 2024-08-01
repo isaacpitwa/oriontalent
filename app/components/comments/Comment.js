@@ -7,9 +7,10 @@ import { useQuery } from "@tanstack/react-query";
 import { navigationRef } from "../../navigation/rootnavigation";
 import routes from "../../navigation/routes";
 import me from "../../api/me";
+import colours from "../../config/colours";
 
 const { width } = Dimensions.get('screen');
-function CommentItem({ comment_text, authorId,onRequestClose }) {
+function CommentItem({ comment_text, authorId, onRequestClose }) {
     const { isLoading, isError, data, error, refetch } = useQuery({
         queryKey: [`User-Profile-${authorId}`],
         queryFn: async () => {
@@ -18,26 +19,25 @@ function CommentItem({ comment_text, authorId,onRequestClose }) {
         }
     })
     const handleAuthorClick = () => {
-        if(onRequestClose){
+        if (onRequestClose) {
             onRequestClose();
         }
         navigationRef.current.navigate(routes.PROFILEVISIT, { data });
     }
     return (
         <>
-            {isError && <AppText>{error.toString()}</AppText>}
-            {isLoading && <AppText>Loading...</AppText>}
-            {!isLoading && data &&
-                <View style={styles.container}>
-                    <TouchableHighlight style={styles.author_image}
-                        onPress={handleAuthorClick}>
-                        <Avatar.Image testID="avatar-image" size={40} source={data.profileImage ? { uri: data.profileImage } : require("../../assets/appIcon.png")} />
-                    </TouchableHighlight>
-                    <View style={styles.comment}>
-                        <AppText style={{ fontSize: 16, fontWeight: '700' }}>{data.fullname ?? 'Removed User'}</AppText>
-                        <AppText style={{ fontSize: 15 }}>{comment_text}</AppText>
-                    </View>
-                </View>}
+            <View style={styles.container}>
+                <TouchableHighlight style={styles.author_image}
+                    underlayColor={colours.purpleShade}
+                    onPress={handleAuthorClick}>
+                    <Avatar.Image testID="avatar-image" size={40} source={data?.profileImage ? { uri: data?.profileImage } : require("../../assets/appIcon.png")} />
+                </TouchableHighlight>
+                <View style={styles.comment}>
+                    {!isLoading && data &&<AppText style={{ fontSize: 16, fontWeight: '700' }}>{data.fullname ?? 'Removed User'}</AppText>}
+                    {isLoading && <View style={{width:50, height:10, backgroundColor:'#E1E9EE'}}></View>}
+                    <AppText style={{ fontSize: 15 }}>{comment_text}</AppText>
+                </View>
+            </View>
         </>
     )
 }
@@ -46,6 +46,7 @@ const styles = StyleSheet.create({
     author_image: {
         padding: 5,
         margin: 5,
+        borderRadius:50,
     },
     container: {
         flex: 1,
