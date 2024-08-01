@@ -59,7 +59,7 @@ function ProfileVisit({ route, navigation }) {
                             marginLeft: 8
                         }} >
                             <AppText style={styles.name}>{data.fullname}</AppText>
-                            <AppText style={styles.username}>@{data.username.split('@')[0] ?? 'username'}</AppText>
+                            <AppText style={styles.username}>@{data.username ?? 'username'}</AppText>
                         </View>
                     </View>
 

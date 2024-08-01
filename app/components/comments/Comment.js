@@ -1,30 +1,43 @@
 import React, { useEffect } from "react";
-import { View, StyleSheet } from 'react-native'
+import { View, StyleSheet, Dimensions, Pressable, TouchableHighlight } from 'react-native'
 import AppText from "../AppText";
 import { Avatar } from 'react-native-paper';
 import commentsApi from '../../api/comments';
 import { useQuery } from "@tanstack/react-query";
+import { navigationRef } from "../../navigation/rootnavigation";
+import routes from "../../navigation/routes";
+import me from "../../api/me";
 
-function CommentItem({ comment_text, authorId, ...otherProps }) {
+const { width } = Dimensions.get('screen');
+function CommentItem({ comment_text, authorId,onRequestClose }) {
     const { isLoading, isError, data, error, refetch } = useQuery({
-        queryKey: [`AuthorImage-${authorId}`],
+        queryKey: [`User-Profile-${authorId}`],
         queryFn: async () => {
-            const response = await commentsApi.getAuthorImage(authorId);
-            console.log("Author Image", response.data)
+            const response = await me.getProfile(authorId);
             return response.data;
         }
     })
-
+    const handleAuthorClick = () => {
+        if(onRequestClose){
+            onRequestClose();
+        }
+        navigationRef.current.navigate(routes.PROFILEVISIT, { data });
+    }
     return (
         <>
-           { !isLoading && data && <View style={styles.container}>
-                <View style={styles.author_image} >
-                    <Avatar.Image testID="avatar-image" size={40} source={data.profileImage ? { uri: data.profileImage } : require("../../assets/appIcon.png")} />
-                </View>
-                <View style={styles.comment}>
-                    <AppText style={{fontSize:16}}>{comment_text}</AppText>
-                </View>
-            </View>}
+            {isError && <AppText>{error.toString()}</AppText>}
+            {isLoading && <AppText>Loading...</AppText>}
+            {!isLoading && data &&
+                <View style={styles.container}>
+                    <TouchableHighlight style={styles.author_image}
+                        onPress={handleAuthorClick}>
+                        <Avatar.Image testID="avatar-image" size={40} source={data.profileImage ? { uri: data.profileImage } : require("../../assets/appIcon.png")} />
+                    </TouchableHighlight>
+                    <View style={styles.comment}>
+                        <AppText style={{ fontSize: 16, fontWeight: '700' }}>{data.fullname ?? 'Removed User'}</AppText>
+                        <AppText style={{ fontSize: 15 }}>{comment_text}</AppText>
+                    </View>
+                </View>}
         </>
     )
 }
@@ -35,16 +48,15 @@ const styles = StyleSheet.create({
         margin: 5,
     },
     container: {
-        flexGrow: 1,
+        flex: 1,
         margin: 10,
         borderRadius: 10,
         flexDirection: 'row',
-        alignItems: 'center',
-        width: '100%',
+        alignItems: 'flex-start',
+        width,
     },
     comment: {
-        flex: 1,
-        marginRight:2,
+        width: width - 90,
     }
 });
 

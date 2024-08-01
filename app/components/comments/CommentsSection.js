@@ -12,7 +12,7 @@ import { get } from 'react-native/Libraries/Utilities/PixelRatio';
 import AppText from '../AppText';
 import { useQuery } from '@tanstack/react-query';
 
-function CommentsSectionModal({ onRequestClose, visible, modalClose, selectedPostId }) {
+function CommentsSectionModal({ onRequestClose, visible, modalClose, selectedPostId, author = {} }) {
 
     const [refresh, setRefresh] = useState(false);
 
@@ -57,12 +57,11 @@ function CommentsSectionModal({ onRequestClose, visible, modalClose, selectedPos
                                     scrollEnabled={true}
                                     ItemSeparatorComponent={ListItemSeparator}
                                     keyExtractor={(comment) => comment._id.toString()}
-                                    renderItem={({ item }) => <Comment comment_text={item.comment_text} authorId={item.author_id}
-                                        ListEmptyComponent={() => <AppText>No comments yet</AppText>}
-                                        refreshControl={
-                                            <RefreshControl refreshing={refresh} onRefresh={handleOnResfresh} />
-                                        }
-                                    />}
+                                    renderItem={({ item }) => <Comment comment_text={item.comment_text} author={author} authorId={item.author_id} onRequestClose={onRequestClose} />}
+                                    ListEmptyComponent={() => <AppText>No comments yet</AppText>}
+                                    refreshControl={
+                                        <RefreshControl refreshing={refresh} onRefresh={handleOnResfresh} />
+                                    }
                                 />
                                 {isLoading && <ActivityIndicator animating={true} color={colours.primary} />}
                             </View>

@@ -151,6 +151,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                 onRequestClose={() => setCommentModalVisible(!commentModalVisible)}
                 modalClose={() => setCommentModalVisible(!commentModalVisible)}
                 selectedPostId={feed_id}
+                author={author}
             />
         </View>
     )

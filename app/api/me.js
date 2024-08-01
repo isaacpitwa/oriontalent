@@ -55,10 +55,19 @@ const toogleIsCreator = () => {
   };
   return apiClient.put("/api/me/toogleCreator", {}, { headers });
 };
+
+const getProfile = (id)=>{
+  const token = authStorage.getToken();
+  const headers = {
+    "x-auth-token": token,
+  };
+  return apiClient.get(`/api/profile/${id}`, { headers });
+}
 export default {
   getuser,
   getMyposts,
   updateProfile,
   updateProfileImage,
-  toogleIsCreator
+  toogleIsCreator,
+  getProfile,
 };
