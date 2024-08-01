@@ -51,6 +51,7 @@ function PostDetails({ route }) {
                     likes={post.likes}
                     comments={post.comments}
                     createdAt={post.createdAt}
+                    raw={post}
                 />
                 <CommentsListView
                     selectedPostId={post._id}

@@ -56,6 +56,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
 
     }
     const handleFeedPress = () => {
+
         navigationRef.current.navigate(routes.POSTDETAILS_PROFILEVISIT, { data: { author: author, post: raw } })
     }
     return (
