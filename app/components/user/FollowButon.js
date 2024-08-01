@@ -37,6 +37,9 @@ const FollowButon = ({profile}) => {
             style={{
                 borderRadius: 30
             }}
+            labelStyle={{
+                fontFamily: Platform.OS === "android" ? "Roboto" : "Avenir",
+            }}
             onPress={handlePress}
         >{
                 isFollowed ? follows.UNFOLLOW : follows.FOLLOW

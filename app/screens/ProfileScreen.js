@@ -18,6 +18,7 @@ import { Ionicons,FontAwesome } from '@expo/vector-icons';
 import { Entypo } from '@expo/vector-icons';
 import { formatProfileNumbers } from "../util/util";
 import moment from 'moment';
+import CONFIG from "../util/Config";
 
 
 const {width} = Dimensions.get('screen')
@@ -158,7 +159,7 @@ const ProfileScreen = ({ navigation }) => {
                             borderRadius: 30,
                         }}
                         icon="flash">
-                       Sparks : 80
+                       {CONFIG.POINTS_LABEL} : 80
                     </Chip>
                 </View>
             </View>

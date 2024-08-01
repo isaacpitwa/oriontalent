@@ -21,3 +21,4 @@ export const formatProfileNumbers = (num) =>{
       return num.toString();
     }
   }
+  

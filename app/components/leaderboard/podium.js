@@ -6,6 +6,7 @@ import { Entypo } from '@expo/vector-icons';
 import AppText from '../AppText';
 import TruncatedText from '../TruncatedText';
 import PodiumSkeleton, { RunnerUpSkeleton } from './podiumSkeleton';
+import CONFIG from '../../util/Config';
 
 const Podium = ({ data = [], loading }) => {
     return (
@@ -41,7 +42,7 @@ const Podium = ({ data = [], loading }) => {
                         size={50}
                     />
                     <TruncatedText style={styles.leaderText} text={data[1].user_id.fullname} />
-                    <AppText style={styles.leaderPoints}>{data[1].count} Points</AppText>
+                    <AppText style={styles.leaderPoints}>{data[1].count} {CONFIG.POINTS_LABEL}</AppText>
                 </View>
                 }
                 {data.length <= 1 && (<RunnerUpSkeleton />)}
@@ -55,7 +56,7 @@ const Podium = ({ data = [], loading }) => {
                         size={90}
                     />
                     <TruncatedText style={styles.leaderText} text={data[0].user_id.fullname} />
-                    <AppText style={styles.leaderPoints}>{data[0].count} Points</AppText>
+                    <AppText style={styles.leaderPoints}>{data[0].count} {CONFIG.POINTS_LABEL}</AppText>
                 </View>
                 { data.length <= 2 && <RunnerUpSkeleton/>}
                 {data.length >= 3 && <View style={styles.leaderContainer}>
@@ -85,7 +86,7 @@ const Podium = ({ data = [], loading }) => {
                         size={50}
                     />
                     <TruncatedText style={styles.leaderText} text={data[2].user_id.fullname} />
-                    <AppText style={styles.leaderPoints}>{data[2].count} Points</AppText>
+                    <AppText style={styles.leaderPoints}>{data[2].count} {CONFIG.POINTS_LABEL}</AppText>
                 </View>}
             </View>)}
             {(loading || data.length < 1) && <PodiumSkeleton />}

@@ -14,6 +14,8 @@ import { Entypo,  FontAwesome } from '@expo/vector-icons';
 import colours from '../../config/colours';
 import FollowButon from '../../components/user/FollowButon';
 import moment from 'moment';
+import CONFIG from '../../util/Config';
+import AppText from '../../components/AppText';
 
 
 const { width } = Dimensions.get('window');
@@ -56,8 +58,8 @@ function ProfileVisit({ route, navigation }) {
                         <View style={{
                             marginLeft: 8
                         }} >
-                            <Text style={styles.name}>{data.fullname}</Text>
-                            <Text style={styles.username}>@{data.username.split('@')[0] ?? 'username'}</Text>
+                            <AppText style={styles.name}>{data.fullname}</AppText>
+                            <AppText style={styles.username}>@{data.username.split('@')[0] ?? 'username'}</AppText>
                         </View>
                     </View>
 
@@ -101,30 +103,31 @@ function ProfileVisit({ route, navigation }) {
                     margin: 10
                 }}>
                     <View>
-                        <Text style={styles.numberCount}>{formatProfileNumbers(270)}</Text>
-                        <Text style={styles.numberLabel}>Posts</Text>
+                        <AppText style={styles.numberCount}>{formatProfileNumbers(270)}</AppText>
+                        <AppText style={styles.numberLabel}>Posts</AppText>
                     </View>
                     <View>
-                        <Text style={styles.numberCount}>{formatProfileNumbers(123456)}</Text>
-                        <Text style={styles.numberLabel}>Followers</Text>
+                        <AppText style={styles.numberCount}>{formatProfileNumbers(123456)}</AppText>
+                        <AppText style={styles.numberLabel}>Followers</AppText>
 
                     </View>
                     <View>
-                        <Text style={styles.numberCount}>{formatProfileNumbers(670)}</Text>
-                        <Text style={styles.numberLabel}>Following</Text>
+                        <AppText style={styles.numberCount}>{formatProfileNumbers(670)}</AppText>
+                        <AppText style={styles.numberLabel}>Following</AppText>
                     </View>
                     <View>
-                        <Text style={styles.numberCount}>{formatProfileNumbers(3765686)}</Text>
-                        <Text style={styles.numberLabel}>Likes</Text>
+                        <AppText style={styles.numberCount}>{formatProfileNumbers(3765686)}</AppText>
+                        <AppText style={styles.numberLabel}>Likes</AppText>
                     </View>
                 </View>
                 <View style={styles.streak}>
                     <Chip mode="filled"
                         style={{
                             borderRadius: 30,
+                            fontFamily: Platform.OS === "android" ? "Roboto" : "Avenir",
                         }}
                         icon="flash">
-                       Sparks : 80
+                       {CONFIG.POINTS_LABEL} : 80
                     </Chip>
                 </View>
                

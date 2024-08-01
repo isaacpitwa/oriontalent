@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import AppImage from '../feed/carousel/CarouselImage';
 import AppText from '../AppText';
+import CONFIG from '../../util/Config';
 
 const Contender = ({ contender, index }) => {
     const { count, user_id: {username, fullname, profileImage} } = contender
@@ -26,7 +27,7 @@ const Contender = ({ contender, index }) => {
                     <AppText style={styles.usernameText}>@{username}</AppText>
                 </View>
             </View>
-            <AppText style={styles.leaderPoints}>{count} Points</AppText>
+            <AppText style={styles.leaderPoints}>{count} {CONFIG.POINTS_LABEL}</AppText>
         </View>
     );
 };
