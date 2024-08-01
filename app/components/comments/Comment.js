@@ -47,6 +47,7 @@ const styles = StyleSheet.create({
         padding: 5,
         margin: 5,
         borderRadius:50,
+        marginTop:0,paddingTop:0,
     },
     container: {
         flex: 1,

@@ -70,6 +70,7 @@ function CreateComment({ onCommentSubmit , selectedPostId}) {
                         onBlur={handleBlur}
                         multiline={true}
                         textInputStyle={{width: '80%', fontSize: 18}}
+                        spellCheck={true}
                     />
                 </View>
                 <View>

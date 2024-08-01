@@ -13,29 +13,29 @@ const { width, height } = Dimensions.get('screen')
 function PostDetails({ route }) {
     const { post, author } = route.params.data;
     const { user } = useAuth();
-    const [commentText,setCommentText] = useState('');
+    const [commentText, setCommentText] = useState('');
     const queryClient = useQueryClient('');
-    const { isError, isPending, isSuccess, mutate} = useMutation({
+    const { isError, isPending, isSuccess, mutate } = useMutation({
         mutationFn: () => {
-            return  commentsApi.postComment(post._id, commentText, user._id);
+            return commentsApi.postComment(post._id, commentText, user._id);
         },
         onSuccess: () => {
             // Refresh all Instances of Post comments to reflect the new comment
             queryClient.invalidateQueries(`Comments-${post._id}`);
             setCommentText('');
         }
-    }    
+    }
     )
 
-    const handleSubmitComment = ()=>{
+    const handleSubmitComment = () => {
         Keyboard.dismiss();
         // TODO: Handle comment Validations
         mutate();
     }
     return (
         <View
-            style={{flex:1}}>
-            <ScrollView testID="Post-details-screen" style={{height}}>
+            style={{ flex: 1 }}>
+            <ScrollView testID="Post-details-screen" style={{ height}}>
                 <Feed
                     title={post.content}
                     feed_id={post._id}
@@ -78,12 +78,12 @@ function PostDetails({ route }) {
                         underlineColor={colours.backgroundShade}
                         contentStyle={{
                             padding: 0,
-                            justifyContent:'center',
-                            alignItems:'center',
+                            justifyContent: 'center',
+                            alignItems: 'center',
                         }}
                         style={{
                             width: width * 0.85,
-                            height:30,
+                            height: 30,
                             borderRadius: 30,
                             borderTopRightRadius: 30,
                             borderTopLeftRadius: 30,
@@ -91,7 +91,7 @@ function PostDetails({ route }) {
                             border: 0,
                             fontSize: 14,
                             backgroundColor: colours.backgroundShade,
-                            paddingTop:8,
+                            paddingTop: 8,
                         }}
                         spellCheck={true}
                         multiline={true}
@@ -99,7 +99,7 @@ function PostDetails({ route }) {
                         value={commentText}
                         onChangeText={(text) => setCommentText(text)}
                     />
-                    { !isPending && <IconButton
+                    {!isPending && <IconButton
                         icon={() => <Ionicons name="send" size={18} color="black" style={{ marginLeft: 2 }} />}
                         size={21}
                         containerColor={colours.primaryColour}

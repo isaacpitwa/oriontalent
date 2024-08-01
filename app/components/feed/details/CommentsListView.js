@@ -35,15 +35,12 @@ const CommentsListView = ({ selectedPostId }) => {
                     scrollEnabled={true}
                     ItemSeparatorComponent={ListItemSeparator}
                     keyExtractor={(comment) => comment._id.toString()}
-                    renderItem={({ item }) => <CommentItem comment_text={item.comment_text} authorId={item.author_id}
-                        style={styles.container}
-                        ListEmptyComponent={() => <AppText>No comments yet</AppText>}
+                    style={styles.container}
+                    renderItem={({ item }) => <CommentItem comment_text={item.comment_text} authorId={item.author_id}/>}
+                    ListEmptyComponent={() => <AppText>No comments yet</AppText>}
                         refreshControl={
                             <RefreshControl refreshing={refresh} onRefresh={handleOnResfresh} />
                         }
-                    />
-
-                    }
                 />}
             {isLoading && <ActivityIndicator animating={true} color={colours.primary} />}
             {isError && <AppText style={{ fontSize: 16 }}>Failed to load comments</AppText>}
@@ -54,10 +51,7 @@ const CommentsListView = ({ selectedPostId }) => {
 
 const styles = StyleSheet.create({
     container: {
-        height,
-        width: "100%",
-        alignItems: 'center',
-        justifyContent: 'center'
+        paddingBottom:80 //To cater for size of InputContainer at the bottom of screen.
     },
     modalContent: {
         height: "100%",
