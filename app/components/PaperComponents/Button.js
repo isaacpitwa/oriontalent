@@ -12,7 +12,8 @@ function PaperButton({ title, onPress, style, colour = "primaryColour", type="co
       icon={icon}
       onPress={onPress}
       compact={true}
-      style={[styles.button, {backgroundColor: colours[colour]}, style]}
+      style={[styles.button, style]}
+      buttonColor={colours[colour]}
     >
       {title}
     </Button>

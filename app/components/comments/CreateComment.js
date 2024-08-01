@@ -9,10 +9,26 @@ import useAuth from '../../auth/useAuth';
 import useApi from '../../hooks/useApi';
 import commentsApi from '../../api/comments';
 import UserAvatar from '../user/UserAvatar';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useFormikContext } from 'formik';
 
 function CreateComment({ onCommentSubmit , selectedPostId}) {
     const { user } = useAuth();
     const [isFocused, setIsFocused] = useState(false);
+    const queryClient = useQueryClient();
+
+    const { isError, isPending, isSuccess, mutate} = useMutation({
+        mutationFn: (commentText) => {
+            console.log("Selected Post ID: ", selectedPostId, "Comment: ", commentText, "User ID: ", user._id);
+            return  commentsApi.postComment(selectedPostId, commentText.trim(), user._id);
+        },
+        onSuccess: () => {
+            // Refresh all Instances of Post comments to reflect the new comment
+            queryClient.invalidateQueries(`Comments-${selectedPostId}`);
+            onCommentSubmit();
+        }
+    }    
+    )
 
     const handleFocus = () => {
         setIsFocused(true);
@@ -24,15 +40,7 @@ function CreateComment({ onCommentSubmit , selectedPostId}) {
 
     const handleSubmit = async (values, { resetForm }) => {
         resetForm();
-        // setIsFocused(false); // Added this line to set isFocused to false when the form is submitted
-        // inputRef.current.blur();
-        try {
-            await commentsApi.postComment(selectedPostId, values.comment, user._id);
-        } catch (error) {
-            console.log(error);
-        }
-        onCommentSubmit();
-
+        mutate(values.comment);
     };
 
     return (
@@ -41,7 +49,8 @@ function CreateComment({ onCommentSubmit , selectedPostId}) {
                 initialValues={{
                     comment: '',
                 }}
-                onSubmit={handleSubmit}>
+                onSubmit={handleSubmit} 
+                >
                 <View style={styles.mainSection}>
                     {!isFocused && (
                         <View style={styles.avatar}>
@@ -60,15 +69,19 @@ function CreateComment({ onCommentSubmit , selectedPostId}) {
                         onFocus={handleFocus}
                         onBlur={handleBlur}
                         multiline={true}
-                        textInputStyle={{width: '80%'}}
+                        textInputStyle={{width: '80%', fontSize: 18}}
                     />
                 </View>
                 <View>
-                    <SubmitButton title="Post!" />
+                    <SubmitForm/>
                 </View>
             </AppForm>
         </View>
     );
+}
+const SubmitForm = ()=>{
+    const {values} = useFormikContext();
+    return <SubmitButton title="Post" disabled={values.comment.length === 0} style={{width: '100%'}}/>
 }
 
 const styles = StyleSheet.create({
