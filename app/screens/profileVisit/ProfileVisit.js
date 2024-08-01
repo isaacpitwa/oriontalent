@@ -1,21 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList, Dimensions, ScrollView } from 'react-native';
-import { Avatar, Chip, Button, IconButton } from 'react-native-paper'
+import { Avatar, Chip } from 'react-native-paper'
 import CategoryItem from "../../components/CategoryItem";
-import followLabel from '../../util/follows';
 import useAuth from '../../auth/useAuth';
 import useGetfollows from '../../hooks/useGetfollows';
-import followApi from '../../api/follows';
-import Screen from '../../components/Screen';
 import useApi from '../../hooks/useApi';
-import util, { formatProfileNumbers } from '../../util/util'
+import  { formatProfileNumbers } from '../../util/util'
 import feedsApi from '../../api/feed';
 import Post from '../../components/feed/Post';
 import routes from '../../navigation/routes';
-import { Entypo, Ionicons, MaterialCommunityIcons, FontAwesome } from '@expo/vector-icons';
+import { Entypo,  FontAwesome } from '@expo/vector-icons';
 
 import colours from '../../config/colours';
-import UserAvatar from '../../components/user/UserAvatar';
 import FollowButon from '../../components/user/FollowButon';
 import moment from 'moment';
 
@@ -28,24 +24,9 @@ function ProfileVisit({ route, navigation }) {
     const followStatus = useGetfollows(user._id, data._id);
     const { isFollowing } = followStatus;
 
-    const [isFollowed, setIsFollowed] = useState(isFollowing);
     const { data: posts, error, loading, errorMessage, request: getUserPosts } = useApi(() => feedsApi.getUserPosts(data.email));
 
-    const handleFollowPress = async () => {
-
-        if (isFollowed) {
-            // Unfollow
-            await followApi.followAction(user._id, data._id, followLabel.UNFOLLOW);
-            setIsFollowed(false);
-        } else {
-            // Follow
-            await followApi.followAction(user._id, data._id, followLabel.FOLLOW);
-            setIsFollowed(true);
-        }
-    }
-
     useEffect(() => {
-        setIsFollowed(isFollowing);
         getUserPosts(data.email);
     }, [isFollowing]);
 
@@ -112,15 +93,6 @@ function ProfileVisit({ route, navigation }) {
                     <Text>{data.location}</Text>
                     <FontAwesome name="calendar" size={14} color="gray"  style={{ marginLeft:8}}/>
                     <Text style={{marginLeft:4}}>Joined {moment(data.createdAt).format('MMMM YYYY')}</Text>
-
-                    {/* <Chip mode="filled"
-                        style={{
-                            borderRadius: 30,
-                            marginLeft:4,
-                        }}
-                        icon="flash">
-                       Sparks : 80
-                    </Chip> */}
                 </View>
                 <View style={{
                     flexDirection: 'row',
@@ -174,19 +146,16 @@ function ProfileVisit({ route, navigation }) {
                     error && <Text style={styles.error}>{errorMessage}</Text>
                 }
                 {
-                    !error && posts &&
+                    !error && !loading &&
                     <FlatList
                         data={posts}
                         numColumns={3}
                         renderItem={({ item }) => <Post feed={item} postsCount={posts.length} onPress={() => { clickPost(item) }} />}
                         style={styles.postsList}
                         keyExtractor={(item) => item._id}
+                        ListEmptyComponent={<Text>No posts to show</Text>}
                     />
                 }
-                {
-                    !loading && posts && posts.length == 0 && <Text>No posts to show</Text>
-                }
-
             </ScrollView>
     )
 }
