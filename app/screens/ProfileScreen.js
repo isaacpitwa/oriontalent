@@ -19,6 +19,7 @@ import { Entypo } from '@expo/vector-icons';
 import { formatProfileNumbers } from "../util/util";
 import moment from 'moment';
 import CONFIG from "../util/Config";
+import AppText from "../components/AppText";
 
 
 const {width} = Dimensions.get('screen')
@@ -85,8 +86,8 @@ const ProfileScreen = ({ navigation }) => {
                         <View style={{
                             marginLeft: 8
                         }} >
-                            <Text style={styles.name}>{fullname}</Text>
-                            <Text style={styles.username}>@{username ?? 'username'}</Text>
+                            <AppText style={styles.name}>{fullname}</AppText>
+                            <AppText style={styles.username}>@{username ?? 'username'}</AppText>
                         </View>
                     </View>
 
@@ -102,6 +103,9 @@ const ProfileScreen = ({ navigation }) => {
                                 paddingHorizontal: 4,
                             }}
                             textColor="white"
+                            labelStyle={{
+
+                            }}
                             onPress={goToSettings}
                         >Settings</Button>
                     </View>
@@ -116,10 +120,10 @@ const ProfileScreen = ({ navigation }) => {
                     }
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10, marginVertical: 2, }}>
-                    <Entypo name="location-pin" size={18} color="black" />
+                    <Entypo name="location-pin" size={18} color="gray" />
                     <Text>{location}</Text>
                     <FontAwesome name="calendar" size={14} color="gray"  style={{ marginLeft:8}}/>
-                    <Text style={{marginLeft:4}}>Joined {moment(data.createdAt).format('MMMM YYYY')}</Text>
+                    <AppText style={{marginLeft:4,fontSize:14}}>Joined {moment(data.createdAt).format('MMMM YYYY')}</AppText>
                 </View>
 
                 {/* <View style={styles.toggleSwitch}>
@@ -136,27 +140,28 @@ const ProfileScreen = ({ navigation }) => {
                     marginVertical:8
                 }}>
                     <View>
-                        <Text style={styles.numberCount}>{formatProfileNumbers(270)}</Text>
-                        <Text style={styles.numberLabel}>Posts</Text>
+                        <AppText style={styles.numberCount}>{formatProfileNumbers(270)}</AppText>
+                        <AppText style={styles.numberLabel}>Posts</AppText>
                     </View>
                     <View>
-                        <Text style={styles.numberCount}>{formatProfileNumbers(123456)}</Text>
-                        <Text style={styles.numberLabel}>Followers</Text>
+                        <AppText style={styles.numberCount}>{formatProfileNumbers(123456)}</AppText>
+                        <AppText style={styles.numberLabel}>Followers</AppText>
 
                     </View>
                     <View>
-                        <Text style={styles.numberCount}>{formatProfileNumbers(670)}</Text>
-                        <Text style={styles.numberLabel}>Following</Text>
+                        <AppText style={styles.numberCount}>{formatProfileNumbers(670)}</AppText>
+                        <AppText style={styles.numberLabel}>Following</AppText>
                     </View>
                     <View>
-                        <Text style={styles.numberCount}>{formatProfileNumbers(3765686)}</Text>
-                        <Text style={styles.numberLabel}>Likes</Text>
+                        <AppText style={styles.numberCount}>{formatProfileNumbers(3765686)}</AppText>
+                        <AppText style={styles.numberLabel}>Likes</AppText>
                     </View>
                 </View>
                 <View style={styles.streak}>
                     <Chip mode="filled"
                         style={{
                             borderRadius: 30,
+                            fontFamily: Platform.OS === "android" ? "Roboto" : "Avenir",
                         }}
                         icon="flash">
                        {CONFIG.POINTS_LABEL} : 80
