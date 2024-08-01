@@ -130,15 +130,7 @@ function ProfileVisit({ route, navigation }) {
                
                 {
                     loading && <View
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'row',
-                            flexWrap: 'wrap',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            marginTop: 10,
-                            marginBottom: 10,
-                        }}>
+                        style={styles.loader}>
                         {Array(12).fill().map(() => <View style={styles.skeleton} />)}
                     </View>
                 }
@@ -232,6 +224,15 @@ const styles = StyleSheet.create({
         color: "gray",
         marginTop: 2,
     },
+    loader:{
+        display: 'flex',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: 10,
+        marginBottom: 10,
+    }
 })
 
 
