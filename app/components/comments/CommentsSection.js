@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, Modal, FlatList, Pressable, Text  } from 'react-native';
+import { View, StyleSheet, Modal, FlatList, Pressable, Text, ActivityIndicator, RefreshControl } from 'react-native';
 import Screen from '../Screen';
 import AppTextInput from '../AppTextInput';
 import colours from '../../config/colours';
@@ -10,32 +10,35 @@ import useApi from '../../hooks/useApi';
 import Comment from './Comment';
 import { get } from 'react-native/Libraries/Utilities/PixelRatio';
 import AppText from '../AppText';
+import { useQuery } from '@tanstack/react-query';
 
-function CommentsSectionModal({onRequestClose, visible, modalClose, selectedPostId}) {
+function CommentsSectionModal({ onRequestClose, visible, modalClose, selectedPostId }) {
 
     const [refresh, setRefresh] = useState(false);
-    const { data, error, loading, request : getComments } = useApi(() => commentsApi.getComments(selectedPostId));
 
-    useEffect(() => {
-        getComments(selectedPostId);
-    }, []);
+    const { isLoading, isError, data, error, refetch } = useQuery({
+        queryKey: [`Comments-${selectedPostId}`],
+        queryFn: async () => {
+            const response = await commentsApi.getComments(selectedPostId);
+            return response.data;
+        }
+    })
 
 
-    //Callback function to refresh the comments section after a comment is submitted
-    const handleCommentSubmitDone = async () => {
+    const handleOnResfresh = () => {
         setRefresh(true);
-        getComments(selectedPostId).then(() => setRefresh(false));
+        refetch().finally(() => { setRefresh(false); })
     }
 
-    return(
+    return (
         <>
-            <Modal 
+            <Modal
                 animationType="slide"
                 transparent={true}
                 visible={visible}
                 onRequestClose={onRequestClose}
             >
-                <Screen style={{ flex: 1, backgroundColor: "transparent" }}> 
+                <Screen style={{ flex: 1, backgroundColor: "transparent" }}>
                     <View style={styles.container}>
                         <View style={styles.modalContent}>
                             <Pressable
@@ -44,21 +47,24 @@ function CommentsSectionModal({onRequestClose, visible, modalClose, selectedPost
                                 <Text style={styles.textStyle}>Close</Text>
                             </Pressable>
                             <View style={styles.commentInput}>
-                                <CreateComment onCommentSubmit={handleCommentSubmitDone} selectedPostId={selectedPostId}/>
+                                <CreateComment onCommentSubmit={handleOnResfresh} selectedPostId={selectedPostId} />
                             </View>
                             <View style={styles.comments}>
-                                <FlatList 
+                                <FlatList
                                     data={data}
-                                    onRefresh={handleCommentSubmitDone}
+                                    onRefresh={handleOnResfresh}
                                     refreshing={refresh}
                                     scrollEnabled={true}
                                     ItemSeparatorComponent={ListItemSeparator}
                                     keyExtractor={(comment) => comment._id.toString()}
-                                    renderItem={({item}) => <Comment comment_text={item.comment_text} authorId={item.author_id} 
-                                    ListEmptyComponent = {()=><AppText>No comments yet</AppText>}
-                                    /> }
-
+                                    renderItem={({ item }) => <Comment comment_text={item.comment_text} authorId={item.author_id}
+                                        ListEmptyComponent={() => <AppText>No comments yet</AppText>}
+                                        refreshControl={
+                                            <RefreshControl refreshing={refresh} onRefresh={handleOnResfresh} />
+                                        }
+                                    />}
                                 />
+                                {isLoading && <ActivityIndicator animating={true} color={colours.primary} />}
                             </View>
                         </View>
                     </View>
@@ -81,7 +87,7 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
     },
     modalContent: {
-        height:"100%",
+        height: "100%",
         backgroundColor: colours.background,
         width: "100%",
         alignItems: 'center',
@@ -92,7 +98,7 @@ const styles = StyleSheet.create({
         width: "100%",
         marginTop: 10,
     },
-    comments :{
+    comments: {
         flex: 1,
         width: "100%",
     }
