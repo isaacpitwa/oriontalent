@@ -16,7 +16,7 @@ import routes from '../../navigation/routes';
 import { navigationRef } from '../../navigation/rootnavigation';
 
 
-function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable, location, likes,comments=[], createdAt,raw }) {
+function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable, location, likes, comments = [], createdAt, raw }) {
     const { user } = useAuth();
     const [liked, setLiked] = useState(false);
     const [commentModalVisible, setCommentModalVisible] = useState(false);
@@ -55,13 +55,13 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
         }
 
     }
-    const handleFeedPress = ()=>{
-        navigationRef.current.navigate(routes.POSTDETAILS_PROFILEVISIT, { data: { author: author, post:raw } })
+    const handleFeedPress = () => {
+        navigationRef.current.navigate(routes.POSTDETAILS_PROFILEVISIT, { data: { author: author, post: raw } })
     }
     return (
         <View role="feed-item" style={styles.container} >
             <Pressable style={styles.topSection}
-            onPress={handleFeedPress}>
+                onPress={handleFeedPress}>
                 {!isProfile && avatar &&
                     <TouchableHighlight
                         style={styles.touchableHighlight}
@@ -112,7 +112,9 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                             </Pressable>
                         </View>
                         <View style={styles.endorseSection}>
-                            <MaterialCommunityIcons name="comment-processing-outline" size={25} color={'#1492FC'} style={styles.endorseIcon} onPress={() => setCommentModalVisible(!commentModalVisible)} />
+                            <TouchableHighlight onPress={() => setCommentModalVisible(!commentModalVisible)} underlayColor={colours.purpleShade} style={{borderRadius:20}}>
+                                <MaterialCommunityIcons name="comment-processing-outline" size={25} color={'#1492FC'} style={styles.endorseIcon} />
+                            </TouchableHighlight>
                         </View>
                     </View>
                     <View style={{
