@@ -1,11 +1,9 @@
-import { useEffect, useCallback, useState, useContext } from "react";
-import { StyleSheet, View, Text, ScrollView, FlatList, Dimensions } from 'react-native'
-import { ActivityIndicator, Avatar, Button, Chip } from 'react-native-paper'
-import AppChip from '../components/AppChip';
+import { useEffect, useState, useContext } from "react";
+import { StyleSheet, View, Text, ScrollView, Dimensions } from 'react-native'
+import { Button, Chip } from 'react-native-paper'
 import CategoryItem from "../components/CategoryItem";
 import Screen from "../components/Screen";
 import useAuth from "../auth/useAuth";
-import { Switch, IconButton } from 'react-native-paper';
 import routes from "../navigation/routes";
 import AuthContext from "../auth/context";
 import useApi from "../hooks/useApi";
@@ -62,16 +60,6 @@ const ProfileScreen = ({ navigation }) => {
 
     const renderContent = () => (
         <View key={1}>
-            {/* <View style={styles.topRow}>
-                <View style={styles.settings}>
-                    <IconButton
-                        icon="cog-outline"
-                        size={20}
-                        onPress={goToSettings}
-                    />
-                </View>
-            </View> */}
-
             <View style={{
                 flexDirection: "column",
                 justifyContent: "center",
@@ -105,16 +93,6 @@ const ProfileScreen = ({ navigation }) => {
                         flexDirection: 'row',
                         alignItems: 'center'
                     }}>
-                   
-                        {/* <IconButton
-                            icon={() => <Ionicons name="notifications-outline" size={21} color="black" />}
-                            size={16}
-                            onPress={() => navigation.navigate(routes.EDITPROFILE)}
-                            style={{
-                                borderWidth: 1,
-                                borderColor: 'gray',
-                            }}
-                        /> */}
                         <Button
                             buttonColor={colours.primaryColour}
                             icon={() => <Ionicons name="cog-outline" size={20} color="white" />}
@@ -241,7 +219,6 @@ const styles = StyleSheet.create({
 
     },
     topRow: {
-        // height: "5%",
         flexDirection: "row-reverse",
         justifyContent: "space-between",
         alignItems: "center",
