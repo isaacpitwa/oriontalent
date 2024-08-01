@@ -6,7 +6,7 @@ import follows from '../../util/follows';
 import followApi from '../../api/follows';
 import useAuth from '../../auth/useAuth';
 
-const FollowButon = ({profile}) => {
+const FollowButon = ({profile,isRound=true}) => {
     const { user } = useAuth(); //Follower
     const followStatus = useGetfollows(user._id, profile._id);
     const { isFollowing } = followStatus;
@@ -35,7 +35,7 @@ const FollowButon = ({profile}) => {
             }}
             textColor="white"
             style={{
-                borderRadius: 30
+                borderRadius: isRound ? 30 :4
             }}
             labelStyle={{
                 fontFamily: Platform.OS === "android" ? "Roboto" : "Avenir",
