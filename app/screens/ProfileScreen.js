@@ -194,6 +194,7 @@ const ProfileScreen = ({ navigation }) => {
                         likes={item.likes}
                         comments={item.comments}
                         createdAt={item.createdAt}
+                        raw={item}
                     />
                 ))
             }

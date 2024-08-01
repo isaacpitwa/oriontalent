@@ -14,6 +14,7 @@ import OrionStarFilled from '../../assets/svg/OrionStarFilled'
 import { useNavigation } from '@react-navigation/native';
 import routes from '../../navigation/routes';
 import { navigationRef } from '../../navigation/rootnavigation';
+import TruncatedText from '../TruncatedText';
 
 
 function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnAuthor, isProfile = false, isViewable, location, likes, comments = [], createdAt, raw }) {
@@ -98,7 +99,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
             <View style={styles.middleSection}>
                 <MediaRender feedImages={feedImages} feedVideos={feedVideos} isViewable={isViewable} />
             </View>
-            <AppText style={styles.title}>{title}</AppText>
+            <TruncatedText style={styles.title} text={title} expandable={true}/>
             <View style={styles.bottomSection} >
                 <View style={styles.endorse}>
                     <View style={{

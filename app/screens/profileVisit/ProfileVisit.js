@@ -83,7 +83,7 @@ function ProfileVisit({ route, navigation }) {
                 </View>
                 <View style={{ flexDirection: "row", marginHorizontal: 10, marginVertical: 2, justifyContent: 'flex-start' }}>
                     {
-                        data.skill_categories.map((item, index) => (
+                        data?.skill_categories.map((item, index) => (
                             <View key={item} style={styles.locationChip}>
                                 <CategoryItem item={item} />
                             </View>

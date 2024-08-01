@@ -37,7 +37,7 @@ const CommentsListView = ({ selectedPostId }) => {
                     keyExtractor={(comment) => comment._id.toString()}
                     style={styles.container}
                     renderItem={({ item }) => <CommentItem comment_text={item.comment_text} authorId={item.author_id}/>}
-                    ListEmptyComponent={() => <AppText>No comments yet</AppText>}
+                    ListEmptyComponent={() => <AppText style={{textAlign:'center', fontSize:16,marginVertical:21}}>No comments yet</AppText>}
                         refreshControl={
                             <RefreshControl refreshing={refresh} onRefresh={handleOnResfresh} />
                         }
