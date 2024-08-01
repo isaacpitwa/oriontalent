@@ -8,6 +8,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import useAuth from '../../auth/useAuth';
 import commentsApi from '../../api/comments';
+import UserAvatar from '../../components/user/UserAvatar';
 
 const { width, height } = Dimensions.get('screen')
 function PostDetails({ route }) {
@@ -52,7 +53,6 @@ function PostDetails({ route }) {
                     createdAt={post.createdAt}
                 />
                 <CommentsListView
-                    comments={post.comments}
                     selectedPostId={post._id}
                 />
             </ScrollView>
@@ -68,7 +68,9 @@ function PostDetails({ route }) {
                     backgroundColor: 'white',
                     display: 'flex',
                     flexDirection: 'row',
+                    alignItems:'center'
                 }}>
+                    <UserAvatar size={40} />
                     <TextInput
                         placeholder="Post your reply"
                         theme={{ colors: { primary: 'transparent' } }}
@@ -82,8 +84,8 @@ function PostDetails({ route }) {
                             alignItems: 'center',
                         }}
                         style={{
-                            width: width * 0.85,
-                            height: 30,
+                            width: width-110,
+                            height: 40,
                             borderRadius: 30,
                             borderTopRightRadius: 30,
                             borderTopLeftRadius: 30,
@@ -91,7 +93,7 @@ function PostDetails({ route }) {
                             border: 0,
                             fontSize: 14,
                             backgroundColor: colours.backgroundShade,
-                            paddingTop: 8,
+                            marginLeft:8,
                         }}
                         spellCheck={true}
                         multiline={true}

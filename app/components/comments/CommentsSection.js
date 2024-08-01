@@ -11,6 +11,7 @@ import Comment from './Comment';
 import { get } from 'react-native/Libraries/Utilities/PixelRatio';
 import AppText from '../AppText';
 import { useQuery } from '@tanstack/react-query';
+import CommentsListView from '../feed/details/CommentsListView';
 
 function CommentsSectionModal({ onRequestClose, visible, modalClose, selectedPostId, author = {} }) {
 
@@ -50,20 +51,9 @@ function CommentsSectionModal({ onRequestClose, visible, modalClose, selectedPos
                                 <CreateComment onCommentSubmit={handleOnResfresh} selectedPostId={selectedPostId} />
                             </View>
                             <View style={styles.comments}>
-                                <FlatList
-                                    data={data}
-                                    onRefresh={handleOnResfresh}
-                                    refreshing={refresh}
-                                    scrollEnabled={true}
-                                    ItemSeparatorComponent={ListItemSeparator}
-                                    keyExtractor={(comment) => comment._id.toString()}
-                                    renderItem={({ item }) => <Comment comment_text={item.comment_text} author={author} authorId={item.author_id} onRequestClose={onRequestClose} />}
-                                    ListEmptyComponent={() => <AppText>No comments yet</AppText>}
-                                    refreshControl={
-                                        <RefreshControl refreshing={refresh} onRefresh={handleOnResfresh} />
-                                    }
+                                <CommentsListView 
+                                    selectedPostId={selectedPostId}
                                 />
-                                {isLoading && <ActivityIndicator animating={true} color={colours.primary} />}
                             </View>
                         </View>
                     </View>
