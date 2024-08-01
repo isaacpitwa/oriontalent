@@ -16,8 +16,8 @@ function PostDetails({ route }) {
     }
     return (
         <View
-            style={{ flex: 1 }}>
-            <ScrollView testID="Post-details-screen">
+            style={{flex:1}}>
+            <ScrollView testID="Post-details-screen" style={{height}}>
                 <Feed
                     title={post.content}
                     feed_id={post._id}

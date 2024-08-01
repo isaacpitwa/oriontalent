@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, Dimensions } from 'react-native';
+import { View, FlatList, StyleSheet, Dimensions, ActivityIndicator } from 'react-native';
 import ListItemSeparator from '../../ListItemSeparator';
 import commentsApi from '../../../api/comments';
 import CommentItem from '../../comments/Comment';
@@ -29,7 +29,7 @@ const CommentsListView = ({ selectedPostId }) => {
     }
 
     return (
-        <>
+        <View>
             {!isLoading && !isError && 
                 <FlatList
                 data={data}
@@ -41,12 +41,14 @@ const CommentsListView = ({ selectedPostId }) => {
                 renderItem={({ item }) => <CommentItem comment_text={item.comment_text} authorId={item.author_id}
                 style={styles.container} 
                 ListEmptyComponent = {()=><AppText>No comments yet</AppText>}
+                
                 />
                 
                 }
             />}
+            {isLoading && <ActivityIndicator animating={true} color={colours.primary} />}
             {isError && <AppText style={{fontSize:16}}>Failed to load comments</AppText>}
-        </>
+        </View>
 
     );
 };
