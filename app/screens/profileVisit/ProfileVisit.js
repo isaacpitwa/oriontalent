@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList, Dimensions, ScrollView } from 'react-native';
-import { Avatar, Chip, Button, ActivityIndicator } from 'react-native-paper'
+import { Avatar, Chip, Button, IconButton } from 'react-native-paper'
 import CategoryItem from "../../components/CategoryItem";
 import followLabel from '../../util/follows';
 import useAuth from '../../auth/useAuth';
@@ -8,12 +8,16 @@ import useGetfollows from '../../hooks/useGetfollows';
 import followApi from '../../api/follows';
 import Screen from '../../components/Screen';
 import useApi from '../../hooks/useApi';
-import util from '../../util/util'
+import util, { formatProfileNumbers } from '../../util/util'
 import feedsApi from '../../api/feed';
 import Post from '../../components/feed/Post';
 import routes from '../../navigation/routes';
+import { Ionicons } from '@expo/vector-icons';
+import AntDesign from '@expo/vector-icons/AntDesign';
+
 
 import colours from '../../config/colours';
+import UserAvatar from '../../components/user/UserAvatar';
 
 const { width } = Dimensions.get('window');
 
@@ -48,23 +52,22 @@ function ProfileVisit({ route, navigation }) {
     const clickPost = (post) => {
         navigation.navigate(routes.POSTDETAILS_PROFILEVISIT, { data: { author: data, post } })
     }
-
     return (
         <Screen testID="profile-visit-container" style={styles.container}>
             <ScrollView
                 stickyHeaderIndices={[7]}
-                contentContainerStyle={{ flexGrow: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }} >
+                contentContainerStyle={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }} >
                 <Avatar.Image testID="profile-visit-avatar" size={90} source={{ uri: data.profileImage }} />
                 <View style={styles.details}>
-                    <Text style={styles.name}>{data.fullname}</Text>
+                    <Text style={styles.name}>@{data.username}</Text>
                 </View>
-                <View style={styles.location}>
-                    <Chip mode="outlined"
+                <View style={styles.streak}>
+                    <Chip mode="filled"
                         style={{
-                            borderRadius: 30
+                            borderRadius: 30,
                         }}
-                        icon="map-marker">
-                        {data.location}
+                        icon="flash">
+                        Orion Streak : 80
                     </Chip>
                 </View>
                 <View style={{ flexDirection: "row", margin: 8 }}>
@@ -76,18 +79,55 @@ function ProfileVisit({ route, navigation }) {
                         ))
                     }
                 </View>
-                <View style={styles.streak}>
-                    <Chip mode="filled"
-                        style={{
-                            borderRadius: 30
-                        }}
-                        icon="flash">
-                        Orion Streak : 0
-                    </Chip>
+                <View style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-around',
+                    width: width - 30,
+                    margin: 10
+                }}>
+                    <View>
+                        <Text style={styles.numberCount}>{formatProfileNumbers(270)}</Text>
+                        <Text style={styles.numberLabel}>Posts</Text>
+                    </View>
+                    <View>
+                        <Text style={styles.numberCount}>{formatProfileNumbers(123456)}</Text>
+                        <Text style={styles.numberLabel}>Followers</Text>
+
+                    </View>
+                    <View>
+                        <Text style={styles.numberCount}>{formatProfileNumbers(670)}</Text>
+                        <Text style={styles.numberLabel}>Following</Text>
+                    </View>
+                    <View>
+                        <Text style={styles.numberCount}>{formatProfileNumbers(3765686)}</Text>
+                        <Text style={styles.numberLabel}>Likes</Text>
+                    </View>
                 </View>
-                {
-                    util.isSameObjId(user._id, data._id) ? null :
-                        <Button
+                <View style={{
+                    width: width - 20,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap:8,
+                    marginVertical:4
+                }}>
+                    {
+                        util.isSameObjId(user._id, data._id) ? null :
+                            <Button
+                                buttonColor={colours.primaryColour}
+                                icon={() => <Ionicons name="add" size={18} color="white" />}
+                                contentStyle={{
+                                    paddingVertical: 0,
+                                    paddingHorizontal: 4,
+                                }}
+                                textColor="white"
+                                style={{
+                                    borderRadius: 8
+                                }}
+                            >{
+                                    isFollowed ? followLabel.UNFOLLOW : followLabel.FOLLOW
+                                }</Button>
+                        /* <Button
                             mode="elevated"
                             onPress={handleFollowPress}
                             buttonColor={isFollowed ? colours.backgroundShade : colours.purpleShade}
@@ -95,8 +135,21 @@ function ProfileVisit({ route, navigation }) {
                             {
                                 isFollowed ? followLabel.UNFOLLOW : followLabel.FOLLOW
                             }
-                        </Button>
-                }
+                        </Button> */
+                    }
+                    <Button
+                        buttonColor={colours.purpleShade}
+                        icon={() => <AntDesign name="message1" size={18} color="black" />}
+                        contentStyle={{
+                            paddingVertical: 0,
+                            paddingHorizontal: 4,
+                        }}
+                        textColor="black"
+                        style={{
+                            borderRadius: 8
+                        }}
+                    >Message</Button>
+                </View>
 
                 {
                     loading && <View
@@ -182,6 +235,15 @@ const styles = StyleSheet.create({
         backgroundColor: '#E1E9EE',
         margin: 2,
     },
+    numberLabel: {
+        fontSize: 14,
+        color: 'gray',
+    },
+    numberCount: {
+        textAlign: 'center',
+        fontSize: 16,
+        fontWeight: 'bold'
+    }
 })
 
 

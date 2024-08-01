@@ -8,5 +8,6 @@ export default {
     black: "#000",
     white: "#fff",
     light: "#f8f4f4",
-    danger: "#FF5252"
+    danger: "#FF5252",
+    grayShade:'#F5F5F5',
 }
