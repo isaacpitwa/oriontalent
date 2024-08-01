@@ -12,12 +12,13 @@ import util, { formatProfileNumbers } from '../../util/util'
 import feedsApi from '../../api/feed';
 import Post from '../../components/feed/Post';
 import routes from '../../navigation/routes';
-import { Ionicons } from '@expo/vector-icons';
-import AntDesign from '@expo/vector-icons/AntDesign';
-
+import { Entypo, Ionicons, MaterialCommunityIcons, FontAwesome } from '@expo/vector-icons';
 
 import colours from '../../config/colours';
 import UserAvatar from '../../components/user/UserAvatar';
+import FollowButon from '../../components/user/FollowButon';
+import moment from 'moment';
+
 
 const { width } = Dimensions.get('window');
 
@@ -29,7 +30,6 @@ function ProfileVisit({ route, navigation }) {
 
     const [isFollowed, setIsFollowed] = useState(isFollowing);
     const { data: posts, error, loading, errorMessage, request: getUserPosts } = useApi(() => feedsApi.getUserPosts(data.email));
-
 
     const handleFollowPress = async () => {
 
@@ -53,24 +53,52 @@ function ProfileVisit({ route, navigation }) {
         navigation.navigate(routes.POSTDETAILS_PROFILEVISIT, { data: { author: data, post } })
     }
     return (
-        <Screen testID="profile-visit-container" style={styles.container}>
             <ScrollView
                 stickyHeaderIndices={[7]}
-                contentContainerStyle={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }} >
-                <Avatar.Image testID="profile-visit-avatar" size={90} source={{ uri: data.profileImage }} />
-                <View style={styles.details}>
-                    <Text style={styles.name}>@{data.username}</Text>
+                contentContainerStyle={{ flex: 1, display: 'flex', flexDirection: 'column', paddingTop:16 }} 
+                testID="profile-visit-container">
+                <View style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    paddingHorizontal: 10,
+                }}>
+                    <View style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        flex: 1,
+                    }}>
+                        <View style={{
+                            borderWidth: 1,
+                            borderRadius: 50,
+                            borderColor: colours.primaryColour
+                        }}><Avatar.Image testID="profile-visit-avatar" size={90} source={{ uri: data.profileImage }} /></View>
+                        <View style={{
+                            marginLeft: 8
+                        }} >
+                            <Text style={styles.name}>{data.fullname}</Text>
+                            <Text style={styles.username}>@{data.username.split('@')[0] ?? 'username'}</Text>
+                        </View>
+                    </View>
+
+                    <View style={{
+                        flexDirection: 'row',
+                        alignItems: 'center'
+                    }}>
+                        {/* TODO: Uncomment when doing Chat Feature Implementation */}
+                        {/* <IconButton
+                            icon={() => <MaterialCommunityIcons  name="comment-processing-outline" size={21} color='black' />}
+                            size={21}
+                            onPress={() => console.log("Message Profile")}
+                            containerColor={colours.purpleShade}
+                            style={{
+                                borderWidth: 1,
+                                borderColor: colours.purpleShade,
+                            }}
+                        /> */}
+                       <FollowButon profile={data}/>
+                    </View>
                 </View>
-                <View style={styles.streak}>
-                    <Chip mode="filled"
-                        style={{
-                            borderRadius: 30,
-                        }}
-                        icon="flash">
-                        Orion Streak : 80
-                    </Chip>
-                </View>
-                <View style={{ flexDirection: "row", margin: 8 }}>
+                <View style={{ flexDirection: "row", marginHorizontal: 10, marginVertical: 2, justifyContent: 'flex-start' }}>
                     {
                         data.skill_categories.map((item, index) => (
                             <View key={item} style={styles.locationChip}>
@@ -78,6 +106,21 @@ function ProfileVisit({ route, navigation }) {
                             </View>
                         ))
                     }
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'baseline', marginHorizontal: 10, marginVertical: 2, }}>
+                    <Entypo name="location-pin" size={18} color="gray" />
+                    <Text>{data.location}</Text>
+                    <FontAwesome name="calendar" size={14} color="gray"  style={{ marginLeft:8}}/>
+                    <Text style={{marginLeft:4}}>Joined {moment(data.createdAt).format('MMMM YYYY')}</Text>
+
+                    {/* <Chip mode="filled"
+                        style={{
+                            borderRadius: 30,
+                            marginLeft:4,
+                        }}
+                        icon="flash">
+                       Sparks : 80
+                    </Chip> */}
                 </View>
                 <View style={{
                     flexDirection: 'row',
@@ -103,54 +146,16 @@ function ProfileVisit({ route, navigation }) {
                         <Text style={styles.numberLabel}>Likes</Text>
                     </View>
                 </View>
-                <View style={{
-                    width: width - 20,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap:8,
-                    marginVertical:4
-                }}>
-                    {
-                        util.isSameObjId(user._id, data._id) ? null :
-                            <Button
-                                buttonColor={colours.primaryColour}
-                                icon={() => <Ionicons name="add" size={18} color="white" />}
-                                contentStyle={{
-                                    paddingVertical: 0,
-                                    paddingHorizontal: 4,
-                                }}
-                                textColor="white"
-                                style={{
-                                    borderRadius: 8
-                                }}
-                            >{
-                                    isFollowed ? followLabel.UNFOLLOW : followLabel.FOLLOW
-                                }</Button>
-                        /* <Button
-                            mode="elevated"
-                            onPress={handleFollowPress}
-                            buttonColor={isFollowed ? colours.backgroundShade : colours.purpleShade}
-                        >
-                            {
-                                isFollowed ? followLabel.UNFOLLOW : followLabel.FOLLOW
-                            }
-                        </Button> */
-                    }
-                    <Button
-                        buttonColor={colours.purpleShade}
-                        icon={() => <AntDesign name="message1" size={18} color="black" />}
-                        contentStyle={{
-                            paddingVertical: 0,
-                            paddingHorizontal: 4,
-                        }}
-                        textColor="black"
+                <View style={styles.streak}>
+                    <Chip mode="filled"
                         style={{
-                            borderRadius: 8
+                            borderRadius: 30,
                         }}
-                    >Message</Button>
+                        icon="flash">
+                       Sparks : 80
+                    </Chip>
                 </View>
-
+               
                 {
                     loading && <View
                         style={{
@@ -162,7 +167,7 @@ function ProfileVisit({ route, navigation }) {
                             marginTop: 10,
                             marginBottom: 10,
                         }}>
-                        {[1, 2, 3, 4, 5, 6].map(() => <View style={styles.skeleton} />)}
+                        {Array(12).fill().map(() => <View style={styles.skeleton} />)}
                     </View>
                 }
                 {
@@ -183,7 +188,6 @@ function ProfileVisit({ route, navigation }) {
                 }
 
             </ScrollView>
-        </Screen>
     )
 }
 
@@ -208,7 +212,9 @@ const styles = StyleSheet.create({
     streak: {
         flexDirection: 'row',
         alignItems: 'center',
-        margin: 10
+        margin: 10,
+        width: width,
+        justifyContent: 'center'
     },
     locationChip: {
         margin: 2,
@@ -243,7 +249,20 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontSize: 16,
         fontWeight: 'bold'
-    }
+    },
+    name: {
+        marginLeft: 4,
+        fontWeight: '600',
+        fontSize: 16,
+
+    },
+    username: {
+        marginLeft: 4,
+        fontWeight: '400',
+        fontSize: 14,
+        color: "gray",
+        marginTop: 2,
+    },
 })
 
 

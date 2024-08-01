@@ -4,10 +4,11 @@ import Octicons from '@expo/vector-icons/Octicons';
 const ShareIconButton = ({color='#000'}) => {
     return (
         <IconButton 
-            icon={()=><Octicons name="share" size={24} color={color}  />} 
+            icon={()=><Octicons name="share" size={20} color={color}  />} 
             color={color} 
             size={18} 
             style={{ marginRight: 0 }}
+            onPress={()=>console.log("Share")}
         />
     );
 };

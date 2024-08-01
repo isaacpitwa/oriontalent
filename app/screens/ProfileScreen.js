@@ -16,9 +16,11 @@ import authStorage from "../auth/storage";
 import FeedSkeleton from "../components/feed/FeekSkeleton";
 import UserAvatar from "../components/user/UserAvatar";
 import { useIsFocused } from "@react-navigation/native";
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons,FontAwesome } from '@expo/vector-icons';
 import { Entypo } from '@expo/vector-icons';
 import { formatProfileNumbers } from "../util/util";
+import moment from 'moment';
+
 
 const {width} = Dimensions.get('screen')
 const ProfileScreen = ({ navigation }) => {
@@ -60,7 +62,7 @@ const ProfileScreen = ({ navigation }) => {
 
     const renderContent = () => (
         <View key={1}>
-            <View style={styles.topRow}>
+            {/* <View style={styles.topRow}>
                 <View style={styles.settings}>
                     <IconButton
                         icon="cog-outline"
@@ -68,12 +70,13 @@ const ProfileScreen = ({ navigation }) => {
                         onPress={goToSettings}
                     />
                 </View>
-            </View>
+            </View> */}
 
             <View style={{
                 flexDirection: "column",
                 justifyContent: "center",
                 alignItems: "flex-start",
+                marginTop:16,
             }}>
                 <View style={{
                     flexDirection: 'row',
@@ -102,7 +105,8 @@ const ProfileScreen = ({ navigation }) => {
                         flexDirection: 'row',
                         alignItems: 'center'
                     }}>
-                        <IconButton
+                   
+                        {/* <IconButton
                             icon={() => <Ionicons name="notifications-outline" size={21} color="black" />}
                             size={16}
                             onPress={() => navigation.navigate(routes.EDITPROFILE)}
@@ -110,16 +114,17 @@ const ProfileScreen = ({ navigation }) => {
                                 borderWidth: 1,
                                 borderColor: 'gray',
                             }}
-                        />
+                        /> */}
                         <Button
                             buttonColor={colours.primaryColour}
-                            icon={() => <Ionicons name="add" size={18} color="white" />}
+                            icon={() => <Ionicons name="cog-outline" size={20} color="white" />}
                             contentStyle={{
                                 paddingVertical: 0,
                                 paddingHorizontal: 4,
                             }}
                             textColor="white"
-                        >Follow</Button>
+                            onPress={goToSettings}
+                        >Settings</Button>
                     </View>
                 </View>
                 <View style={{ flexDirection: "row", marginHorizontal: 10, marginVertical: 2, }}>
@@ -132,8 +137,10 @@ const ProfileScreen = ({ navigation }) => {
                     }
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10, marginVertical: 2, }}>
-                    <Entypo name="location-pin" size={24} color="black" />
+                    <Entypo name="location-pin" size={18} color="black" />
                     <Text>{location}</Text>
+                    <FontAwesome name="calendar" size={14} color="gray"  style={{ marginLeft:8}}/>
+                    <Text style={{marginLeft:4}}>Joined {moment(data.createdAt).format('MMMM YYYY')}</Text>
                 </View>
 
                 {/* <View style={styles.toggleSwitch}>
@@ -146,7 +153,8 @@ const ProfileScreen = ({ navigation }) => {
                     flexDirection: 'row',
                     justifyContent: 'space-around',
                     width: width-30,
-                    margin: 10
+                    margin: 10,
+                    marginVertical:8
                 }}>
                     <View>
                         <Text style={styles.numberCount}>{formatProfileNumbers(270)}</Text>
@@ -165,6 +173,15 @@ const ProfileScreen = ({ navigation }) => {
                         <Text style={styles.numberCount}>{formatProfileNumbers(3765686)}</Text>
                         <Text style={styles.numberLabel}>Likes</Text>
                     </View>
+                </View>
+                <View style={styles.streak}>
+                    <Chip mode="filled"
+                        style={{
+                            borderRadius: 30,
+                        }}
+                        icon="flash">
+                       Sparks : 80
+                    </Chip>
                 </View>
             </View>
         </View>
@@ -290,7 +307,14 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontSize: 16,
         fontWeight: 'bold'
-    }
+    },
+    streak: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        margin: 10,
+        width: width,
+        justifyContent: 'center'
+    },
 });
 
 export default ProfileScreen;
