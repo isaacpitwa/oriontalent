@@ -8,7 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import AppText from '../../AppText';
 
 const { height } = Dimensions.get('screen');
-const CommentsListView = ({ selectedPostId }) => {
+const CommentsListView = ({ selectedPostId ,onRequestClose=()=>{}}) => {
 
     const [refresh, setRefresh] = useState(false);
 
@@ -36,7 +36,7 @@ const CommentsListView = ({ selectedPostId }) => {
                     ItemSeparatorComponent={ListItemSeparator}
                     keyExtractor={(comment) => comment._id.toString()}
                     style={styles.container}
-                    renderItem={({ item }) => <CommentItem comment_text={item.comment_text} authorId={item.author_id}/>}
+                    renderItem={({ item }) => <CommentItem comment_text={item.comment_text} authorId={item.author_id} onRequestClose={onRequestClose}/>}
                     ListEmptyComponent={() => <AppText style={{textAlign:'center', fontSize:16,marginVertical:21}}>No comments yet</AppText>}
                         refreshControl={
                             <RefreshControl refreshing={refresh} onRefresh={handleOnResfresh} />

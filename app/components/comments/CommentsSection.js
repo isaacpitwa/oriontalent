@@ -53,6 +53,7 @@ function CommentsSectionModal({ onRequestClose, visible, modalClose, selectedPos
                             <View style={styles.comments}>
                                 <CommentsListView 
                                     selectedPostId={selectedPostId}
+                                    onRequestClose={onRequestClose}
                                 />
                             </View>
                         </View>

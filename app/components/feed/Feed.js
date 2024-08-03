@@ -1,5 +1,5 @@
 import { useState, useEffect, memo } from 'react'
-import { Image, View, StyleSheet, TouchableHighlight, Pressable } from 'react-native'
+import { Image, View, StyleSheet, TouchableHighlight, Pressable, TouchableOpacity } from 'react-native'
 import { MaterialCommunityIcons, Octicons, FontAwesome, AntDesign } from '@expo/vector-icons';
 import useAuth from '../../auth/useAuth'
 import likeApi from '../../api/likes'
@@ -65,7 +65,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
             <Pressable style={styles.topSection}
                 onPress={handleFeedPress}>
                 {!isProfile && avatar &&
-                    <TouchableHighlight
+                    <TouchableOpacity
                         style={styles.touchableHighlight}
                         onPress={clickOnAuthor}
                         activeOpacity={0.6}
@@ -75,7 +75,7 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                             isProfile={true}
                             uri={avatar.uri}
                         />
-                    </TouchableHighlight>
+                    </TouchableOpacity>
 
                 }
                 <View style={styles.detailsContainer}>
@@ -109,14 +109,14 @@ function Feed({ feed_id, avatar, author, title, feedImages, feedVideos, clickOnA
                     }}>
                         <View style={styles.endorseSection}>
                             {/* <AntDesign name={liked ? "star" : "staro"} size={25} color={'#1492FC'} style={styles.endorseIcon} onPress={likePressed} /> */}
-                            <Pressable onPress={likePressed}>
+                            <TouchableOpacity onPress={likePressed}>
                                 {liked ? <OrionStarFilled color='#1492FC' size={24} /> : <OrionStar color='#1492FC' size={24} />}
-                            </Pressable>
+                            </TouchableOpacity>
                         </View>
                         <View style={styles.endorseSection}>
-                            <TouchableHighlight onPress={() => setCommentModalVisible(!commentModalVisible)} underlayColor={colours.purpleShade} style={{borderRadius:20}}>
+                            <TouchableOpacity onPress={() => setCommentModalVisible(!commentModalVisible)} underlayColor={colours.purpleShade} style={{borderRadius:20}}>
                                 <MaterialCommunityIcons name="comment-processing-outline" size={25} color={'#1492FC'} style={styles.endorseIcon} />
-                            </TouchableHighlight>
+                            </TouchableOpacity>
                         </View>
                     </View>
                     <View style={{

@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { View, StyleSheet, Dimensions, Pressable, TouchableHighlight } from 'react-native'
+import { View, StyleSheet, Dimensions, Pressable, TouchableHighlight, TouchableOpacity } from 'react-native'
 import AppText from "../AppText";
 import { Avatar } from 'react-native-paper';
 import commentsApi from '../../api/comments';
@@ -8,6 +8,7 @@ import { navigationRef } from "../../navigation/rootnavigation";
 import routes from "../../navigation/routes";
 import me from "../../api/me";
 import colours from "../../config/colours";
+import TruncatedText from "../TruncatedText";
 
 const { width } = Dimensions.get('screen');
 function CommentItem({ comment_text, authorId, onRequestClose }) {
@@ -27,15 +28,15 @@ function CommentItem({ comment_text, authorId, onRequestClose }) {
     return (
         <>
             <View style={styles.container}>
-                <TouchableHighlight style={styles.author_image}
+                <TouchableOpacity style={styles.author_image}
                     underlayColor={colours.purpleShade}
                     onPress={handleAuthorClick}>
                     <Avatar.Image testID="avatar-image" size={40} source={data?.profileImage ? { uri: data?.profileImage } : require("../../assets/appIcon.png")} />
-                </TouchableHighlight>
+                </TouchableOpacity>
                 <View style={styles.comment}>
                     {!isLoading && data &&<AppText style={{ fontSize: 16, fontWeight: '700' }}>{data.fullname ?? 'Removed User'}</AppText>}
                     {isLoading && <View style={{width:50, height:10, backgroundColor:'#E1E9EE'}}></View>}
-                    <AppText style={{ fontSize: 15 }}>{comment_text}</AppText>
+                    <TruncatedText style={{ fontSize: 15 }} text={comment_text} expandable={true}/> 
                 </View>
             </View>
         </>
