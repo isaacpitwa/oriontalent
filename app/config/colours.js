@@ -10,4 +10,5 @@ export default {
     light: "#f8f4f4",
     danger: "#FF5252",
     grayShade:'#E1E9EE',
+    primaryColorShade:'#eaf8fb'
 }

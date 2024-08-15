@@ -11,11 +11,13 @@ import useAuth from "../auth/useAuth";
 import auth from '../api/auth';
 import useApi from "../hooks/useApi";
 import me from '../api/me';
+import CONFIG from '../util/Config';
 // TODO - users should be able to select modal content as normal
 
-function SignupSecond({route, navigation}){
+const { height, width } = Dimensions.get('screen')
+function SignupSecond({ route, navigation }) {
 
-    const { data } = route.params;
+    const { data } = route.params || 'isaacpitwa200@gmail.com';
     const auth = useAuth();
     const [categories, setCategories] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -23,7 +25,7 @@ function SignupSecond({route, navigation}){
     const [disable, setDisable] = useState(false);
     const [modalVisible, setModalVisible] = useState(false);
 
-    const [modalConten, setModalContent ] = useState([]);
+    const [modalConten, setModalContent] = useState([]);
 
     const showModal = () => setModalVisible(true);
     const hideModal = () => setModalVisible(false);
@@ -32,7 +34,7 @@ function SignupSecond({route, navigation}){
         const fetchCategories = async () => {
             setLoading(true);
             const fetchedCategories = await categoriesApi.getCategories();
-            const {data} = fetchedCategories;
+            const { data } = fetchedCategories;
             setCategories(data);
             setLoading(false);
         }
@@ -47,19 +49,19 @@ function SignupSecond({route, navigation}){
             setDisable(false);
 
         } else if (selectedTypes.length < 3) {
-            
+
             setSelect([...selectedTypes, type]);
             if (selectedTypes.length + 1 === 3) {
                 setDisable(true);
             }
         }
-        if(categories.find((item) => item.type === type).subTypes.length > 0
+        if (categories.find((item) => item.type === type).subTypes.length > 0
             && !selectedTypes.includes(type)
-        ){
+        ) {
             setModalContent(categories.find((item) => item.type === type).subTypes);
             showModal();
         }
-        
+
     };
 
     const handleSubCategoriesPress = (type) => {
@@ -69,7 +71,7 @@ function SignupSecond({route, navigation}){
             setDisable(false);
 
         } else if (selectedTypes.length < 3) {
-            
+
             setSelect([...selectedTypes, type]);
             if (selectedTypes.length + 1 === 3) {
                 setDisable(true);
@@ -80,107 +82,124 @@ function SignupSecond({route, navigation}){
     const createProfile = async (email) => {
         try {
             const result = await categoriesApi.updateCategories(email, selectedTypes);
-            if(!result.ok){
+            if (!result.ok) {
                 console.log("Could not update categories");
                 return; // return early from the function if there was an error
             }
             let { data } = result
-            if(result.ok){
+            if (result.ok) {
                 const user = await me.getuser(data, email)
                 auth.logIn(user.data);
-            } 
+            }
         } catch (error) {
             console.error("Error creating profile: ", error);
         }
     }
 
-    return(
-            <Screen  testID="screen-container" style={styles.screenContainer}>
-                <AppModal  visibility={modalVisible}  handleClose={hideModal} >
-                    <View style={styles.modalContainer}>
-                        <View style={styles.modalContent}>
-                            <FlatList
-                                data={modalConten}
-                                numColumns={3}
-                                renderItem={({item}) => (
-                                    <Button 
-                                        title={item} 
-                                        style={styles.button} 
-                                        onPress={() => handleSubCategoriesPress(item)}
-                                        type={selectedTypes.includes(item) ? "contained" : "outlined"}
-                                    />
-                                )}
-                            />
-                        </View>
-                        <View style={styles.modalFooter}>
-                            <Button title="Close" onPress={hideModal} type='contained' />
-                        </View>
-                    </View>
-                </AppModal>
-
-                <View style={styles.banner}>
-                    <AppText>Select your skills</AppText>
-                </View>
-                <View style={styles.flatlist}>
-                    <FlatList 
-                            
-                            data={categories}
+    return (
+        <Screen testID="screen-container" style={styles.screenContainer}>
+            <AppModal visibility={modalVisible} handleClose={hideModal} >
+                <View style={styles.modalContainer}>
+                    <View style={styles.modalContent}>
+                        <FlatList
+                            data={modalConten}
                             numColumns={3}
-                            renderItem={({item}) => {
-                                return(
-                                    <Button
-                                        title={item.type}
-                                        style={styles.button}
-                                        disabled={disable && !selectedTypes.includes(item.type)}
-                                        onPress={() => handlePressed(item.type)}
-                                        type={selectedTypes.includes(item.type) ? "contained" : "outlined"}
-                                    />
-                                )
-                                
-                            }}
-                            scrollEnabled={true}
-                            keyExtractor={(item) => item.type}
+                            renderItem={({ item }) => (
+                                <Button
+                                    title={item}
+                                    style={styles.button}
+                                    onPress={() => handleSubCategoriesPress(item)}
+                                    type={selectedTypes.includes(item) ? "contained" : "outlined"}
+                                    icon={() => CONFIG.CATEGORY_TO_ICON[item.type] || CONFIG.DEFAULT_CATEGORY_ICON}
+                                    colour={selectedTypes.includes(item) ? 'primaryColour' : 'transparent'}
+
+                                />
+                            )}
                         />
-                </View>
-                <View style={styles.bottomContainer}>
-                    <View style={styles.bottomRight} testID="create-profile-btn">
-                        <Button   title="Create Profile" style={styles.CreateButton} type="contained" onPress={() => createProfile(data)} disabled={selectedTypes.length === 0}/>
+                    </View>
+                    <View style={styles.modalFooter}>
+                        <Button title="Close" onPress={hideModal} type='contained' />
                     </View>
                 </View>
-            </Screen>
+            </AppModal>
+
+            <View style={styles.banner}>
+                <AppText style={{
+                    fontSize: 18,
+                    fontWeight: "bold",
+                }}>Select your skills</AppText>
+                <AppText style={{
+                    fontSize: 14,
+                    color: 'gray'
+                }}>Choose up to 3 categories.</AppText>
+            </View>
+            <View style={styles.flatlist}>
+                <FlatList
+                    data={categories}
+                    // numColumns={3}
+                    renderItem={({ item }) => {
+                        return (
+                            <Button
+                                title={item.type}
+                                style={{ ...styles.button, }}
+                                disabled={disable && !selectedTypes.includes(item.type)}
+                                onPress={() => handlePressed(item.type)}
+                                type={selectedTypes.includes(item.type) ? "contained" : "outlined"}
+                                icon={() =>  selectedTypes.includes(item.type) ? CONFIG.CATEGORY_TO_ICON_SELECTED[item.type]:CONFIG.CATEGORY_TO_ICON[item.type] || CONFIG.DEFAULT_CATEGORY_ICON}
+                                colour={selectedTypes.includes(item.type) ? 'primaryColour' : 'transparent'}
+                                contentStyle={{ paddingHorizontal: 8 }}
+                                textColor={ selectedTypes.includes(item.type) ? 'white' : 'black' }
+                            />
+                        )
+
+                    }}
+                    scrollEnabled={true}
+                    keyExtractor={(item) => item.type}
+                    contentContainerStyle={{
+                        flexDirection: 'row',
+                        flexWrap: 'wrap'
+                    }}
+
+                />
+            </View>
+            <View style={styles.bottomContainer}>
+                <Button testID="create-profile-btn" title="Create Profile" style={styles.CreateButton} type="contained" onPress={() => createProfile(data)} disabled={selectedTypes.length === 0} />
+            </View>
+        </Screen>
     )
 }
 
 const styles = StyleSheet.create({
-    banner:{
+    banner: {
         margin: 10,
     },
-    button : {
-        margin: 10,
-        fontSize: 10, 
-        backgroundColor: colours.primary,
-        color: colours.black,
+    button: {
+        margin: 4,
+        fontSize: 10,
     },
     bottomContainer: {
-        width: "90%",
-        flexDirection: "row",
+        flexDirection: "column",
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingHorizontal: 18,
     },
-    bottomRight: {
-        flex: 1,
-        width: "90%",
-    },
-    bottmButton : {
+    // bottomRight: {
+    //     flex: 1,
+    //     width: "90%",
+    // },
+    bottmButton: {
         backgroundColor: colours.danger,
     },
-    CreateButton:{
-        
+    CreateButton: {
+        width:width*0.8
     },
-    flatlist:{
+    flatlist: {
         margin: 0,
         padding: 0,
-        height: "75%",
+        height: height * 0.8,
+        paddingTop: 18,
     },
-    modalContainer : {
+    modalContainer: {
         height: "60%",
         flexDirection: "column",
         justifyContent: "flex-end",
@@ -190,23 +209,24 @@ const styles = StyleSheet.create({
         backgroundColor: colours.white,
         shadowOpacity: 0.25,
     },
-    modalContent : {
+    modalContent: {
         flex: 1,
-        padding:20
+        padding: 20
     },
-    modalFooter:{
+    modalFooter: {
         margin: 10,
         width: "70%",
     },
-    screenContainer : {
-        backgroundColor : colours.background,
+    screenContainer: {
+        backgroundColor: colours.background,
         flex: 1,
-        flexDirection: "column",
-        alignItems: 'center',
-        justifyContent: 'flex-start',
+        // flexDirection: "column",
+        // alignItems: 'center',
+        // justifyContent: 'flex-start',
         borderColor: colours.primary,
+        paddingHorizontal: 4,
     },
-    row : {
+    row: {
         flexDirection: "row"
     }
 })

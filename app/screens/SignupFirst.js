@@ -86,7 +86,7 @@ function SignupFirst({ navigation }) {
           <AppFormField
             autoCapitalize="none"
             autoCorrect={false}
-            icon="at"
+            icon="email"
             keyboardType="email-address"
             placeholder="Email address"
             name="email"
@@ -96,7 +96,7 @@ function SignupFirst({ navigation }) {
           <UsernameForm
             autoCapitalize="none"
             autoCorrect={false}
-            icon="account"
+            icon="at"
             keyboardType="default"
             placeholder="Username"
             name="username"
