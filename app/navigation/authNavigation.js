@@ -13,7 +13,7 @@ const Stack = createNativeStackNavigator();
 
 const AuthNavigator = () => (
     <Stack.Navigator screenOptions={{headerShown: false}} >
-        <Stack.Screen name="Welcome" component={SignupSecond} options={{ headerShown: false }} />
+        <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Signin" component={Signin} />
         <Stack.Screen name="Signup" component={SignupFirst} />
         <Stack.Screen name="SignupSecond" component={SignupSecond} options={() => ({title : "Let's pick your interests"})}/>
