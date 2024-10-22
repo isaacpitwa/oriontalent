@@ -7,9 +7,14 @@ import AppText from "../components/AppText";
 import AppFormField from "../components/forms/AppFormField";
 import SubmitButton from "../components/forms/SubmitButton";
 import routes from "../navigation/routes";
+import GoogleIcon from '../assets/svg/GoogleIcon';
+import AppleIcon from '../assets/svg/AppleIcon';
+import FacebookIcon from '../assets/svg/facebookIcon';
+
 
 import useAuth from "../auth/useAuth";
 import authApi from "../api/auth";
+import { IconButton } from "react-native-paper";
 
 function Signin({ navigation }) {
     const auth = useAuth();
@@ -76,6 +81,28 @@ function Signin({ navigation }) {
                     </View>
                 </AppForm>
 
+            </View>
+            <View style={{
+                flexDirection: 'row',
+                justifycontent: 'center',
+                alignItems: 'center',
+                marginVertical: 16
+            }}>
+                <IconButton
+                    icon={() => <GoogleIcon />}
+                    size={21}
+                    onPress={() => console.log('Google Sign In')}
+                />
+                <IconButton
+                    icon={() => <AppleIcon />}
+                    size={21}
+                    onPress={() => console.log('Apple Sign In')}
+                />
+                <IconButton
+                    icon={() => <FacebookIcon />}
+                    size={21}
+                    onPress={() => console.log('Facebook Sign In')}
+                />
             </View>
             <View style={styles.bottomSection}>
                 <AppText style={styles.bottomText}>Don't have account?</AppText>

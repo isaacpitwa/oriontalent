@@ -12,7 +12,7 @@
     "eas-build-on-success": "npx bugsnag-eas-build-on-success"
   },
   "dependencies": {
-    "@bugsnag/expo": "^49.0.0",
+    "@bugsnag/expo": "^50.0.0",
     "@expo/vector-icons": "^13.0.0",
     "@react-native-async-storage/async-storage": "1.18.2",
     "@react-native-community/datetimepicker": "7.2.0",
@@ -27,7 +27,8 @@
     "apisauce": "^3.0.0",
     "bcrypt": "^5.1.0",
     "dotenv": "^16.3.1",
-    "expo": "^49.0.23",
+    "expo": "^50.0.0",
+    "expo-apple-authentication": "~6.1.0",
     "expo-av": "~13.4.1",
     "expo-constants": "~14.4.2",
     "expo-crypto": "~12.4.1",
